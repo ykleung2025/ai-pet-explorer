@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>樂天小小AI科技館 —— AI 萌寵探險站</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Decorative floating background elements -->
+    <div class="bg-decor" aria-hidden="true">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+      <span class="bg-star star-1">✦</span>
+      <span class="bg-star star-2">★</span>
+      <span class="bg-star star-3">✦</span>
+      <span class="bg-star star-4">✧</span>
+      <span class="bg-star star-5">★</span>
+    </div>
+
+    <!-- Persistent Top Bar -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="btn-home" class="pill-btn btn-back hidden" type="button" aria-label="返回大廳">
+          <span class="btn-icon" aria-hidden="true">🏠</span>
+          <span class="btn-label">返回大廳</span>
+        </button>
+        <div id="home-chip" class="brand-chip">
+          <span aria-hidden="true">🚀</span>
+          <span>樂華天主教小學開放日</span>
+        </div>
+      </div>
+
+      <div class="top-center">
+        <span id="top-room-badge" class="room-badge hidden"></span>
+      </div>
+
+      <div class="top-right">
+        <button
+          id="btn-mute"
+          class="pill-btn btn-mute"
+          type="button"
+          aria-pressed="false"
+          aria-label="切換靜音"
+        >
+          <span id="mute-icon" class="btn-icon" aria-hidden="true">🔊</span>
+          <span id="mute-label" class="btn-label">有聲</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Screen Viewport -->
+    <main class="screen-stage">
+      <!-- ==================== HOME SCREEN ==================== -->
+      <section id="screen-home" class="screen active" aria-label="主頁">
+        <div class="home-hero">
+          <div class="hero-tag">✨ 科學室萌寵小宇宙 ✨</div>
+          <h1 class="hero-title">樂天小小AI科技館：AI 萌寵探險站</h1>
+          <div class="hero-sub-row">
+            <p class="hero-subtitle">點一點萌寵，聽故事、玩互動，做小小探險家！</p>
+            <button
+              id="btn-home-speak"
+              class="mini-speak-btn"
+              type="button"
+              aria-label="聽歡迎語音"
+            >
+              <span aria-hidden="true">🔊</span>
+              <span>聽歡迎</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="home-animals" role="list">
+          <!-- Zebrafish Card -->
+          <button
+            class="animal-card card-zebrafish"
+            type="button"
+            data-nav="zebrafish"
+            role="listitem"
+          >
+            <div class="card-badge">🚀 太空小勇士</div>
+            <div class="avatar-ring">
+              <div class="photo-slot" data-animal="zebrafish">
+                <img
+                  class="pet-photo"
+                  src="./zebrafish.jpg"
+                  alt="斑馬魚"
+                  draggable="false"
+                />
+                <div class="svg-fallback" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="card-name">斑馬魚</div>
+            <div class="card-cta">去睇魚魚 🫧</div>
+          </button>
+
+          <!-- Gecko Card -->
+          <button
+            class="animal-card card-gecko"
+            type="button"
+            data-nav="gecko"
+            role="listitem"
+          >
+            <div class="card-badge">😊 微笑小精靈</div>
+            <div class="avatar-ring">
+              <div class="photo-slot" data-animal="gecko">
+                <img
+                  class="pet-photo"
+                  src="./gecko.jpg"
+                  alt="守宮"
+                  draggable="false"
+                />
+                <div class="svg-fallback" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="card-name">守宮</div>
+            <div class="card-cta">摸摸守宮 ☀️</div>
+          </button>
+
+          <!-- Tortoise Card -->
+          <button
+            class="animal-card card-tortoise"
+            type="button"
+            data-nav="tortoise"
+            role="listitem"
+          >
+            <div class="card-badge">🌿 大力士散步王</div>
+            <div class="avatar-ring">
+              <div class="photo-slot" data-animal="tortoise">
+                <img
+                  class="pet-photo"
+                  src="./tortoise.jpg"
+                  alt="蘇卡達象龜"
+                  draggable="false"
+                />
+                <div class="svg-fallback" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="card-name">蘇卡達象龜</div>
+            <div class="card-cta">餵食菜葉 🥬</div>
+          </button>
+        </div>
+
+        <div class="home-footer">
+          <button id="btn-start-quiz" class="quiz-entry-btn" type="button" data-nav="quiz">
+            <span class="quiz-entry-icon" aria-hidden="true">🏆</span>
+            <span class="quiz-entry-text">
+              <strong>AI 萌寵探險家</strong>
+              <small>玩 3 條語音小問題，贏取探險徽章！</small>
+            </span>
+            <span class="quiz-entry-arrow" aria-hidden="true">➜</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 1. ZEBRAFISH ROOM ==================== -->
+      <section id="screen-zebrafish" class="screen room-screen theme-zebrafish" aria-label="太空小勇士：斑馬魚">
+        <div class="room-layout">
+          <aside class="room-info-col">
+            <div class="polaroid-card tilt-left">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <div class="polaroid-header">📸 校園小明星真身</div>
+              <div class="polaroid-frame photo-slot" data-animal="zebrafish">
+                <img
+                  class="pet-photo"
+                  src="./zebrafish.jpg"
+                  alt="校園小明星真身：斑馬魚"
+                  draggable="false"
+                />
+                <div class="svg-fallback" aria-hidden="true"></div>
+              </div>
+              <div class="polaroid-caption">太空小勇士：斑馬魚</div>
+            </div>
+
+            <div class="info-details">
+              <button
+                class="speak-big-btn"
+                type="button"
+                data-speak="zebrafish"
+              >
+                <span class="speak-wave" aria-hidden="true">🔊</span>
+                <span>聽一聽</span>
+              </button>
+
+              <div class="fact-cards">
+                <div class="fact-card">
+                  <span class="fact-emoji" aria-hidden="true">🦓</span>
+                  <p>身上有好似斑馬嘅<strong>黑白間條</strong>，游水好靈活！</p>
+                </div>
+                <div class="fact-card fact-highlight">
+                  <span class="fact-emoji" aria-hidden="true">🚀</span>
+                  <p><strong>曾經化身太空魚，乘搭太空船上太空做科學實驗！</strong></p>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="room-stage-col">
+            <div class="stage-card aquarium-card" id="aquarium-stage">
+              <div class="stage-tip" id="zebrafish-tip">👆 點一下魚缸撒魚糧，或點魚魚打招呼！</div>
+              <svg
+                id="svg-aquarium"
+                class="interactive-svg"
+                viewBox="0 0 640 420"
+                preserveAspectRatio="xMidYMid slice"
+                role="img"
+                aria-label="互動斑馬魚水族箱"
+              >
+                <defs>
+                  <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8be9ff" />
+                    <stop offset="55%" stop-color="#48c6ef" />
+                    <stop offset="100%" stop-color="#2b86d6" />
+                  </linearGradient>
+                  <linearGradient id="spaceGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1a1647" />
+                    <stop offset="60%" stop-color="#30287a" />
+                    <stop offset="100%" stop-color="#4a3da1" />
+                  </linearGradient>
+                  <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe7a8" />
+                    <stop offset="100%" stop-color="#f2c472" />
+                  </linearGradient>
+                  <linearGradient id="rocketBody" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#dce8ff" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Water background -->
+                <rect width="640" height="420" fill="url(#waterGrad)" />
+
+                <!-- Sun rays through water -->
+                <g class="water-rays" opacity="0.22">
+                  <polygon points="80,0 165,0 110,420 20,420" fill="#ffffff" />
+                  <polygon points="250,0 350,0 290,420 190,420" fill="#ffffff" />
+                  <polygon points="450,0 535,0 500,420 410,420" fill="#ffffff" />
+                </g>
+
+                <!-- Space overlay (fades in during rocket mission) -->
+                <g id="aquarium-space-layer" class="space-overlay">
+                  <rect width="640" height="420" fill="url(#spaceGrad)" opacity="0.92" />
+                  <!-- Stars & planets -->
+                  <circle cx="95" cy="72" r="24" fill="#ffb86c" opacity="0.9" />
+                  <ellipse cx="95" cy="72" rx="40" ry="9" fill="none" stroke="#ffe599" stroke-width="4" transform="rotate(-18 95 72)" />
+                  <circle cx="545" cy="90" r="18" fill="#9bf6ff" opacity="0.85" />
+                  <g fill="#fff8c4">
+                    <circle cx="180" cy="50" r="3" />
+                    <circle cx="240" cy="110" r="4" />
+                    <circle cx="330" cy="42" r="3.5" />
+                    <circle cx="430" cy="78" r="3" />
+                    <circle cx="490" cy="150" r="4" />
+                    <circle cx="140" cy="180" r="3" />
+                    <circle cx="580" cy="210" r="3.5" />
+                    <circle cx="65" cy="250" r="4" />
+                    <circle cx="390" cy="220" r="3" />
+                    <circle cx="270" cy="280" r="3.5" />
+                  </g>
+                  <text x="320" y="54" text-anchor="middle" fill="#fff3b0" font-size="24" font-weight="800">
+                    🚀 太空斑馬魚科學任務出發！
+                  </text>
+                </g>
+
+                <!-- Seabed sand & pebbles -->
+                <path d="M0,362 Q160,335 320,360 T640,352 L640,420 L0,420 Z" fill="url(#sandGrad)" />
+                <ellipse cx="110" cy="388" rx="34" ry="13" fill="#ff9f9f" opacity="0.85" />
+                <ellipse cx="155" cy="398" rx="22" ry="9" fill="#a8e6cf" opacity="0.9" />
+                <ellipse cx="485" cy="390" rx="38" ry="14" fill="#c3b1e1" opacity="0.85" />
+                <ellipse cx="535" cy="398" rx="24" ry="9" fill="#ffd3b6" opacity="0.9" />
+
+                <!-- Seaweed plants -->
+                <g class="seaweed-group">
+                  <path class="seaweed sw-1" d="M62,375 Q42,320 68,268 Q88,225 60,185" fill="none" stroke="#2ecc71" stroke-width="14" stroke-linecap="round" />
+                  <path class="seaweed sw-2" d="M92,378 Q112,332 88,288 Q74,252 96,220" fill="none" stroke="#58d68d" stroke-width="11" stroke-linecap="round" />
+                  <path class="seaweed sw-3" d="M552,372 Q575,315 548,262 Q528,220 558,180" fill="none" stroke="#27ae60" stroke-width="14" stroke-linecap="round" />
+                  <path class="seaweed sw-4" d="M582,376 Q562,335 588,290 Q602,255 580,228" fill="none" stroke="#58d68d" stroke-width="10" stroke-linecap="round" />
+                </g>
+
+                <!-- Cute coral / castle rock -->
+                <g transform="translate(275, 318)">
+                  <rect x="0" y="16" width="88" height="44" rx="14" fill="#b79ced" />
+                  <rect x="26" y="28" width="36" height="32" rx="18" fill="#5e4b8b" />
+                  <circle cx="22" cy="14" r="10" fill="#d5c6f7" />
+                  <circle cx="66" cy="14" r="10" fill="#d5c6f7" />
+                </g>
+
+                <!-- Ambient bubbles -->
+                <g class="ambient-bubbles" fill="#ffffff" fill-opacity="0.55" stroke="#ffffff" stroke-width="1.5">
+                  <circle class="bubble b1" cx="115" cy="340" r="8" />
+                  <circle class="bubble b2" cx="140" cy="360" r="5" />
+                  <circle class="bubble b3" cx="315" cy="345" r="7" />
+                  <circle class="bubble b4" cx="515" cy="335" r="9" />
+                  <circle class="bubble b5" cx="540" cy="358" r="5" />
+                  <circle class="bubble b6" cx="225" cy="355" r="6" />
+                </g>
+
+                <!-- Dynamic food flakes container -->
+                <g id="fish-food-layer"></g>
+
+                <!-- Three Interactive Zebrafish -->
+                <g id="fish-layer">
+                  <g id="zfish-0" class="zfish" data-fish="0" transform="translate(170, 175)">
+                    <g class="zfish-flip">
+                      <g class="zfish-wiggle">
+                        <!-- Tail fin -->
+                        <path class="fish-tail" d="M-38,0 L-62,-18 Q-54,0 -62,18 Z" fill="#dff6ff" stroke="#1e3a5f" stroke-width="2.5" stroke-linejoin="round" />
+                        <!-- Dorsal & bottom fins -->
+                        <path d="M-10,-20 Q4,-34 16,-18 Z" fill="#bceeff" stroke="#1e3a5f" stroke-width="2.2" />
+                        <path d="M-8,18 Q4,30 14,17 Z" fill="#bceeff" stroke="#1e3a5f" stroke-width="2.2" />
+                        <!-- Body -->
+                        <ellipse cx="0" cy="0" rx="40" ry="21" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.8" />
+                        <!-- Zebra horizontal stripes -->
+                        <path d="M-28,-8 Q0,-12 24,-7" fill="none" stroke="#1f3557" stroke-width="4.5" stroke-linecap="round" />
+                        <path d="M-33,0 Q0,-2 26,0" fill="none" stroke="#1f3557" stroke-width="5" stroke-linecap="round" />
+                        <path d="M-27,8 Q0,11 22,7" fill="none" stroke="#1f3557" stroke-width="4.5" stroke-linecap="round" />
+                        <!-- Cute face -->
+                        <circle cx="23" cy="-5" r="5.5" fill="#1b2a4a" />
+                        <circle cx="24.5" cy="-6.8" r="2" fill="#ffffff" />
+                        <circle cx="20" cy="4" r="3.5" fill="#ff9ebb" opacity="0.7" />
+                        <path d="M29,4 Q33,7 36,3" fill="none" stroke="#1b2a4a" stroke-width="2.2" stroke-linecap="round" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <g id="zfish-1" class="zfish" data-fish="1" transform="translate(420, 145) scale(0.9)">
+                    <g class="zfish-flip">
+                      <g class="zfish-wiggle">
+                        <path class="fish-tail" d="M-38,0 L-62,-18 Q-54,0 -62,18 Z" fill="#e8f9ff" stroke="#1e3a5f" stroke-width="2.5" stroke-linejoin="round" />
+                        <path d="M-10,-20 Q4,-34 16,-18 Z" fill="#c7f0ff" stroke="#1e3a5f" stroke-width="2.2" />
+                        <path d="M-8,18 Q4,30 14,17 Z" fill="#c7f0ff" stroke="#1e3a5f" stroke-width="2.2" />
+                        <ellipse cx="0" cy="0" rx="40" ry="21" fill="#fdfdff" stroke="#1e3a5f" stroke-width="2.8" />
+                        <path d="M-28,-8 Q0,-12 24,-7" fill="none" stroke="#243c63" stroke-width="4.5" stroke-linecap="round" />
+                        <path d="M-33,0 Q0,-2 26,0" fill="none" stroke="#243c63" stroke-width="5" stroke-linecap="round" />
+                        <path d="M-27,8 Q0,11 22,7" fill="none" stroke="#243c63" stroke-width="4.5" stroke-linecap="round" />
+                        <circle cx="23" cy="-5" r="5.5" fill="#1b2a4a" />
+                        <circle cx="24.5" cy="-6.8" r="2" fill="#ffffff" />
+                        <circle cx="20" cy="4" r="3.5" fill="#ff9ebb" opacity="0.7" />
+                        <path d="M29,4 Q33,7 36,3" fill="none" stroke="#1b2a4a" stroke-width="2.2" stroke-linecap="round" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <g id="zfish-2" class="zfish" data-fish="2" transform="translate(310, 255) scale(0.84)">
+                    <g class="zfish-flip">
+                      <g class="zfish-wiggle">
+                        <path class="fish-tail" d="M-38,0 L-62,-18 Q-54,0 -62,18 Z" fill="#dff6ff" stroke="#1e3a5f" stroke-width="2.5" stroke-linejoin="round" />
+                        <path d="M-10,-20 Q4,-34 16,-18 Z" fill="#bceeff" stroke="#1e3a5f" stroke-width="2.2" />
+                        <path d="M-8,18 Q4,30 14,17 Z" fill="#bceeff" stroke="#1e3a5f" stroke-width="2.2" />
+                        <ellipse cx="0" cy="0" rx="40" ry="21" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.8" />
+                        <path d="M-28,-8 Q0,-12 24,-7" fill="none" stroke="#1f3557" stroke-width="4.5" stroke-linecap="round" />
+                        <path d="M-33,0 Q0,-2 26,0" fill="none" stroke="#1f3557" stroke-width="5" stroke-linecap="round" />
+                        <path d="M-27,8 Q0,11 22,7" fill="none" stroke="#1f3557" stroke-width="4.5" stroke-linecap="round" />
+                        <circle cx="23" cy="-5" r="5.5" fill="#1b2a4a" />
+                        <circle cx="24.5" cy="-6.8" r="2" fill="#ffffff" />
+                        <circle cx="20" cy="4" r="3.5" fill="#ff9ebb" opacity="0.7" />
+                        <path d="M29,4 Q33,7 36,3" fill="none" stroke="#1b2a4a" stroke-width="2.2" stroke-linecap="round" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+
+                <!-- Mini Space Rocket (animates on trigger) -->
+                <g id="mini-rocket" class="mini-rocket" transform="translate(320, 490)">
+                  <!-- Flame -->
+                  <path class="rocket-flame" d="M-18,52 Q0,104 18,52 Q0,70 -18,52 Z" fill="#ff9f1c" />
+                  <path class="rocket-flame-inner" d="M-10,52 Q0,84 10,52 Z" fill="#fff275" />
+                  <!-- Side fins -->
+                  <path d="M-32,18 L-54,48 L-28,46 Z" fill="#ff6b6b" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M32,18 L54,48 L28,46 Z" fill="#ff6b6b" stroke="#2c3e50" stroke-width="3" stroke-linejoin="round" />
+                  <!-- Body -->
+                  <path d="M0,-74 C28,-48 36,-10 32,48 L-32,48 C-36,-10 -28,-48 0,-74 Z" fill="url(#rocketBody)" stroke="#2c3e50" stroke-width="3.5" />
+                  <!-- Nose cone -->
+                  <path d="M0,-74 C14,-60 22,-42 25,-26 L-25,-26 C-22,-42 -14,-60 0,-74 Z" fill="#ff6b6b" stroke="#2c3e50" stroke-width="3" />
+                  <!-- Porthole with mini zebrafish astronaut -->
+                  <circle cx="0" cy="6" r="21" fill="#72efdd" stroke="#3a86ff" stroke-width="5" />
+                  <g transform="translate(0, 6) scale(0.42)">
+                    <path d="M-28,0 L-44,-12 L-44,12 Z" fill="#ffffff" stroke="#1e3a5f" stroke-width="3" />
+                    <ellipse cx="0" cy="0" rx="28" ry="15" fill="#ffffff" stroke="#1e3a5f" stroke-width="3" />
+                    <line x1="-18" y1="-5" x2="14" y2="-5" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round" />
+                    <line x1="-22" y1="2" x2="15" y2="2" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="15" cy="-3" r="4" fill="#1e3a5f" />
+                  </g>
+                </g>
+
+                <!-- Floating effects layer (hearts / sparkles) -->
+                <g id="fish-fx-layer"></g>
+              </svg>
+            </div>
+
+            <div class="stage-controls">
+              <button id="btn-feed-fish" class="action-btn btn-aqua" type="button">
+                <span aria-hidden="true">🫧</span>
+                <span>撒魚糧</span>
+              </button>
+              <button id="btn-launch-rocket" class="action-btn btn-coral" type="button">
+                <span aria-hidden="true">🚀</span>
+                <span>迷你小火箭</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. GECKO ROOM ==================== -->
+      <section id="screen-gecko" class="screen room-screen theme-gecko" aria-label="微笑小精靈：守宮">
+        <div class="room-layout">
+          <aside class="room-info-col">
+            <div class="polaroid-card tilt-right">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <div class="polaroid-header">📸 校園小明星真身</div>
+              <div class="polaroid-frame photo-slot" data-animal="gecko">
+                <img
+                  class="pet-photo"
+                  src="./gecko.jpg"
+                  alt="校園小明星真身：守宮"
+                  draggable="false"
+                />
+                <div class="svg-fallback" aria-hidden="true"></div>
+              </div>
+              <div class="polaroid-caption">微笑小精靈：守宮</div>
+            </div>
+
+            <div class="info-details">
+              <button
+                class="speak-big-btn"
+                type="button"
+                data-speak="gecko"
+              >
+                <span class="speak-wave" aria-hidden="true">🔊</span>
+                <span>聽一聽</span>
+              </button>
+
+              <div class="fact-cards">
+                <div class="fact-card">
+                  <span class="fact-emoji" aria-hidden="true">😊</span>
+                  <p>嘴角彎彎好似<strong>成日笑咪咪</strong>，性格好溫馴！</p>
+                </div>
+                <div class="fact-card fact-highlight">
+                  <span class="fact-emoji" aria-hidden="true">☀️</span>
+                  <p>最鍾意<strong>暖笠笠</strong>嘅地方，係科學室可愛小夥伴！</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="room-stage-col">
+            <div class="stage-card terrarium-card" id="terrarium-stage">
+              <div class="stage-tip" id="gecko-tip">👆 點一下守宮，睇佢眨眼、伸舌仔同擺尾！</div>
+              <svg
+                id="svg-terrarium"
+                class="interactive-svg"
+                viewBox="0 0 640 420"
+                preserveAspectRatio="xMidYMid slice"
+                role="img"
+                aria-label="互動守宮暖暖生態箱"
+              >
+                <defs>
+                  <linearGradient id="tankBgCool" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fff4db" />
+                    <stop offset="65%" stop-color="#ffe0b5" />
+                    <stop offset="100%" stop-color="#f7c88d" />
+                  </linearGradient>
+                  <radialGradient id="lampGlowGrad" cx="50%" cy="15%" r="72%">
+                    <stop offset="0%" stop-color="#fff07c" stop-opacity="0.72" />
+                    <stop offset="45%" stop-color="#ffbe55" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#ff9f1c" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="warmSandGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f6c27c" />
+                    <stop offset="100%" stop-color="#e39d52" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Terrarium backdrop -->
+                <rect width="640" height="420" fill="url(#tankBgCool)" />
+
+                <!-- Soft background desert hills -->
+                <path d="M0,260 Q150,205 310,250 T640,235 L640,420 L0,420 Z" fill="#f9d29d" opacity="0.6" />
+
+                <!-- Cute rounded succulents -->
+                <g transform="translate(82, 225)">
+                  <rect x="-12" y="0" width="24" height="75" rx="12" fill="#68c987" stroke="#2d6a4f" stroke-width="3" />
+                  <path d="M-12,35 Q-34,35 -34,15 Q-34,4 -24,4 Q-16,4 -16,18" fill="#68c987" stroke="#2d6a4f" stroke-width="3" />
+                  <path d="M12,26 Q34,26 34,8 Q34,-4 24,-4 Q16,-4 16,12" fill="#68c987" stroke="#2d6a4f" stroke-width="3" />
+                  <circle cx="0" cy="-2" r="7" fill="#ff9ebb" />
+                </g>
+
+                <!-- Cozy warm hide cave on right -->
+                <g transform="translate(462, 240)">
+                  <path d="M0,95 C10,18 48,0 92,4 C135,8 158,42 162,95 Z" fill="#d99b66" stroke="#8d5524" stroke-width="3.5" />
+                  <path d="M36,95 C42,46 65,36 86,38 C108,40 120,58 124,95 Z" fill="#6b3e1e" />
+                </g>
+
+                <!-- Sand floor -->
+                <path d="M0,330 Q180,305 350,328 T640,322 L640,420 L0,420 Z" fill="url(#warmSandGrad)" />
+
+                <!-- Smooth basking rock -->
+                <ellipse cx="308" cy="322" rx="135" ry="38" fill="#e6b07e" stroke="#a66d3b" stroke-width="3.5" />
+                <ellipse cx="304" cy="316" rx="112" ry="26" fill="#f3c699" />
+
+                <!-- Hanging Sun Lamp -->
+                <g id="sun-lamp-fixture" transform="translate(320, 0)">
+                  <rect x="-6" y="0" width="12" height="34" fill="#5c677d" />
+                  <path d="M-44,68 L-24,30 L24,30 L44,68 Z" fill="#ff9f43" stroke="#7c4a15" stroke-width="3.5" stroke-linejoin="round" />
+                  <ellipse id="lamp-bulb" cx="0" cy="68" rx="34" ry="12" fill="#fff5cc" stroke="#7c4a15" stroke-width="3" />
+                </g>
+
+                <!-- Warm Sun Lamp Glow Cone (toggles active) -->
+                <g id="lamp-glow-layer" class="lamp-glow">
+                  <polygon points="276,68 364,68 560,420 80,420" fill="url(#lampGlowGrad)" />
+                  <circle cx="320" cy="68" r="28" fill="#fff7ae" opacity="0.85" />
+                </g>
+
+                <!-- Temperature pill inside tank -->
+                <g id="thermo-badge" transform="translate(520, 58)">
+                  <rect x="0" y="0" width="96" height="42" rx="21" fill="#ffffff" fill-opacity="0.88" stroke="#f5a623" stroke-width="3" />
+                  <text id="thermo-text" x="48" y="27" text-anchor="middle" font-size="17" font-weight="800" fill="#d97706">🌤️ 舒適</text>
+                </g>
+
+                <!-- Interactive Cute Smiling Leopard Gecko -->
+                <g id="gecko-character" class="gecko-character" transform="translate(305, 278)">
+                  <!-- Tail (wags!) -->
+                  <g id="gecko-tail" class="gecko-tail" transform="translate(-78, 12)">
+                    <path
+                      d="M8,0 C-26,6 -52,-18 -80,-6 C-96,1 -98,20 -78,24 C-52,30 -24,20 10,16 Z"
+                      fill="#ffd166"
+                      stroke="#7f4f24"
+                      stroke-width="3.5"
+                    />
+                    <circle cx="-32" cy="8" r="5" fill="#b06d2c" />
+                    <circle cx="-58" cy="4" r="6" fill="#b06d2c" />
+                    <circle cx="-78" cy="12" r="4.5" fill="#b06d2c" />
+                  </g>
+
+                  <!-- Back & front legs -->
+                  <g stroke="#7f4f24" stroke-width="3.2" fill="#ffc44d" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M-55,22 Q-72,42 -58,48 Q-44,50 -38,32" />
+                    <path d="M35,20 Q56,42 42,50 Q26,52 22,30" />
+                    <path d="M-22,26 Q-32,48 -18,52 Q-4,52 -2,32" />
+                    <path d="M64,14 Q86,32 76,42 Q62,46 54,26" />
+                  </g>
+
+                  <!-- Plump Cute Body -->
+                  <ellipse cx="-8" cy="10" rx="76" ry="30" fill="#ffd966" stroke="#7f4f24" stroke-width="3.5" />
+                  <!-- Soft cream belly highlight -->
+                  <ellipse cx="-8" cy="22" rx="58" ry="12" fill="#fff3c4" />
+                  <!-- Leopard spots on back -->
+                  <g fill="#a45d23" opacity="0.82">
+                    <circle cx="-48" cy="-4" r="6.5" />
+                    <circle cx="-24" cy="-10" r="8" />
+                    <circle cx="4" cy="-8" r="7" />
+                    <circle cx="26" cy="-2" r="5.5" />
+                    <circle cx="-10" cy="4" r="5" />
+                    <circle cx="-36" cy="8" r="4.5" />
+                  </g>
+
+                  <!-- Head -->
+                  <g id="gecko-head" class="gecko-head" transform="translate(78, -6)">
+                    <!-- Cute tongue (hidden until tapped) -->
+                    <path
+                      id="gecko-tongue"
+                      class="gecko-tongue"
+                      d="M36,12 Q62,6 64,18 Q64,28 48,22 Q40,18 34,15 Z"
+                      fill="#ff6b9d"
+                      stroke="#b5175c"
+                      stroke-width="2.5"
+                    />
+                    <ellipse cx="4" cy="4" rx="44" ry="32" fill="#ffd966" stroke="#7f4f24" stroke-width="3.5" />
+                    <!-- Spot on head -->
+                    <circle cx="-12" cy="-14" r="5" fill="#a45d23" opacity="0.8" />
+                    <circle cx="4" cy="-18" r="4" fill="#a45d23" opacity="0.8" />
+
+                    <!-- Rosy cheek -->
+                    <ellipse cx="14" cy="12" rx="9" ry="5.5" fill="#ff9ebb" opacity="0.72" />
+
+                    <!-- Big adorable open eyes -->
+                    <g id="gecko-eyes-open" class="gecko-eyes-open">
+                      <circle cx="16" cy="-4" r="10.5" fill="#2b2118" />
+                      <circle cx="19" cy="-8" r="3.8" fill="#ffffff" />
+                      <circle cx="13" cy="-1" r="2" fill="#ffffff" />
+                    </g>
+                    <!-- Happy closed / blinking eyes -->
+                    <g id="gecko-eyes-blink" class="gecko-eyes-blink">
+                      <path d="M6,-3 Q16,-14 26,-3" fill="none" stroke="#2b2118" stroke-width="4" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Signature permanent sweet gecko smile -->
+                    <path d="M16,16 Q32,25 45,10" fill="none" stroke="#6b3e1e" stroke-width="3.6" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- Floating hearts/sparkles -->
+                <g id="gecko-fx-layer"></g>
+              </svg>
+            </div>
+
+            <div class="stage-controls">
+              <button id="btn-pet-gecko" class="action-btn btn-peach" type="button">
+                <span aria-hidden="true">👋</span>
+                <span>摸摸守宮</span>
+              </button>
+              <button id="btn-sun-lamp" class="action-btn btn-sunny" type="button" aria-pressed="false">
+                <span aria-hidden="true">☀️</span>
+                <span id="sun-lamp-label">開太陽燈</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. TORTOISE ROOM ==================== -->
+      <section id="screen-tortoise" class="screen room-screen theme-tortoise" aria-label="大力士散步王：蘇卡達象龜">
+        <div class="room-layout">
+          <aside class="room-info-col">
+            <div class="polaroid-card tilt-left">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <div class="polaroid-header">📸 校園小明星真身</div>
+              <div class="polaroid-frame photo-slot" data-animal="tortoise">
+                <img
+                  class="pet-photo"
+                  src="./tortoise.jpg"
+                  alt="校園小明星真身：蘇卡達象龜"
+                  draggable="false"
+                />
+                <div class="svg-fallback" aria-hidden="true"></div>
+              </div>
+              <div class="polaroid-caption">大力士散步王：蘇卡達象龜</div>
+            </div>
+
+            <div class="info-details">
+              <button
+                class="speak-big-btn"
+                type="button"
+                data-speak="tortoise"
+              >
+                <span class="speak-wave" aria-hidden="true">🔊</span>
+                <span>聽一聽</span>
+              </button>
+
+              <div class="fact-cards">
+                <div class="fact-card">
+                  <span class="fact-emoji" aria-hidden="true">🛡️</span>
+                  <p>背住<strong>堅硬大龜殼</strong>，慢慢散步好有型！</p>
+                </div>
+                <div class="fact-card">
+                  <span class="fact-emoji" aria-hidden="true">☀️</span>
+                  <p>最鍾意<strong>曬太陽</strong>同食新鮮<strong>青菜葉</strong>！</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="room-stage-col tortoise-stage-col">
+            <div class="stage-card meadow-card" id="meadow-stage">
+              <div class="stage-tip" id="tortoise-tip">👆 按「餵菜葉」，睇象龜慢慢爬過嚟食菜！</div>
+              <svg
+                id="svg-meadow"
+                class="interactive-svg"
+                viewBox="0 0 640 370"
+                preserveAspectRatio="xMidYMid slice"
+                role="img"
+                aria-label="互動蘇卡達象龜陽光草地"
+              >
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#90e0ef" />
+                    <stop offset="65%" stop-color="#caf0f8" />
+                    <stop offset="100%" stop-color="#e9fce9" />
+                  </linearGradient>
+                  <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8ce99a" />
+                    <stop offset="100%" stop-color="#51cf66" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Sky -->
+                <rect width="640" height="370" fill="url(#skyGrad)" />
+
+                <!-- Smiling Sun -->
+                <g class="meadow-sun" transform="translate(545, 72)">
+                  <g class="sun-rays" stroke="#ffd43b" stroke-width="6" stroke-linecap="round">
+                    <line x1="0" y1="-52" x2="0" y2="-38" />
+                    <line x1="0" y1="38" x2="0" y2="52" />
+                    <line x1="-52" y1="0" x2="-38" y2="0" />
+                    <line x1="38" y1="0" x2="52" y2="0" />
+                    <line x1="-36" y1="-36" x2="-26" y2="-26" />
+                    <line x1="26" y1="26" x2="36" y2="36" />
+                    <line x1="-36" y1="36" x2="-26" y2="26" />
+                    <line x1="26" y1="-26" x2="36" y2="-36" />
+                  </g>
+                  <circle cx="0" cy="0" r="30" fill="#ffe066" stroke="#fab005" stroke-width="3" />
+                  <circle cx="-9" cy="-4" r="3" fill="#7c4a15" />
+                  <circle cx="9" cy="-4" r="3" fill="#7c4a15" />
+                  <path d="M-8,7 Q0,14 8,7" fill="none" stroke="#7c4a15" stroke-width="2.6" stroke-linecap="round" />
+                </g>
+
+                <!-- Fluffy Clouds -->
+                <g class="cloud-drift" fill="#ffffff" opacity="0.92">
+                  <g transform="translate(110, 68)">
+                    <circle cx="0" cy="10" r="20" />
+                    <circle cx="24" cy="4" r="24" />
+                    <circle cx="48" cy="12" r="18" />
+                  </g>
+                  <g transform="translate(310, 48) scale(0.8)">
+                    <circle cx="0" cy="10" r="20" />
+                    <circle cx="24" cy="4" r="24" />
+                    <circle cx="48" cy="12" r="18" />
+                  </g>
+                </g>
+
+                <!-- Background Hills -->
+                <path d="M0,235 Q160,185 330,228 T640,210 L640,370 L0,370 Z" fill="#b2f2bb" />
+                <!-- Foreground Sunny Meadow -->
+                <path d="M0,255 Q200,232 390,254 T640,245 L640,370 L0,370 Z" fill="url(#grassGrad)" />
+
+                <!-- Cute daisies -->
+                <g transform="translate(88, 326)">
+                  <circle cx="0" cy="0" r="8" fill="#ffffff" />
+                  <circle cx="0" cy="0" r="3.5" fill="#ffd43b" />
+                </g>
+                <g transform="translate(360, 336)">
+                  <circle cx="0" cy="0" r="7" fill="#ffffff" />
+                  <circle cx="0" cy="0" r="3" fill="#ffd43b" />
+                </g>
+                <g transform="translate(565, 325)">
+                  <circle cx="0" cy="0" r="8" fill="#ffffff" />
+                  <circle cx="0" cy="0" r="3.5" fill="#ff9ebb" />
+                </g>
+
+                <!-- Lettuce Leaf (appears when feeding) -->
+                <g id="tortoise-lettuce" class="tortoise-lettuce" transform="translate(465, 286)">
+                  <path d="M0,0 C-18,-22 -42,-16 -46,6 C-50,24 -24,34 0,24 C24,34 48,22 44,4 C40,-16 18,-22 0,0 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="3.5" />
+                  <path d="M-26,6 Q0,12 26,4" fill="none" stroke="#a9e34b" stroke-width="3" stroke-linecap="round" />
+                  <path d="M0,22 L0,-6" fill="none" stroke="#a9e34b" stroke-width="3" stroke-linecap="round" />
+                </g>
+
+                <!-- Sulcata Tortoise Character -->
+                <g id="tortoise-character" class="tortoise-character" transform="translate(190, 266)">
+                  <!-- Shadow -->
+                  <ellipse cx="0" cy="48" rx="92" ry="15" fill="#2b8a3e" opacity="0.28" />
+
+                  <!-- Back & Front sturdy legs -->
+                  <g class="tortoise-legs" stroke="#7f5539" stroke-width="3.5" fill="#e6be8a">
+                    <rect class="t-leg leg-back-1" x="-64" y="14" width="26" height="34" rx="11" />
+                    <rect class="t-leg leg-back-2" x="-26" y="16" width="26" height="34" rx="11" />
+                    <rect class="t-leg leg-front-1" x="18" y="16" width="26" height="34" rx="11" />
+                    <rect class="t-leg leg-front-2" x="48" y="14" width="26" height="34" rx="11" />
+                  </g>
+
+                  <!-- Little tail -->
+                  <path d="M-82,12 L-98,18 L-80,22 Z" fill="#e6be8a" stroke="#7f5539" stroke-width="3" stroke-linejoin="round" />
+
+                  <!-- Hard Big Domed Sulcata Shell -->
+                  <path
+                    d="M-82,16 C-80,-56 76,-56 80,16 Z"
+                    fill="#d4a373"
+                    stroke="#6f4e37"
+                    stroke-width="4"
+                  />
+                  <!-- Shell scute dome patterns -->
+                  <g fill="#c28d59" stroke="#6f4e37" stroke-width="2.6">
+                    <polygon points="-32,-26 0,-42 32,-26 24,2 -24,2" />
+                    <polygon points="-66,-4 -36,-22 -28,6 -62,12" />
+                    <polygon points="66,-4 36,-22 28,6 62,12" />
+                  </g>
+                  <!-- Shell rim -->
+                  <rect x="-86" y="10" width="170" height="16" rx="8" fill="#e0b07e" stroke="#6f4e37" stroke-width="3.5" />
+
+                  <!-- Tortoise Head & Neck (nods happily!) -->
+                  <g id="tortoise-head" class="tortoise-head" transform="translate(88, 2)">
+                    <path d="M-16,12 Q4,12 16,-4" fill="none" stroke="#e6be8a" stroke-width="24" stroke-linecap="round" />
+                    <path d="M-16,12 Q4,12 16,-4" fill="none" stroke="#7f5539" stroke-width="3.5" stroke-linecap="round" opacity="0.2" />
+                    <ellipse cx="24" cy="-8" rx="30" ry="24" fill="#ecc796" stroke="#7f5539" stroke-width="3.5" />
+                    <!-- Cheek -->
+                    <ellipse cx="32" cy="-1" rx="7" ry="4.5" fill="#ff9ebb" opacity="0.65" />
+                    <!-- Eye -->
+                    <circle cx="32" cy="-14" r="6" fill="#2b2118" />
+                    <circle cx="34" cy="-16" r="2.2" fill="#ffffff" />
+                    <!-- Smile / Munching mouth -->
+                    <path id="tortoise-mouth" d="M36,2 Q45,7 51,-1" fill="none" stroke="#6f4e37" stroke-width="3" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- Floating effects layer -->
+                <g id="tortoise-fx-layer"></g>
+              </svg>
+            </div>
+
+            <div class="stage-controls">
+              <button id="btn-feed-tortoise" class="action-btn btn-mint" type="button">
+                <span aria-hidden="true">🥬</span>
+                <span>餵菜葉</span>
+              </button>
+            </div>
+
+            <!-- Glowing Open Day Special Road Sign -->
+            <button id="btn-road-sign" class="road-sign-card" type="button">
+              <span class="road-sign-icon" aria-hidden="true">🪧</span>
+              <span class="road-sign-body">
+                <span class="road-sign-title">✨ 開放日特別提示路牌 ✨</span>
+                <span class="road-sign-text">想親眼見見蘇卡達象龜真身？等陣記得去【學校地下】觀看牠喔！</span>
+              </span>
+              <span class="road-sign-audio" aria-hidden="true">🔊</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. QUIZ SCREEN ==================== -->
+      <section id="screen-quiz" class="screen quiz-screen" aria-label="AI 萌寵探險家小測驗">
+        <!-- Active Question View -->
+        <div id="quiz-play-view" class="quiz-play-view">
+          <div class="quiz-header">
+            <div class="quiz-progress" id="quiz-progress" aria-label="題目進度">
+              <span class="progress-star">★</span>
+              <span class="progress-star">★</span>
+              <span class="progress-star">★</span>
+            </div>
+            <div class="quiz-step-label" id="quiz-step-label">第 1 / 3 題</div>
+          </div>
+
+          <div class="quiz-question-card">
+            <h2 id="quiz-question-text" class="quiz-question-text"></h2>
+            <button id="btn-quiz-replay" class="pill-btn btn-replay" type="button">
+              <span aria-hidden="true">🔊</span>
+              <span>再聽一次</span>
+            </button>
+          </div>
+
+          <div id="quiz-options" class="quiz-options" role="group" aria-label="測驗選項"></div>
+
+          <div id="quiz-feedback-bar" class="quiz-feedback-bar" aria-live="polite">
+            <span id="quiz-feedback-text">👆 點一點圖案選擇答案，並聽聽佢嘅名！</span>
+          </div>
+        </div>
+
+        <!-- Victory Badge Screen -->
+        <div id="quiz-badge-view" class="quiz-badge-view hidden" aria-label="探險家徽章">
+          <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+          <div class="badge-card">
+            <div class="badge-ribbons" aria-hidden="true">🎉 🌟 🏆 🌟 🎉</div>
+            <div class="badge-medal">
+              <div class="medal-ring">
+                <span class="medal-star" aria-hidden="true">🏅</span>
+              </div>
+              <div class="badge-pets-row" aria-hidden="true">
+                <div class="mini-pet-badge photo-slot" data-animal="zebrafish">
+                  <img class="pet-photo" src="./zebrafish.jpg" alt="斑馬魚" draggable="false" />
+                  <div class="svg-fallback"></div>
+                </div>
+                <div class="mini-pet-badge photo-slot" data-animal="gecko">
+                  <img class="pet-photo" src="./gecko.jpg" alt="守宮" draggable="false" />
+                  <div class="svg-fallback"></div>
+                </div>
+                <div class="mini-pet-badge photo-slot" data-animal="tortoise">
+                  <img class="pet-photo" src="./tortoise.jpg" alt="蘇卡達象龜" draggable="false" />
+                  <div class="svg-fallback"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="badge-congrats">太棒啦！全部答啱晒！</div>
+            <h2 class="badge-exact-title">樂天小小AI科技館 —— AI 萌寵探險站小小探險家</h2>
+            <p class="badge-photo-hint">📸 爸爸媽媽快啲幫小小探險家影相留念啦！</p>
+
+            <div class="badge-actions">
+              <button id="btn-quiz-restart" class="action-btn btn-aqua" type="button">
+                <span aria-hidden="true">🔄</span>
+                <span>再玩一次</span>
+              </button>
+              <button id="btn-badge-home" class="action-btn btn-sunny" type="button" data-nav="home">
+                <span aria-hidden="true">🏠</span>
+                <span>返回大廳</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
