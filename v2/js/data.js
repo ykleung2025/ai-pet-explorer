@@ -1,0 +1,437 @@
+/* =========================================================
+   AI 萌寵探險站 v2 —— 廣東話第一身互動內容與題庫
+   實物動物：1. 魚魚（孔雀魚、斑馬魚、鼠魚）  2. 豹紋守宮
+   ========================================================= */
+
+window.PET_DATA = (() => {
+  'use strict';
+
+  const STICKER_PATH = {
+    fish: (name) => `./assets/stickers/fish/${name}.png`,
+    gecko: (name) => `./assets/stickers/gecko/${name}.png`
+  };
+
+  /* -------------------- 1. 入場熱身：愛護動物小守則 -------------------- */
+  const INTRO_QUESTIONS = [
+    {
+      id: 'rule-quiet',
+      speaker: '🐠 魚魚 & 🦎 守宮問你呀：',
+      question: '「一陣行去課室睇我哋嘅時候，小朋友應該點做先最乖呀？」',
+      fishIdle: 'curious',
+      geckoIdle: 'curious',
+      options: [
+        {
+          id: 'quiet',
+          icon: '🤫',
+          label: '輕聲講嘢、用眼睇，唔拍打玻璃',
+          correct: true,
+          fishReact: 'happy',
+          geckoReact: 'happy',
+          feedback: '🎉 答啱晒！你咁溫柔唔拍玻璃，我哋就唔會嚇親，仲會游過嚟同你打招呼添！'
+        },
+        {
+          id: 'knock',
+          icon: '👊',
+          label: '大聲叫佢哋、大力拍打玻璃箱',
+          correct: false,
+          fishReact: 'shock',
+          geckoReact: 'angry',
+          feedback: '😱 哎呀！拍玻璃會好大聲嚇親魚魚同守宮㗎！試下揀另一個溫柔啲嘅方法啦～'
+        }
+      ]
+    },
+    {
+      id: 'rule-flash',
+      speaker: '🦎 豹紋守宮眨眨眼問你：',
+      question: '「如果想同我哋影靚相留念，相機可唔可以開好光嘅『閃光燈』呀？」',
+      fishIdle: 'hi',
+      geckoIdle: 'peek',
+      options: [
+        {
+          id: 'flash-on',
+          icon: '⚡',
+          label: '開最大嘅閃光燈照住佢哋影相',
+          correct: false,
+          fishReact: 'sad',
+          geckoReact: 'fire',
+          feedback: '🙈 閃光燈太刺眼啦！會令我哋隻眼好唔舒服㗎～快啲再試下揀另一個答案！'
+        },
+        {
+          id: 'flash-off',
+          icon: '📷',
+          label: '熄咗閃光燈，輕輕影靚相',
+          correct: true,
+          fishReact: 'cool',
+          geckoReact: 'cool',
+          feedback: '🌟 好叻呀！熄咗閃光燈我哋隻眼最舒服，即刻擺個最型甫士畀你影相！'
+        }
+      ]
+    }
+  ];
+
+  /* -------------------- 2. 兩大動物探索站 -------------------- */
+  const STATIONS = {
+    fish: {
+      id: 'fish',
+      name: '魚魚探索站',
+      speciesLine: '孔雀魚・斑馬魚・鼠魚',
+      speakerName: '🐠 我係魚魚小隊（斑馬魚代表）！',
+      realPhoto: './assets/fish.jpg',
+      realPhotoCaption: '課室魚缸入面住咗活潑嘅斑馬魚、靚靚尾巴嘅孔雀魚，同埋喺缸底執食碎嘅鼠魚！',
+      defaultSticker: 'hi',
+      observeStampId: 'fish-observe',
+      feedStampId: 'fish-feed',
+      observeStampTitle: '獲得「魚魚觀察印仔」！',
+      observeStampDesc: '你雙眼好精靈呀！已經係專業嘅魚魚小小紀錄員喇！',
+      observeStampSticker: 'cool',
+      feedStampTitle: '獲得「魚魚餵食印仔」！',
+      feedStampDesc: '魚魚小隊食到飽飽好開心！多謝你呢位滿分小飼養員！',
+      feedStampSticker: 'happy',
+      welcomeObserve:
+        '哈囉小偵探！我係斑馬魚，我同孔雀魚、鼠魚一齊住喺課室魚缸度！快啲抬起頭望下真魚缸，話我知你見到我哋做緊咩呀？',
+      welcomeFeed:
+        '游水游到好肚餓呀！快啲喺下面揀啱我哋食嘅食物餵我，餵啱 2 次就送你「魚魚餵食印仔」喔！',
+      welcomeChat:
+        '你想知多啲我哋斑馬魚、孔雀魚同鼠魚嘅小秘密嗎？點下面嘅問題掣，我就即刻答你！',
+      observeGuide: '快啲抬頭睇睇課室真魚缸，點一下你見到嘅畫面！（每一個發現都好棒，無答錯㗎～）',
+
+      observeOptions: [
+        {
+          id: 'fish-fast',
+          title: '游得好快、追來追去！',
+          sub: '特別係有間條嘅斑馬魚',
+          sticker: 'fast',
+          bubble: '咻咻咻～係我呀！我游水真係好似小賽車咁快㗎！',
+          fact: '【魚魚冷知識】斑馬魚身上有好似斑馬嘅藍白間條，天生鍾意成群結隊快速游水，佢哋仲曾經乘搭太空船上太空做科學實驗添！'
+        },
+        {
+          id: 'fish-guppy',
+          title: '見到孔雀魚靚靚大尾巴！',
+          sub: '好似彩色小裙仔飄下飄下',
+          sticker: 'sing',
+          bubble: '嘩～你見到我啲孔雀魚好朋友啦！佢哋條尾巴係咪好似彩虹咁靚呢？',
+          fact: '【魚魚冷知識】孔雀魚嘅尾巴色彩繽紛，好似孔雀開屏咁靚，佢哋游水嘅時候尾巴會輕輕搖擺，係魚缸入面嘅小小舞蹈家！'
+        },
+        {
+          id: 'fish-cory',
+          title: '鼠魚喺魚缸底度搵食！',
+          sub: '貼住水底沙石慢慢郁',
+          sticker: 'sleep',
+          bubble: '你觀察得好仔細呀！嗰隻喺缸底勤力搵食嘅，就係我哋嘅鼠魚好朋友！',
+          fact: '【魚魚冷知識】鼠魚嘴邊有小小嘅「觸鬚」，鍾意留喺魚缸最底層幫忙搵沉落去嘅食物碎，係魚缸入面最勤力嘅「小小吸塵機」喔！'
+        },
+        {
+          id: 'fish-hide',
+          title: '匿喺水草或者裝飾後面！',
+          sub: '同我哋玩緊捉迷藏',
+          sticker: 'hide',
+          bubble: '嘻嘻，估唔到咁都被你搵到！水草同城堡係我哋嘅秘密基地嚟㗎！',
+          fact: '【魚魚冷知識】水草唔單止可以幫魚魚遮陰同玩捉迷藏，仲可以喺有光嘅時候放出氧氣，令魚缸嘅水更清新舒服！'
+        }
+      ],
+
+      foods: [
+        {
+          id: 'flakes',
+          emoji: '🥣',
+          name: '魚糧薄片',
+          correct: true,
+          sticker: 'eat',
+          happySticker: 'happy',
+          reply: '嘩～香噴噴嘅魚糧薄片呀！我同孔雀魚即刻游上水面食飯，好好味呀，多謝你！'
+        },
+        {
+          id: 'shrimp',
+          emoji: '🦐',
+          name: '豐年蝦／紅蟲',
+          correct: true,
+          sticker: 'eat',
+          happySticker: 'love',
+          reply: '哇！係營養豐富嘅豐年蝦呀！食完我哋成隊魚魚都精神爽利，游得仲快！'
+        },
+        {
+          id: 'wafer',
+          emoji: '🌿',
+          name: '沉底飼料',
+          correct: true,
+          sticker: 'plant',
+          happySticker: 'happy',
+          reply: '你好細心呀！沉底飼料慢慢跌落魚缸底，啱晒鼠魚好朋友喺下面慢慢歎！'
+        },
+        {
+          id: 'chocolate',
+          emoji: '🍫',
+          name: '朱古力',
+          correct: false,
+          sticker: 'shock',
+          reply: '哎呀唔得呀！朱古力又甜又會溶喺水度整污糟魚缸，我哋魚魚食咗會肚痛㗎！'
+        },
+        {
+          id: 'chips',
+          emoji: '🍟',
+          name: '香脆薯片',
+          correct: false,
+          sticker: 'sad',
+          reply: '嗚嗚～薯片又油又鹹，落咗水會令我哋呼吸唔到㗎！薯片留返畀人類食啦～'
+        },
+        {
+          id: 'icecream',
+          emoji: '🍦',
+          name: '凍冰冰雪糕',
+          correct: false,
+          sticker: 'angry',
+          reply: '好凍呀打冷震！雪糕有奶又有糖，仲會整凍魚缸水，我哋食唔到雪糕㗎！'
+        }
+      ],
+
+      chatPresets: [
+        {
+          id: 'diff',
+          icon: '🌈',
+          question: '斑馬魚、孔雀魚同鼠魚點分呀？',
+          sticker: 'front',
+          answer: '好易分㗎！我「斑馬魚」身上有一條條藍白間條；「孔雀魚」條尾巴七彩飄逸好似花裙；「鼠魚」最鍾意貼住魚缸底游，好似小小吸塵機！'
+        },
+        {
+          id: 'space',
+          icon: '🚀',
+          question: '聽講斑馬魚真係上過太空？',
+          sticker: 'cool',
+          answer: '係真㗎！型唔型先？因為我哋細細條又好健康，科學家叔叔阿姨曾經帶我哋坐太空船上太空站做科學實驗，我係太空小勇士嚟㗎！'
+        },
+        {
+          id: 'sleep',
+          icon: '😴',
+          question: '魚魚夜晚點樣瞓覺㗎？',
+          sticker: 'sleep',
+          answer: '我哋魚魚係無眼皮㗎，所以瞓覺嗰陣隻眼仲係擘大㗎！不過我哋會停喺水草附近唔點郁，靜靜地發甜夢～'
+        },
+        {
+          id: 'cory',
+          icon: '🧹',
+          question: '點解鼠魚成日留喺缸底？',
+          sticker: 'castle',
+          answer: '因為鼠魚係魚缸嘅清潔小幫手！佢嘴仔向下，仲有小觸鬚，專門喺沙石度搵返沉落底嘅魚糧，唔會浪費食物！'
+        },
+        {
+          id: 'breathe',
+          icon: '🫧',
+          question: '你哋喺水入面點樣抖氣？',
+          sticker: 'jump',
+          answer: '我哋面珠旁邊有「魚鰓」㗎！當我哋飲一啖水再由魚鰓流返出嚟，就可以吸到水入面嘅氧氣，仲會吐出可愛小泡泡添！'
+        }
+      ]
+    },
+
+    gecko: {
+      id: 'gecko',
+      name: '守宮探索站',
+      speciesLine: '微笑小精靈・豹紋守宮',
+      speakerName: '🦎 我係微笑小精靈豹紋守宮！',
+      realPhoto: './assets/gecko.jpg',
+      realPhotoCaption: '課室暖暖生態箱入面住住性格溫馴、嘴角成日笑咪咪嘅豹紋守宮！',
+      defaultSticker: 'hi',
+      observeStampId: 'gecko-observe',
+      feedStampId: 'gecko-feed',
+      observeStampTitle: '獲得「守宮觀察印仔」！',
+      observeStampDesc: '你觀察得超細心呀！已經解鎖守宮嘅小秘密喇！',
+      observeStampSticker: 'cool',
+      feedStampTitle: '獲得「守宮餵食印仔」！',
+      feedStampDesc: '咬咬咬～我食到肥嘟嘟好滿足呀！你係最棒嘅小飼養員！',
+      feedStampSticker: 'happy',
+      welcomeObserve:
+        '哈囉小偵探！我係成日笑咪咪嘅豹紋守宮！快啲輕輕望下課室個生態箱，你搵唔搵到我喺邊度、條尾係點樣㗎？',
+      welcomeFeed:
+        '我個肚仔咕咕叫喇！快啲喺下面揀啱我食嘅健康大餐，餵啱 2 次就蓋「守宮餵食印仔」畀你喔！',
+      welcomeChat:
+        '小朋友對我有無好奇嘅問題呀？點一下下面嘅大按鈕，等我親口話你知我嘅秘密！',
+      observeGuide: '快啲輕輕望下課室真實守宮箱，點一下你觀察到嘅畫面！（全部答案都會獲讚賞㗎～）',
+
+      observeOptions: [
+        {
+          id: 'gecko-cave',
+          title: '匿喺山洞／屋仔入面！',
+          sub: '靜靜地喺裡面唞緊涼',
+          sticker: 'cave',
+          bubble: '嘿嘿，畀你喺山洞口發現咗我！裡面暗暗哋好有安全感呀～',
+          fact: '【守宮冷知識】豹紋守宮係黃昏同夜晚先最精神嘅小精靈，日頭好鍾意躲喺山洞屋仔入面休息，保護自己唔會曬親！'
+        },
+        {
+          id: 'gecko-tail',
+          title: '見到肥嘟嘟嘅波點尾巴！',
+          sub: '一條脹卜卜、有花紋嘅大尾',
+          sticker: 'tail',
+          bubble: '你留意到我條靚靚大尾巴呀？呢條係我最自豪嘅「秘密法寶」嚟㗎！',
+          fact: '【守宮冷知識】豹紋守宮條肥嘟嘟嘅尾巴裝滿咗營養同脂肪，好似隨身背囊「小飯盒」，代表佢食得好健康好飽足喔！'
+        },
+        {
+          id: 'gecko-sleep',
+          title: '合埋眼暖笠笠瞓緊覺！',
+          sub: '趴喺度好舒服咁休息',
+          sticker: 'sleep',
+          bubble: '呼～暖笠笠好舒服呀！唔好意思呀，我啱啱喺度瞓緊美容覺～',
+          fact: '【守宮冷知識】大多數壁虎都無眼皮，但豹紋守宮好特別——佢哋有真正嘅眼皮，可以好似小朋友咁合埋眼瞓覺同眨眼睛㗎！'
+        },
+        {
+          id: 'gecko-walk',
+          title: '行出嚟爬石頭／望住我哋！',
+          sub: '笑咪咪周圍散步探險',
+          sticker: 'climb',
+          bubble: '哈囉！我聽到你遵守守則輕聲講嘢，所以特登行出嚟同你 say hi 呀！',
+          fact: '【守宮冷知識】豹紋守宮嘅嘴角天生微微向上彎，所以無論幾時望住佢，都好似成日對住你笑咪咪咁，性格非常溫馴！'
+        }
+      ],
+
+      foods: [
+        {
+          id: 'mealworm',
+          emoji: '🪱',
+          name: '肥美麵包蟲',
+          correct: true,
+          sticker: 'eat',
+          happySticker: 'happy',
+          reply: '哇！係我最愛嘅麵包蟲呀！睇我伸出粉紅小舌仔一啖咬住，脆卜卜超好味！'
+        },
+        {
+          id: 'cricket',
+          emoji: '🦗',
+          name: '活力小蟋蟀',
+          correct: true,
+          sticker: 'eat',
+          happySticker: 'love',
+          reply: '太正啦！小蟋蟀有好多蛋白質，幫我長大仲令我條尾巴保持肥嘟嘟！'
+        },
+        {
+          id: 'water',
+          emoji: '💧',
+          name: '乾淨清水',
+          correct: true,
+          sticker: 'warm',
+          happySticker: 'happy',
+          reply: '舔舔舔～飲啖乾淨清水最解渴！保持水份充足，我蛻皮嗰陣都會更順利！'
+        },
+        {
+          id: 'chocolate',
+          emoji: '🍫',
+          name: '朱古力',
+          correct: false,
+          sticker: 'sad',
+          reply: '嗚嗚唔好呀！我係食昆蟲嘅守宮，朱古力太甜啦，我個細肚仔消化唔到㗎！'
+        },
+        {
+          id: 'chips',
+          emoji: '🍟',
+          name: '香脆薯片',
+          correct: false,
+          sticker: 'fire',
+          reply: '好鹹好熱氣呀！食咗人類嘅零食薯片，我會口渴到好似想噴火咁㗎！'
+        },
+        {
+          id: 'icecream',
+          emoji: '🍦',
+          name: '凍冰冰雪糕',
+          correct: false,
+          sticker: 'angry',
+          reply: '唔得唔得！我係鍾意暖笠笠嘅小精靈，食凍冰冰嘅雪糕我會凍親肚痛㗎！'
+        }
+      ],
+
+      chatPresets: [
+        {
+          id: 'tail',
+          icon: '💛',
+          question: '點解你條尾咁肥嘟嘟呀？',
+          sticker: 'tail',
+          answer: '哈哈！因為我將平時食落肚嘅營養都儲晒喺尾巴入面！條尾越肥嘟嘟，就代表我越健康、平時食得越飽喔！'
+        },
+        {
+          id: 'smile',
+          icon: '😊',
+          question: '你係咪成日都笑咪咪？',
+          sticker: 'hi',
+          answer: '係呀！我天生嘴角向上彎，無論開心定發緊呆都好似笑緊咁！見到小朋友咁有禮貌，我仲開心到笑得更大力！'
+        },
+        {
+          id: 'warm',
+          icon: '☀️',
+          question: '你最鍾意住喺幾暖嘅地方？',
+          sticker: 'warm',
+          answer: '我原本嘅老家喺暖笠笠嘅乾燥草地同沙漠邊緣，所以我最鍾意生態箱暖暖哋，趴喺暖墊上面曬太陽最舒服！'
+        },
+        {
+          id: 'blink',
+          icon: '👀',
+          question: '你識唔識得眨眼㗎？',
+          sticker: 'peek',
+          answer: '我識㗎！其他爬牆壁虎要用條脷舔眼珠清潔，但我係豹紋守宮，我有真眼皮，可以眨眨眼賣萌同閉眼瞓覺！'
+        },
+        {
+          id: 'touch',
+          icon: '👋',
+          question: '我可唔可以摸下你呀？',
+          sticker: 'love',
+          answer: '多謝你咁錫我呀！不過開放日好多小朋友嚟探我，為咗唔好嚇親我或者整傷我條尾巴，今日用眼仔溫柔睇我同我傾計就最乖啦！'
+        }
+      ]
+    }
+  };
+
+  /* -------------------- 3. 離線自訂發問智能廣東話回應 -------------------- */
+  function getOfflineSmartReply(petId, rawQuestion) {
+    const q = (rawQuestion || '').trim();
+    const st = STATIONS[petId];
+    if (!q) {
+      return { sticker: 'curious', text: '你想問我咩呀？可以再講多次畀我聽喔！' };
+    }
+
+    if (petId === 'fish') {
+      if (/食|肚餓|糧|蟲/.test(q)) {
+        return { sticker: 'eat', text: '我最鍾意食魚糧薄片同豐年蝦，鼠魚就鍾意食沉底飼料！記住唔好餵朱古力或薯片呀～' };
+      }
+      if (/瞓|覺|夜|眼/.test(q)) {
+        return { sticker: 'sleep', text: '我哋魚魚無眼皮，瞓覺嗰陣隻眼係擘大㗎，會靜靜地浮喺水草附近休息！' };
+      }
+      if (/名|歲|大|長|幾/.test(q)) {
+        return { sticker: 'hi', text: '我哋魚缸住咗斑馬魚、孔雀魚同鼠魚三個好朋友家族，大家都係細細條好精靈嘅科學室小明星！' };
+      }
+      if (/太空|火箭|實驗/.test(q)) {
+        return { sticker: 'cool', text: '講起我就威啦！我哋斑馬魚曾經乘搭太空船去過太空站做科學實驗，係真正嘅太空小勇士！' };
+      }
+      if (/孔雀|鼠魚|斑馬/.test(q)) {
+        return { sticker: 'front', text: '斑馬魚有藍白間條游得超快、孔雀魚條尾七彩好似舞裙、鼠魚喺缸底幫手做清潔小吸塵機！' };
+      }
+      return {
+        sticker: 'happy',
+        text: `「${q}」呢個問題問得好叻呀！我哋魚魚喺水入面最開心就係見到你咁愛護小動物，記得多啲抬頭睇下課室真魚缸觀察我哋喔！`
+      };
+    }
+
+    // Gecko smart offline replies
+    if (/食|肚餓|蟲|蟋蟀|水/.test(q)) {
+      return { sticker: 'eat', text: '我最鍾意食肥美麵包蟲同小蟋蟀，仲會飲乾淨清水！人類嘅雪糕同薯片我唔食得㗎～' };
+    }
+    if (/尾|肥|斷/.test(q)) {
+      return { sticker: 'tail', text: '我條肥嘟嘟嘅尾巴裝滿晒營養同能量！記得唔好拉我條尾呀，保護好佢我就最健康！' };
+    }
+    if (/瞓|覺|眼|眨/.test(q)) {
+      return { sticker: 'sleep', text: '我有真眼皮㗎，日頭鍾意匿喺山洞合埋眼瞓晏覺，到咗黃昏同夜晚就最精神！' };
+    }
+    if (/咬|痛|惡|溫馴|摸/.test(q)) {
+      return { sticker: 'love', text: '我性格好溫馴，成日笑咪咪㗎！只要唔拍玻璃、唔開閃光燈，靜靜地睇我我就好開心！' };
+    }
+    if (/暖|凍|燈|熱/.test(q)) {
+      return { sticker: 'warm', text: '我最鍾意暖笠笠嘅環境，趴喺暖墊上面好似曬緊日光浴咁舒服呀！' };
+    }
+    return {
+      sticker: 'wave',
+      text: `「${q}」你問得真係好有趣呀！我係微笑小精靈豹紋守宮，好高興同你做朋友，記得搵埋我個秘密山洞同肥尾巴喔！`
+    };
+  }
+
+  return {
+    STICKER_PATH,
+    INTRO_QUESTIONS,
+    STATIONS,
+    getOfflineSmartReply
+  };
+})();

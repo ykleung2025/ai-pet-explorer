@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AI 萌寵探險站 —— 開放日小小動物守護員</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Soft storybook floating decor -->
+    <div class="bg-decor" aria-hidden="true">
+      <div class="bg-blob blob-1"></div>
+      <div class="bg-blob blob-2"></div>
+      <div class="bg-blob blob-3"></div>
+      <span class="bg-sparkle sp-1">✦</span>
+      <span class="bg-sparkle sp-2">★</span>
+      <span class="bg-sparkle sp-3">✦</span>
+      <span class="bg-sparkle sp-4">✧</span>
+    </div>
+
+    <!-- ==================== PERSISTENT TOP BAR ==================== -->
+    <header class="top-bar">
+      <div class="top-left">
+        <button id="btn-back-map" class="nav-pill btn-back hidden" type="button" aria-label="返回探索地圖">
+          <span aria-hidden="true">🗺️</span>
+          <span>返回地圖</span>
+        </button>
+        <div id="brand-badge" class="brand-badge">
+          <span aria-hidden="true">🐾</span>
+          <span>AI 萌寵探險站</span>
+        </div>
+      </div>
+
+      <!-- 4-Slot Electronic Stamp Collector (shown after unlocking Detective Pass) -->
+      <div id="stamp-bar" class="stamp-bar hidden" aria-label="電子印仔收集進度">
+        <button class="stamp-slot" data-stamp-slot="fish-observe" type="button" title="魚魚觀察印仔">
+          <span class="stamp-empty">🐠</span>
+          <img class="stamp-earned-img" src="./assets/stickers/fish/cool.png" alt="魚魚觀察印仔" draggable="false" />
+          <span class="stamp-slot-label">魚魚觀察</span>
+        </button>
+        <button class="stamp-slot" data-stamp-slot="fish-feed" type="button" title="魚魚餵食印仔">
+          <span class="stamp-empty">🫧</span>
+          <img class="stamp-earned-img" src="./assets/stickers/fish/happy.png" alt="魚魚餵食印仔" draggable="false" />
+          <span class="stamp-slot-label">魚魚餵食</span>
+        </button>
+        <button class="stamp-slot" data-stamp-slot="gecko-observe" type="button" title="守宮觀察印仔">
+          <span class="stamp-empty">🦎</span>
+          <img class="stamp-earned-img" src="./assets/stickers/gecko/cool.png" alt="守宮觀察印仔" draggable="false" />
+          <span class="stamp-slot-label">守宮觀察</span>
+        </button>
+        <button class="stamp-slot" data-stamp-slot="gecko-feed" type="button" title="守宮餵食印仔">
+          <span class="stamp-empty">🪱</span>
+          <img class="stamp-earned-img" src="./assets/stickers/gecko/happy.png" alt="守宮餵食印仔" draggable="false" />
+          <span class="stamp-slot-label">守宮餵食</span>
+        </button>
+      </div>
+
+      <div class="top-right">
+        <button id="btn-mute" class="nav-pill btn-mute" type="button" aria-pressed="false" aria-label="切換音效開關">
+          <span id="mute-icon" aria-hidden="true">🔊</span>
+          <span id="mute-label">有聲</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN STAGE ==================== -->
+    <main class="main-stage">
+      <!-- ==================== 1. INTRO: ANIMAL ETIQUETTE WARM-UP ==================== -->
+      <section id="screen-intro" class="screen active" aria-label="入場熱身：愛護動物小守則">
+        <div class="intro-container">
+          <div class="intro-header">
+            <div class="stage-pill">✨ 開放日入場熱身 ✨</div>
+            <h1 class="main-title">愛護動物小守則</h1>
+            <div id="intro-progress" class="intro-progress">第 1 / 2 題</div>
+          </div>
+
+          <div class="intro-hosts-card">
+            <div class="hosts-duo">
+              <div class="host-avatar-wrap">
+                <img id="intro-fish-img" class="host-sticker" src="./assets/stickers/fish/hi.png" alt="斑馬魚" draggable="false" />
+              </div>
+              <div class="host-avatar-wrap">
+                <img id="intro-gecko-img" class="host-sticker" src="./assets/stickers/gecko/wave.png" alt="豹紋守宮" draggable="false" />
+              </div>
+            </div>
+
+            <div class="speech-bubble speech-bubble-center">
+              <div id="intro-speaker-tag" class="speaker-tag">🐠 魚魚 &amp; 🦎 守宮話你知：</div>
+              <p id="intro-question-text" class="bubble-text"></p>
+            </div>
+          </div>
+
+          <div id="intro-options" class="intro-options" role="group" aria-label="小守則選項"></div>
+
+          <div id="intro-feedback" class="feedback-banner hidden" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. DETECTIVE PASS UNLOCK ==================== -->
+      <section id="screen-pass" class="screen" aria-label="解鎖小小動物偵探證">
+        <div class="pass-container">
+          <div class="detective-card">
+            <div class="pass-ribbon">🎉 過關解鎖 🎉</div>
+            <div class="pass-avatars">
+              <img class="pass-sticker" src="./assets/stickers/fish/cool.png" alt="斑馬魚偵探" draggable="false" />
+              <div class="pass-medal-center">🔍</div>
+              <img class="pass-sticker" src="./assets/stickers/gecko/cool.png" alt="守宮偵探" draggable="false" />
+            </div>
+            <h2 class="pass-title">小小動物偵探證</h2>
+            <p class="pass-subtitle">
+              你記住晒「<strong>輕聲說話、唔拍玻璃、唔開閃光燈</strong>」啦！<br />
+              我哋好放心邀請你入嚟探險呀！
+            </p>
+            <div class="pass-rules-chips">
+              <span>🤫 輕聲細語</span>
+              <span>🙌 唔拍玻璃</span>
+              <span>📷 關閃光燈</span>
+            </div>
+            <button id="btn-enter-map" class="big-cta-btn btn-gold" type="button">
+              <span aria-hidden="true">🗺️</span>
+              <span>出發去探索地圖！</span>
+              <span aria-hidden="true">➜</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. MAIN EXPLORER MAP ==================== -->
+      <section id="screen-map" class="screen" aria-label="主探索地圖">
+        <div class="map-container">
+          <div class="map-hero">
+            <div class="map-greeting-bubble">
+              <img id="map-guide-sticker" class="map-guide-img" src="./assets/stickers/gecko/wave.png" alt="導遊萌寵" draggable="false" />
+              <div class="map-greeting-body">
+                <div class="speaker-tag">🔍 小小動物偵探任務</div>
+                <p id="map-greeting-text" class="bubble-text">
+                  哈囉小偵探！快啲揀一個探索站，觀察課室真動物同餵我哋食嘢，集齊 4 個電子印仔換實體貼紙啦！
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="station-cards-grid">
+            <!-- Fish Station Card -->
+            <button class="station-card card-fish" type="button" data-open-station="fish">
+              <div class="station-card-top">
+                <span class="station-tag tag-fish">🐠 課室魚缸</span>
+                <span id="map-fish-count" class="station-progress-pill">0 / 2 印仔</span>
+              </div>
+
+              <div class="station-photo-frame photo-slot" data-pet="fish">
+                <img class="real-photo" src="./assets/fish.jpg" alt="課室實物魚缸：孔雀魚、斑馬魚、鼠魚" draggable="false" />
+                <div class="photo-fallback fallback-fish">
+                  <img class="fallback-sticker" src="./assets/stickers/fish/hi.png" alt="魚魚好朋友" draggable="false" />
+                </div>
+              </div>
+
+              <div class="station-info">
+                <h2 class="station-name">🐠 魚魚探索站</h2>
+                <p class="station-species">孔雀魚・斑馬魚・鼠魚</p>
+              </div>
+
+              <div class="station-mini-stamps">
+                <span id="mini-fish-observe" class="mini-stamp-chip">🔍 實物尋寶</span>
+                <span id="mini-fish-feed" class="mini-stamp-chip">🍽️ 餵食挑戰</span>
+              </div>
+
+              <div class="station-enter-cta cta-fish">入去探魚魚 ➜</div>
+            </button>
+
+            <!-- Gecko Station Card -->
+            <button class="station-card card-gecko" type="button" data-open-station="gecko">
+              <div class="station-card-top">
+                <span class="station-tag tag-gecko">🦎 課室生態箱</span>
+                <span id="map-gecko-count" class="station-progress-pill">0 / 2 印仔</span>
+              </div>
+
+              <div class="station-photo-frame photo-slot" data-pet="gecko">
+                <img class="real-photo" src="./assets/gecko.jpg" alt="課室實物豹紋守宮" draggable="false" />
+                <div class="photo-fallback fallback-gecko">
+                  <img class="fallback-sticker" src="./assets/stickers/gecko/hi.png" alt="豹紋守宮" draggable="false" />
+                </div>
+              </div>
+
+              <div class="station-info">
+                <h2 class="station-name">🦎 守宮探索站</h2>
+                <p class="station-species">微笑小精靈・豹紋守宮</p>
+              </div>
+
+              <div class="station-mini-stamps">
+                <span id="mini-gecko-observe" class="mini-stamp-chip">🔍 實物尋寶</span>
+                <span id="mini-gecko-feed" class="mini-stamp-chip">🍽️ 餵食挑戰</span>
+              </div>
+
+              <div class="station-enter-cta cta-gecko">入去探守宮 ➜</div>
+            </button>
+          </div>
+
+          <!-- Appears when all 4 stamps collected -->
+          <div id="map-cert-banner" class="map-cert-banner hidden">
+            <button id="btn-open-cert" class="big-cta-btn btn-gold" type="button">
+              <span aria-hidden="true">🏅</span>
+              <span>集齊 4 個印仔！打開小小動物守護員證書</span>
+              <span aria-hidden="true">🎉</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. ANIMAL STATION (FISH / GECKO) ==================== -->
+      <section id="screen-station" class="screen station-screen" aria-label="動物探索站">
+        <div class="station-shell">
+          <!-- Mode Tabs -->
+          <nav class="mode-tabs" role="tablist" aria-label="關卡切換">
+            <button id="tab-observe" class="mode-tab active" type="button" role="tab" data-mode="observe">
+              <span class="tab-emoji" aria-hidden="true">🔍</span>
+              <span class="tab-text">關卡 A｜實物尋寶</span>
+              <span id="tab-badge-observe" class="tab-done-badge hidden">✓</span>
+            </button>
+            <button id="tab-feed" class="mode-tab" type="button" role="tab" data-mode="feed">
+              <span class="tab-emoji" aria-hidden="true">🍽️</span>
+              <span class="tab-text">關卡 B｜餵食挑戰</span>
+              <span id="tab-badge-feed" class="tab-done-badge hidden">✓</span>
+            </button>
+            <button id="tab-chat" class="mode-tab" type="button" role="tab" data-mode="chat">
+              <span class="tab-emoji" aria-hidden="true">💬</span>
+              <span class="tab-text">同寵物傾計</span>
+            </button>
+          </nav>
+
+          <!-- Live Pet Stage + First-Person Cantonese Speech Bubble -->
+          <div class="pet-stage-header">
+            <div id="pet-character-stage" class="pet-character-stage">
+              <div id="pet-fx-burst" class="pet-fx-burst" aria-hidden="true"></div>
+              <img
+                id="station-pet-sticker"
+                class="station-pet-sticker"
+                src="./assets/stickers/fish/hi.png"
+                alt="互動萌寵"
+                draggable="false"
+              />
+              <button id="btn-view-real-photo" class="real-photo-pill" type="button" title="睇課室小明星真身相片">
+                📸 睇真身
+              </button>
+            </div>
+
+            <div class="speech-bubble speech-bubble-left">
+              <div class="speech-header-row">
+                <span id="station-speaker-name" class="speaker-tag">🐠 我係魚魚小隊！</span>
+                <span id="station-mode-hint" class="mode-hint-chip">小小紀錄員</span>
+              </div>
+              <p id="station-bubble-text" class="bubble-text"></p>
+            </div>
+          </div>
+
+          <!-- MODE A: REAL-WORLD OBSERVATION TREASURE HUNT -->
+          <div id="panel-observe" class="mode-panel active">
+            <div class="panel-prompt-bar">
+              <span aria-hidden="true">👀</span>
+              <span id="observe-guide-text">快啲抬頭睇睇課室真魚缸，點一下你見到嘅畫面！（全部答案都啱㗎～）</span>
+            </div>
+            <div id="observe-options-grid" class="observe-options-grid"></div>
+            <div id="observe-fact-box" class="fact-callout hidden" aria-live="polite">
+              <span class="fact-icon" aria-hidden="true">💡</span>
+              <div id="observe-fact-text" class="fact-body"></div>
+            </div>
+          </div>
+
+          <!-- MODE B: FEEDING CHALLENGE -->
+          <div id="panel-feed" class="mode-panel">
+            <div class="feed-status-bar">
+              <div class="feed-instruction">👆 點下面嘅食物餵畀我食，餵啱 <strong>2 次</strong> 就拎到電子印仔！</div>
+              <div id="feed-hearts-progress" class="feed-hearts-progress" aria-label="餵食進度">
+                <span class="feed-heart">🤍</span>
+                <span class="feed-heart">🤍</span>
+                <span id="feed-count-text" class="feed-count-text">0 / 2</span>
+              </div>
+            </div>
+            <div id="feed-options-grid" class="feed-options-grid"></div>
+          </div>
+
+          <!-- MODE C: CHAT WITH PET -->
+          <div id="panel-chat" class="mode-panel">
+            <div class="chat-top-row">
+              <div class="panel-prompt-bar">
+                <span aria-hidden="true">💬</span>
+                <span>一按即問！小朋友想問我咩問題呀？</span>
+              </div>
+              <button id="btn-ai-settings" class="helper-mini-btn" type="button" title="老師／助手可選配 AI 連線設定">
+                ⚙️ AI 設定
+              </button>
+            </div>
+
+            <div id="chat-questions-grid" class="chat-questions-grid"></div>
+
+            <!-- Optional Free-Text AI Ask Box (works offline with smart keyword matching or optional AI endpoint) -->
+            <form id="chat-custom-form" class="chat-custom-form">
+              <input
+                id="chat-custom-input"
+                class="chat-custom-input"
+                type="text"
+                placeholder="助手亦可輸入小朋友其他問題（支援離線可愛回應）..."
+                autocomplete="off"
+              />
+              <button class="chat-send-btn" type="submit">發問 ✨</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. GUARDIAN CERTIFICATE (4/4 STAMPS) ==================== -->
+      <section id="screen-certificate" class="screen" aria-label="小小動物守護員證書">
+        <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+        <div class="cert-wrapper">
+          <div class="cert-card">
+            <div class="cert-confetti-banner" aria-hidden="true">🎉 🌟 🏆 🌟 🎉</div>
+
+            <div class="cert-pets-celebrate">
+              <img class="cert-pet-sticker" src="./assets/stickers/fish/happy.png" alt="開心魚魚" draggable="false" />
+              <div class="cert-medal-ring">
+                <span>🏅</span>
+              </div>
+              <img class="cert-pet-sticker" src="./assets/stickers/gecko/love.png" alt="愛心守宮" draggable="false" />
+            </div>
+
+            <div class="cert-badge-pill">全部 4 個電子印仔集齊晒！</div>
+            <h2 class="cert-title">小小動物守護員證書</h2>
+            <p class="cert-praise">
+              你好細心觀察課室嘅<strong>魚魚小隊</strong>同<strong>豹紋守宮</strong>，仲識得正確餵食同愛護小動物，真係好叻呀！
+            </p>
+
+            <div class="cert-stamps-showcase">
+              <div class="cert-stamp-chip">
+                <img src="./assets/stickers/fish/cool.png" alt="" draggable="false" />
+                <span>魚魚觀察 ✓</span>
+              </div>
+              <div class="cert-stamp-chip">
+                <img src="./assets/stickers/fish/happy.png" alt="" draggable="false" />
+                <span>魚魚餵食 ✓</span>
+              </div>
+              <div class="cert-stamp-chip">
+                <img src="./assets/stickers/gecko/cool.png" alt="" draggable="false" />
+                <span>守宮觀察 ✓</span>
+              </div>
+              <div class="cert-stamp-chip">
+                <img src="./assets/stickers/gecko/happy.png" alt="" draggable="false" />
+                <span>守宮餵食 ✓</span>
+              </div>
+            </div>
+
+            <div class="cert-redeem-callout">
+              <span class="redeem-icon" aria-hidden="true">🎁</span>
+              <span>快啲帶呢個畫面畀現場<strong>學生助手或老師</strong>睇，換取<strong>實體萌寵貼紙</strong>同影相留念啦！</span>
+            </div>
+
+            <div class="cert-actions">
+              <button id="btn-cert-map" class="big-cta-btn btn-aqua" type="button">
+                <span aria-hidden="true">🗺️</span>
+                <span>返地圖再玩</span>
+              </button>
+              <button id="btn-cert-next" class="big-cta-btn btn-coral" type="button">
+                <span aria-hidden="true">🔄</span>
+                <span>下一位小朋友</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== STUDENT HELPER QUICK RESET CORNER BUTTON ==================== -->
+    <button
+      id="btn-helper-reset"
+      class="helper-reset-fab"
+      type="button"
+      aria-label="學生助手重置按鈕（點擊開啟確認，或長按 2 秒快速重置）"
+      title="學生助手專用：點擊彈窗確認，或長按 2 秒重置給下一位"
+    >
+      <span class="reset-progress-ring" aria-hidden="true"></span>
+      <span class="reset-fab-text">🔄 下一位（重置）</span>
+    </button>
+
+    <!-- ==================== FLYING FOOD ANIMATION LAYER ==================== -->
+    <div id="flying-food-layer" class="flying-food-layer" aria-hidden="true"></div>
+
+    <!-- ==================== STAMP CELEBRATION OVERLAY ==================== -->
+    <div id="stamp-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="stamp-overlay-title">
+      <div class="modal-backdrop"></div>
+      <div class="stamp-pop-card">
+        <div class="stamp-burst-rays" aria-hidden="true">✨ 🌟 ✨</div>
+        <div class="stamp-seal-circle">
+          <img id="stamp-overlay-img" src="./assets/stickers/fish/cool.png" alt="電子印仔" draggable="false" />
+          <span class="stamp-seal-ring-text">GET!</span>
+        </div>
+        <h3 id="stamp-overlay-title" class="stamp-overlay-title">獲得電子印仔！</h3>
+        <p id="stamp-overlay-desc" class="stamp-overlay-desc"></p>
+        <button id="btn-stamp-continue" class="big-cta-btn btn-gold" type="button">太好啦！繼續探險 ✨</button>
+      </div>
+    </div>
+
+    <!-- ==================== REAL PHOTO MODAL ==================== -->
+    <div id="photo-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+      <div class="modal-backdrop" data-close-modal="photo-modal"></div>
+      <div class="modal-card photo-modal-card">
+        <h3 id="photo-modal-title" class="modal-title">📸 課室小明星真身</h3>
+        <div id="photo-modal-slot" class="modal-photo-frame photo-slot" data-pet="fish">
+          <img id="photo-modal-img" class="real-photo" src="./assets/fish.jpg" alt="課室實物相片" draggable="false" />
+          <div class="photo-fallback fallback-fish">
+            <img id="photo-modal-fallback" class="fallback-sticker" src="./assets/stickers/fish/hi.png" alt="萌寵插畫" draggable="false" />
+            <div class="fallback-note">提示：放入 <code>assets/fish.jpg</code> 或 <code>assets/gecko.jpg</code> 即可顯示真實相片</div>
+          </div>
+        </div>
+        <p id="photo-modal-caption" class="modal-desc"></p>
+        <button class="big-cta-btn btn-aqua" type="button" data-close-modal="photo-modal">知道喇！繼續玩</button>
+      </div>
+    </div>
+
+    <!-- ==================== HELPER RESET CONFIRM MODAL ==================== -->
+    <div id="reset-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+      <div class="modal-backdrop" data-close-modal="reset-modal"></div>
+      <div class="modal-card reset-modal-card">
+        <div class="modal-icon-big" aria-hidden="true">🔄</div>
+        <h3 id="reset-modal-title" class="modal-title">交畀下一位小朋友？</h3>
+        <p class="modal-desc">
+          （學生助手專用）按確定後會清空而家所有 4 個電子印仔同進度，重新返到「愛護動物小守則」畫面。
+        </p>
+        <div class="modal-actions-row">
+          <button class="big-cta-btn btn-soft" type="button" data-close-modal="reset-modal">取消</button>
+          <button id="btn-confirm-reset" class="big-cta-btn btn-coral" type="button">確定重置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== OPTIONAL AI SETTINGS MODAL ==================== -->
+    <div id="ai-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+      <div class="modal-backdrop" data-close-modal="ai-modal"></div>
+      <div class="modal-card ai-modal-card">
+        <h3 id="ai-modal-title" class="modal-title">⚙️ AI 傾計連線設定（可選）</h3>
+        <p class="modal-desc">
+          預設已內建完整離線廣東話可愛回應，無需網絡或 API Key 亦可 100% 暢順使用。如現場需要連線自訂 AI 接口，可在此填寫（僅儲存於本機瀏覽器）：
+        </p>
+        <label class="field-label">
+          <span>API Endpoint（OpenAI 相容格式）</span>
+          <input id="ai-endpoint-input" class="field-input" type="url" placeholder="例如 https://api.openai.com/v1/chat/completions" />
+        </label>
+        <label class="field-label">
+          <span>API Key</span>
+          <input id="ai-key-input" class="field-input" type="password" placeholder="留空則使用離線可愛回應" />
+        </label>
+        <label class="field-label">
+          <span>Model 名稱</span>
+          <input id="ai-model-input" class="field-input" type="text" placeholder="例如 gpt-4o-mini" />
+        </label>
+        <div class="modal-actions-row">
+          <button class="big-cta-btn btn-soft" type="button" data-close-modal="ai-modal">關閉</button>
+          <button id="btn-save-ai" class="big-cta-btn btn-aqua" type="button">儲存設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/audio.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
