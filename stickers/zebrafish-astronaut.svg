@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <filter id="zf1-sticker" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="dilated"/>
+      <feGaussianBlur in="dilated" stdDeviation="4.5" result="blurred"/>
+      <feComponentTransfer in="blurred" result="crisp">
+        <feFuncA type="linear" slope="16" intercept="-7.5"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="crisp" operator="in" result="border"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1e3a5f" flood-opacity="0.22" in="border" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="zf1-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#eaf7ff"/>
+      <stop offset="100%" stop-color="#bce4ff"/>
+    </linearGradient>
+    <linearGradient id="zf1-fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4f5ff"/>
+      <stop offset="60%" stop-color="#7cd6ff"/>
+      <stop offset="100%" stop-color="#4ba9f0"/>
+    </linearGradient>
+    <linearGradient id="zf1-stripe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22457a"/>
+      <stop offset="50%" stop-color="#1b345e"/>
+      <stop offset="100%" stop-color="#2b5796"/>
+    </linearGradient>
+    <radialGradient id="zf1-helmet" cx="35%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#c2f4ff" stop-opacity="0.22"/>
+      <stop offset="85%" stop-color="#69d2ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#3da5f5" stop-opacity="0.5"/>
+    </radialGradient>
+    <linearGradient id="zf1-collar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff9aa2"/>
+      <stop offset="100%" stop-color="#ff6b7c"/>
+    </linearGradient>
+    <linearGradient id="zf1-star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff08a"/>
+      <stop offset="100%" stop-color="#ffb703"/>
+    </linearGradient>
+    <clipPath id="zf1-bodyClip">
+      <path d="M98,186 C108,130 164,108 220,118 C264,126 286,156 286,184 C286,216 258,244 214,248 C158,252 108,228 98,186 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#zf1-sticker)">
+    <!-- Cute background stars & bubbles attached near silhouette -->
+    <g>
+      <circle cx="92" cy="112" r="14" fill="#a8e8ff" stroke="#1c355e" stroke-width="4.5"/>
+      <circle cx="87" cy="107" r="4.5" fill="#ffffff"/>
+      <circle cx="122" cy="88" r="9" fill="#d4f6ff" stroke="#1c355e" stroke-width="4"/>
+      <circle cx="119" cy="85" r="2.8" fill="#ffffff"/>
+      <!-- Mini golden star top-right -->
+      <path d="M286,78 L292,92 L307,93 L295,103 L299,117 L286,109 L273,117 L277,103 L265,93 L280,92 Z"
+            fill="url(#zf1-star)" stroke="#1c355e" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Tiny sparkle bottom-left -->
+      <path d="M108,262 Q114,262 116,250 Q118,262 124,262 Q118,262 116,274 Q114,262 108,262 Z"
+            fill="#ffe066" stroke="#1c355e" stroke-width="3.2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Forked Tail Fin -->
+    <path d="M106,186 C86,154 64,132 48,136 C38,139 46,166 58,184 C44,202 38,228 48,233 C64,238 88,214 106,186 Z"
+          fill="url(#zf1-fin)" stroke="#1c355e" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Tail fin stripes & shine -->
+    <path d="M90,174 Q68,158 56,150" fill="none" stroke="#1c355e" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+    <path d="M88,185 Q68,184 62,184" fill="none" stroke="#1c355e" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+    <path d="M90,196 Q68,212 56,218" fill="none" stroke="#1c355e" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Dorsal Fin (Top) -->
+    <path d="M138,130 C148,92 184,82 204,104 C210,111 206,120 198,125 Z"
+          fill="url(#zf1-fin)" stroke="#1c355e" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M156,120 Q168,102 180,98" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Bottom Anal Fin -->
+    <path d="M138,234 C146,262 178,268 192,248 Z"
+          fill="url(#zf1-fin)" stroke="#1c355e" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Helmet Back Rim -->
+    <circle cx="228" cy="176" r="76" fill="#d9f7ff" fill-opacity="0.32" stroke="#1c355e" stroke-width="5.5"/>
+
+    <!-- Plump Chibi Zebrafish Body -->
+    <path d="M98,186 C108,130 164,108 220,118 C264,126 286,156 286,184 C286,216 258,244 214,248 C158,252 108,228 98,186 Z"
+          fill="url(#zf1-body)" stroke="#1c355e" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Zebra Horizontal Stripes (clipped neatly inside body) -->
+    <g clip-path="url(#zf1-bodyClip)">
+      <!-- Subtle top highlight -->
+      <ellipse cx="192" cy="128" rx="64" ry="14" fill="#ffffff" opacity="0.75"/>
+      <!-- Soft belly shadow -->
+      <path d="M100,224 Q192,256 284,218 L284,258 L100,258 Z" fill="#9bd6ff" opacity="0.38"/>
+      <!-- Warm gold shimmer accent between stripes -->
+      <path d="M104,158 Q166,146 218,158" fill="none" stroke="#ffe184" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+      <path d="M104,200 Q164,208 214,198" fill="none" stroke="#ffe184" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+      <!-- Crisp dark navy zebrafish stripes -->
+      <path d="M108,144 Q164,132 214,144" fill="none" stroke="url(#zf1-stripe)" stroke-width="10.5" stroke-linecap="round"/>
+      <path d="M100,170 Q164,160 216,170" fill="none" stroke="url(#zf1-stripe)" stroke-width="11.5" stroke-linecap="round"/>
+      <path d="M102,193 Q162,196 212,190" fill="none" stroke="url(#zf1-stripe)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M114,216 Q162,226 208,215" fill="none" stroke="url(#zf1-stripe)" stroke-width="9.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Re-stroke body outline cleanly over clipped stripes -->
+    <path d="M98,186 C108,130 164,108 220,118 C264,126 286,156 286,184 C286,216 258,244 214,248 C158,252 108,228 98,186 Z"
+          fill="none" stroke="#1c355e" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Astronaut Collar Band with Golden Star Badge -->
+    <path d="M180,116 C166,148 164,208 180,248" fill="none" stroke="url(#zf1-collar)" stroke-width="15" stroke-linecap="round"/>
+    <path d="M180,116 C166,148 164,208 180,248" fill="none" stroke="#1c355e" stroke-width="5" stroke-linecap="round" stroke-dasharray="0"/>
+    <path d="M187,117 C173,149 171,207 187,247" fill="none" stroke="#1c355e" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M173,118 C159,150 157,206 173,246" fill="none" stroke="#1c355e" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="171" cy="184" r="14" fill="#ffe066" stroke="#1c355e" stroke-width="4"/>
+    <path d="M171,175 L173.6,181 L180,181.5 L175,185.6 L176.6,192 L171,188.4 L165.4,192 L167,185.6 L162,181.5 L168.4,181 Z"
+          fill="#ff7a8a" stroke="#1c355e" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Cute Side Pectoral Fin -->
+    <path d="M196,204 C178,220 184,242 204,238 C218,235 220,214 206,204 Z"
+          fill="url(#zf1-fin)" stroke="#1c355e" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Adorable Kawaii Face -->
+    <g>
+      <!-- Big Glossy Eye -->
+      <ellipse cx="236" cy="172" rx="16.5" ry="18.5" fill="#182747"/>
+      <!-- Lower blue iris shine -->
+      <path d="M225,180 Q236,192 247,180 Q236,184 225,180 Z" fill="#59c8ff"/>
+      <!-- Starlight Highlights -->
+      <circle cx="242" cy="164" r="6" fill="#ffffff"/>
+      <circle cx="229" cy="178" r="2.8" fill="#ffffff"/>
+      <!-- Rosy Cheek -->
+      <ellipse cx="224" cy="197" rx="11.5" ry="6.5" fill="#ff8fab" opacity="0.78"/>
+      <!-- Joyful Smile -->
+      <path d="M254,192 Q265,204 275,191" fill="none" stroke="#1c355e" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M260,196 Q266,204 271,196 Z" fill="#ff8fab"/>
+    </g>
+
+    <!-- Front Translucent Glass Astronaut Helmet Dome & Specular Reflections -->
+    <circle cx="228" cy="176" r="76" fill="url(#zf1-helmet)" stroke="#1c355e" stroke-width="5.5"/>
+    <!-- Curved glass highlight arcs -->
+    <path d="M180,132 A62,62 0 0,1 246,116" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.82"/>
+    <circle cx="264" cy="126" r="5" fill="#ffffff" opacity="0.85"/>
+    <!-- Tiny antenna on top of helmet -->
+    <path d="M224,100 L224,80" stroke="#1c355e" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="224" cy="74" r="9.5" fill="#ffd15c" stroke="#1c355e" stroke-width="4.5"/>
+    <circle cx="221" cy="71" r="3" fill="#ffffff"/>
+  </g>
+</svg>

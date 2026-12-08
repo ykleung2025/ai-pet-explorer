@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <filter id="tt1-sticker" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="dilated"/>
+      <feGaussianBlur in="dilated" stdDeviation="4.5" result="blurred"/>
+      <feComponentTransfer in="blurred" result="crisp">
+        <feFuncA type="linear" slope="16" intercept="-7.5"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="crisp" operator="in" result="border"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5c3d1e" flood-opacity="0.22" in="border" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="tt1-shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8b878"/>
+      <stop offset="55%" stop-color="#cf924e"/>
+      <stop offset="100%" stop-color="#b07234"/>
+    </linearGradient>
+    <linearGradient id="tt1-scute" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5ce93"/>
+      <stop offset="100%" stop-color="#c98944"/>
+    </linearGradient>
+    <linearGradient id="tt1-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7dfb3"/>
+      <stop offset="100%" stop-color="#dfb87d"/>
+    </linearGradient>
+    <linearGradient id="tt1-leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8ce99a"/>
+      <stop offset="100%" stop-color="#37b24d"/>
+    </linearGradient>
+    <clipPath id="tt1-shellClip">
+      <path d="M62,226 C64,126 232,126 236,226 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#tt1-sticker)">
+    <!-- Cute Sparkles & Floating Mini Flower -->
+    <g transform="translate(86, 118)">
+      <circle cx="0" cy="-9" r="7" fill="#ffffff" stroke="#5c3a1a" stroke-width="3"/>
+      <circle cx="9" cy="-2" r="7" fill="#ffffff" stroke="#5c3a1a" stroke-width="3"/>
+      <circle cx="5" cy="8" r="7" fill="#ffffff" stroke="#5c3a1a" stroke-width="3"/>
+      <circle cx="-5" cy="8" r="7" fill="#ffffff" stroke="#5c3a1a" stroke-width="3"/>
+      <circle cx="-9" cy="-2" r="7" fill="#ffffff" stroke="#5c3a1a" stroke-width="3"/>
+      <circle cx="0" cy="0" r="6" fill="#ffd43b" stroke="#5c3a1a" stroke-width="2.5"/>
+    </g>
+
+    <!-- Cute Green Sprout Growing Happily on Top of Shell -->
+    <g transform="translate(148, 128)">
+      <path d="M0,12 Q0,-12 0,-22" fill="none" stroke="#2b8a3e" stroke-width="6" stroke-linecap="round"/>
+      <path d="M0,-14 C-22,-32 -40,-16 -24,-2 C-12,6 -2,-4 0,-14 Z"
+            fill="url(#tt1-leaf)" stroke="#5c3a1a" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M0,-16 C22,-36 42,-20 26,-4 C14,4 2,-6 0,-16 Z"
+            fill="url(#tt1-leaf)" stroke="#5c3a1a" stroke-width="4.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Cute Little Tail -->
+    <path d="M66,222 L44,230 L68,238 Z" fill="url(#tt1-skin)" stroke="#5c3a1a" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Far-side Sturdy Legs (walking stride) -->
+    <rect x="114" y="228" width="38" height="50" rx="16" fill="#d4aa6e" stroke="#5c3a1a" stroke-width="5.5" transform="rotate(-10 133 253)"/>
+    <rect x="196" y="226" width="38" height="50" rx="16" fill="#d4aa6e" stroke="#5c3a1a" stroke-width="5.5" transform="rotate(10 215 251)"/>
+
+    <!-- Near-side Sturdy Legs with Cute Little Rounded Toenails -->
+    <g transform="rotate(10 92 252)">
+      <rect x="72" y="226" width="42" height="54" rx="18" fill="url(#tt1-skin)" stroke="#5c3a1a" stroke-width="5.5"/>
+      <circle cx="84" cy="276" r="5" fill="#fff3d6" stroke="#5c3a1a" stroke-width="3"/>
+      <circle cx="96" cy="278" r="5" fill="#fff3d6" stroke="#5c3a1a" stroke-width="3"/>
+      <circle cx="107" cy="275" r="4.5" fill="#fff3d6" stroke="#5c3a1a" stroke-width="3"/>
+    </g>
+    <g transform="rotate(-10 180 252)">
+      <rect x="160" y="226" width="42" height="54" rx="18" fill="url(#tt1-skin)" stroke="#5c3a1a" stroke-width="5.5"/>
+      <circle cx="171" cy="276" r="5" fill="#fff3d6" stroke="#5c3a1a" stroke-width="3"/>
+      <circle cx="183" cy="278" r="5" fill="#fff3d6" stroke="#5c3a1a" stroke-width="3"/>
+      <circle cx="195" cy="275" r="4.5" fill="#fff3d6" stroke="#5c3a1a" stroke-width="3"/>
+    </g>
+
+    <!-- Plastron (Underbelly) -->
+    <rect x="74" y="226" width="152" height="18" rx="9" fill="#f2d5a0" stroke="#5c3a1a" stroke-width="5"/>
+
+    <!-- Domed Sulcata Tortoise Shell -->
+    <path d="M62,226 C64,126 232,126 236,226 Z" fill="url(#tt1-shell)" stroke="#5c3a1a" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Iconic Sulcata Scute Hexagon Patterns -->
+    <g clip-path="url(#tt1-shellClip)">
+      <!-- Center Dome Scute -->
+      <polygon points="114,162 149,142 184,162 174,202 124,202"
+               fill="url(#tt1-scute)" stroke="#5c3a1a" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="128,168 149,156 170,168 164,190 134,190"
+               fill="#fae0b4" opacity="0.55"/>
+      <!-- Left Side Scute -->
+      <polygon points="68,186 108,164 118,204 72,216"
+               fill="url(#tt1-scute)" stroke="#5c3a1a" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Right Side Scute -->
+      <polygon points="230,186 190,164 180,204 226,216"
+               fill="url(#tt1-scute)" stroke="#5c3a1a" stroke-width="4.5" stroke-linejoin="round"/>
+      <!-- Shell glossy highlight -->
+      <path d="M108,148 Q149,130 190,148" fill="none" stroke="#fff7e6" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+    </g>
+
+    <!-- Re-stroke Shell Dome cleanly -->
+    <path d="M62,226 C64,126 232,126 236,226 Z" fill="none" stroke="#5c3a1a" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Thick Rounded Shell Rim -->
+    <rect x="54" y="216" width="190" height="22" rx="11" fill="#e6b77a" stroke="#5c3a1a" stroke-width="5.5"/>
+
+    <!-- Sturdy Neck & Adorable Smiling Sulcata Head -->
+    <g transform="translate(230, 198)">
+      <!-- Neck -->
+      <path d="M-10,20 C12,20 28,12 36,-4" fill="none" stroke="#5c3a1a" stroke-width="38" stroke-linecap="round"/>
+      <path d="M-10,20 C12,20 28,12 36,-4" fill="none" stroke="url(#tt1-skin)" stroke-width="27" stroke-linecap="round"/>
+      <!-- Chibi Round Head -->
+      <ellipse cx="42" cy="-14" rx="44" ry="37" fill="url(#tt1-skin)" stroke="#5c3a1a" stroke-width="6"/>
+      <ellipse cx="36" cy="-36" rx="22" ry="8" fill="#fff7e6" opacity="0.68"/>
+      <!-- Big Glossy Kawaii Eye -->
+      <ellipse cx="52" cy="-22" rx="12.5" ry="14" fill="#2b190c"/>
+      <path d="M44,-15 Q52,-7 60,-15 Q52,-12 44,-15 Z" fill="#b57c44"/>
+      <circle cx="56" cy="-28" r="4.8" fill="#ffffff"/>
+      <circle cx="48" cy="-17" r="2.2" fill="#ffffff"/>
+      <!-- Rosy Cheek -->
+      <ellipse cx="44" cy="-2" rx="10.5" ry="6.5" fill="#ff8fab" opacity="0.78"/>
+      <!-- Friendly Smile -->
+      <path d="M58,0 Q72,10 82,-3" fill="none" stroke="#5c3a1a" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Cute Grass Tuft under feet -->
+    <path d="M266,266 Q272,248 280,264 Q290,248 294,268 Q278,274 266,266 Z"
+          fill="url(#tt1-leaf)" stroke="#5c3a1a" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

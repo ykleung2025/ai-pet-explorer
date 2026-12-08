@@ -249,6 +249,17 @@ button:focus-visible {
   box-shadow: 0 2px 0 #e0ae36;
 }
 
+.btn-stickers {
+  background: linear-gradient(180deg, #fff6ff 0%, #f0e3ff 100%);
+  color: #5b3b99;
+  border: 2.5px solid #c9adff;
+  box-shadow: 0 5px 0 #a986f5, var(--shadow-soft);
+}
+
+.btn-stickers:active {
+  box-shadow: 0 2px 0 #a986f5;
+}
+
 /* ==================== MAIN SCREEN STAGE ==================== */
 .screen-stage {
   position: relative;
@@ -316,6 +327,66 @@ button:focus-visible {
   display: flex;
 }
 
+/* Illustrated Sticker Fallback Portrait inside Photo Slots */
+.sticker-portrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sticker-portrait-zebrafish {
+  background: radial-gradient(circle at 30% 25%, #e8faff 0%, #9ee7ff 52%, #4cb6f5 100%);
+}
+
+.sticker-portrait-gecko {
+  background: radial-gradient(circle at 72% 24%, #fffbe0 0%, #ffe09e 54%, #ffb86c 100%);
+}
+
+.sticker-portrait-tortoise {
+  background: radial-gradient(circle at 68% 22%, #e8fff1 0%, #aef2c7 55%, #65d694 100%);
+}
+
+.sticker-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.72) 0 4px, transparent 5px),
+    radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.65) 0 5px, transparent 6px),
+    radial-gradient(circle at 16% 78%, rgba(255, 255, 255, 0.52) 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 86% 76%, rgba(255, 255, 255, 0.6) 0 4px, transparent 5px);
+  pointer-events: none;
+}
+
+.sticker-portrait-img {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.animal-card:hover .sticker-portrait-img,
+.quiz-option-btn:hover .sticker-portrait-img {
+  transform: scale(1.07) rotate(-2deg);
+}
+
+.polaroid-frame .sticker-portrait-img {
+  width: 88%;
+  height: 88%;
+}
+
+.mini-pet-badge .sticker-portrait-img {
+  width: 94%;
+  height: 94%;
+}
+
 /* ==================== HOME SCREEN ==================== */
 #screen-home {
   justify-content: space-between;
@@ -323,12 +394,47 @@ button:focus-visible {
 }
 
 .home-hero {
+  position: relative;
   text-align: center;
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(4px, 0.8vh, 8px);
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hero-sticker {
+  position: absolute;
+  top: 50%;
+  width: clamp(72px, 8.5vw, 118px);
+  height: clamp(72px, 8.5vw, 118px);
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 6px 12px rgba(42, 51, 86, 0.14));
+}
+
+.hero-sticker-left {
+  left: clamp(4px, 2vw, 28px);
+  animation: stickerFloatLeft 4.2s ease-in-out infinite;
+}
+
+.hero-sticker-right {
+  right: clamp(4px, 2vw, 28px);
+  animation: stickerFloatRight 4.6s ease-in-out infinite;
+}
+
+@keyframes stickerFloatLeft {
+  0%, 100% { transform: translateY(-54%) rotate(-9deg); }
+  50% { transform: translateY(-64%) rotate(-3deg); }
+}
+
+@keyframes stickerFloatRight {
+  0%, 100% { transform: translateY(-50%) rotate(8deg); }
+  50% { transform: translateY(-60%) rotate(2deg); }
 }
 
 .hero-tag {
@@ -422,6 +528,23 @@ button:focus-visible {
 
 .animal-card:active {
   transform: translateY(4px) scale(0.98);
+}
+
+.card-corner-sticker {
+  position: absolute;
+  right: clamp(4px, 0.8vw, 10px);
+  bottom: clamp(4px, 0.8vh, 10px);
+  width: clamp(56px, 6.8vw, 84px);
+  height: clamp(56px, 6.8vw, 84px);
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 2;
+  transform: rotate(9deg);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animal-card:hover .card-corner-sticker {
+  transform: rotate(2deg) scale(1.12) translateY(-4px);
 }
 
 .card-zebrafish {
@@ -526,6 +649,21 @@ button:focus-visible {
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
 }
 
+.quiz-entry-sticker {
+  width: clamp(52px, 6.2vh, 72px);
+  height: clamp(52px, 6.2vh, 72px);
+  object-fit: contain;
+  flex-shrink: 0;
+  margin: -10px -4px -10px -6px;
+  transform: rotate(-6deg);
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+
+.quiz-entry-btn:hover .quiz-entry-sticker {
+  transform: rotate(4deg) scale(1.1);
+}
+
 .quiz-entry-text {
   flex: 1;
   text-align: left;
@@ -604,6 +742,24 @@ button:focus-visible {
   border-radius: 6px;
   background: rgba(255, 214, 112, 0.78);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.polaroid-sticker {
+  position: absolute;
+  top: -16px;
+  right: -14px;
+  width: clamp(56px, 6.2vw, 76px);
+  height: clamp(56px, 6.2vw, 76px);
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 4;
+  transform: rotate(12deg);
+  animation: stickerGentleBob 4s ease-in-out infinite;
+}
+
+@keyframes stickerGentleBob {
+  0%, 100% { transform: rotate(12deg) translateY(0); }
+  50% { transform: rotate(7deg) translateY(-4px); }
 }
 
 .polaroid-header {
@@ -698,6 +854,14 @@ button:focus-visible {
 .fact-emoji {
   font-size: clamp(24px, 2.8vw, 32px);
   flex-shrink: 0;
+}
+
+.fact-sticker {
+  width: clamp(44px, 5vw, 58px);
+  height: clamp(44px, 5vw, 58px);
+  object-fit: contain;
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
 .fact-card p {
@@ -854,6 +1018,16 @@ button:focus-visible {
   font-size: clamp(28px, 3.2vw, 38px);
   flex-shrink: 0;
   animation: signBounce 2.6s ease-in-out infinite;
+}
+
+.road-sign-sticker {
+  width: clamp(52px, 6vw, 68px);
+  height: clamp(52px, 6vw, 68px);
+  object-fit: contain;
+  flex-shrink: 0;
+  margin: -6px 0 -6px -4px;
+  animation: signBounce 2.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes signBounce {
@@ -1173,6 +1347,7 @@ button:focus-visible {
 }
 
 .quiz-question-card {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1182,6 +1357,16 @@ button:focus-visible {
   background: rgba(255, 255, 255, 0.95);
   border: 3.5px solid #bfe3ff;
   box-shadow: var(--shadow-card);
+}
+
+.quiz-cheer-sticker {
+  width: clamp(56px, 6.8vw, 76px);
+  height: clamp(56px, 6.8vw, 76px);
+  object-fit: contain;
+  flex-shrink: 0;
+  margin: -10px 0 -10px -6px;
+  animation: stickerGentleBob 3.6s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .quiz-question-text {
@@ -1368,6 +1553,181 @@ button:focus-visible {
   letter-spacing: 0.14em;
 }
 
+.badge-corner-sticker {
+  position: absolute;
+  top: clamp(10px, 2vh, 18px);
+  width: clamp(68px, 9vw, 112px);
+  height: clamp(68px, 9vw, 112px);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.badge-sticker-left {
+  left: clamp(8px, 2vw, 24px);
+  transform: rotate(-10deg);
+  animation: stickerFloatLeft 4.4s ease-in-out infinite;
+}
+
+.badge-sticker-right {
+  right: clamp(8px, 2vw, 24px);
+  transform: rotate(10deg);
+  animation: stickerFloatRight 4.8s ease-in-out infinite;
+}
+
+/* ==================== PET STICKER ALBUM MODAL ==================== */
+.sticker-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2vw, 24px);
+  animation: screenFadeIn 0.22s ease-out;
+}
+
+.sticker-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 43, 74, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.sticker-modal-panel {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 100%);
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.6vh, 16px);
+  padding: clamp(14px, 2.2vh, 22px) clamp(16px, 2.4vw, 26px);
+  border-radius: 30px;
+  background: linear-gradient(155deg, #ffffff 0%, #f6f3ff 52%, #fff8ec 100%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 20px 48px rgba(34, 43, 74, 0.28);
+  overflow: hidden;
+}
+
+.sticker-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.sticker-modal-heading h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.sticker-modal-sub {
+  margin: 2px 0 0;
+  font-size: clamp(13px, 1.45vw, 16px);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.btn-close-modal {
+  background: #ffffff;
+  color: var(--ink);
+  border: 2.5px solid #ffd0d9;
+  box-shadow: 0 4px 0 #f2a7b5;
+}
+
+.btn-close-modal:active {
+  box-shadow: 0 1px 0 #f2a7b5;
+}
+
+.sticker-album-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 16px);
+  padding: 4px 2px 8px;
+}
+
+.sticker-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(10px, 1.4vh, 14px) 10px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #e2ecff;
+  box-shadow: 0 6px 0 #d5e3fb, 0 8px 18px rgba(42, 51, 86, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sticker-tile:hover {
+  transform: translateY(-3px);
+}
+
+.sticker-tile:active {
+  transform: translateY(3px) scale(0.97);
+}
+
+.sticker-tile.tile-zebrafish {
+  background: linear-gradient(180deg, #eaf9ff 0%, #ffffff 100%);
+  border-color: #a3e0ff;
+  box-shadow: 0 6px 0 #82ccf5, 0 8px 18px rgba(42, 51, 86, 0.08);
+}
+
+.sticker-tile.tile-gecko {
+  background: linear-gradient(180deg, #fff5e3 0%, #ffffff 100%);
+  border-color: #ffd38f;
+  box-shadow: 0 6px 0 #f0b965, 0 8px 18px rgba(42, 51, 86, 0.08);
+}
+
+.sticker-tile.tile-tortoise {
+  background: linear-gradient(180deg, #e9fcf0 0%, #ffffff 100%);
+  border-color: #9be5b8;
+  box-shadow: 0 6px 0 #70ce96, 0 8px 18px rgba(42, 51, 86, 0.08);
+}
+
+.sticker-tile-img {
+  width: clamp(84px, 15vh, 132px);
+  height: clamp(84px, 15vh, 132px);
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sticker-tile.is-popping .sticker-tile-img {
+  animation: stickerPopBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes stickerPopBounce {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.22) rotate(-8deg); }
+  70% { transform: scale(0.95) rotate(6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.sticker-tile-name {
+  font-size: clamp(14px, 1.6vw, 18px);
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.sticker-tile-pet {
+  font-size: clamp(11px, 1.2vw, 13px);
+  font-weight: 800;
+  color: var(--ink-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
 .badge-medal {
   display: flex;
   flex-direction: column;
@@ -1480,6 +1840,35 @@ button:focus-visible {
   .card-cta {
     align-self: flex-end;
     white-space: nowrap;
+  }
+
+  .hero-sticker {
+    display: none;
+  }
+
+  .card-corner-sticker {
+    display: none;
+  }
+
+  .polaroid-sticker {
+    width: 48px;
+    height: 48px;
+    top: -12px;
+    right: -10px;
+  }
+
+  .fact-sticker {
+    width: 38px;
+    height: 38px;
+  }
+
+  .badge-corner-sticker {
+    width: 64px;
+    height: 64px;
+  }
+
+  .sticker-album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   /* Room Portrait Layout: Compact Top Row (Polaroid + Details), Big Bottom Stage */

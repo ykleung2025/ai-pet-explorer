@@ -44,6 +44,15 @@
 
       <div class="top-right">
         <button
+          id="btn-stickers"
+          class="pill-btn btn-stickers"
+          type="button"
+          aria-label="打開萌寵貼圖簿"
+        >
+          <span class="btn-icon" aria-hidden="true">🎨</span>
+          <span class="btn-label">萌寵貼圖</span>
+        </button>
+        <button
           id="btn-mute"
           class="pill-btn btn-mute"
           type="button"
@@ -61,6 +70,20 @@
       <!-- ==================== HOME SCREEN ==================== -->
       <section id="screen-home" class="screen active" aria-label="主頁">
         <div class="home-hero">
+          <img
+            class="hero-sticker hero-sticker-left"
+            src="./stickers/zebrafish-rocket.svg"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          />
+          <img
+            class="hero-sticker hero-sticker-right"
+            src="./stickers/tortoise-explorer.svg"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          />
           <div class="hero-tag">✨ 科學室萌寵小宇宙 ✨</div>
           <h1 class="hero-title">樂天小小AI科技館：AI 萌寵探險站</h1>
           <div class="hero-sub-row">
@@ -85,6 +108,13 @@
             data-nav="zebrafish"
             role="listitem"
           >
+            <img
+              class="card-corner-sticker"
+              src="./stickers/zebrafish-happy.svg"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
             <div class="card-badge">🚀 太空小勇士</div>
             <div class="avatar-ring">
               <div class="photo-slot" data-animal="zebrafish">
@@ -108,6 +138,13 @@
             data-nav="gecko"
             role="listitem"
           >
+            <img
+              class="card-corner-sticker"
+              src="./stickers/gecko-sunny.svg"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
             <div class="card-badge">😊 微笑小精靈</div>
             <div class="avatar-ring">
               <div class="photo-slot" data-animal="gecko">
@@ -131,6 +168,13 @@
             data-nav="tortoise"
             role="listitem"
           >
+            <img
+              class="card-corner-sticker"
+              src="./stickers/tortoise-eat.svg"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
             <div class="card-badge">🌿 大力士散步王</div>
             <div class="avatar-ring">
               <div class="photo-slot" data-animal="tortoise">
@@ -150,9 +194,15 @@
 
         <div class="home-footer">
           <button id="btn-start-quiz" class="quiz-entry-btn" type="button" data-nav="quiz">
-            <span class="quiz-entry-icon" aria-hidden="true">🏆</span>
+            <img
+              class="quiz-entry-sticker"
+              src="./stickers/gecko-wave.svg"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
             <span class="quiz-entry-text">
-              <strong>AI 萌寵探險家</strong>
+              <strong>AI 萌寵探險家 🏆</strong>
               <small>玩 3 條語音小問題，贏取探險徽章！</small>
             </span>
             <span class="quiz-entry-arrow" aria-hidden="true">➜</span>
@@ -166,6 +216,13 @@
           <aside class="room-info-col">
             <div class="polaroid-card tilt-left">
               <div class="polaroid-tape" aria-hidden="true"></div>
+              <img
+                class="polaroid-sticker"
+                src="./stickers/zebrafish-rocket.svg"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
               <div class="polaroid-header">📸 校園小明星真身</div>
               <div class="polaroid-frame photo-slot" data-animal="zebrafish">
                 <img
@@ -191,11 +248,11 @@
 
               <div class="fact-cards">
                 <div class="fact-card">
-                  <span class="fact-emoji" aria-hidden="true">🦓</span>
+                  <img class="fact-sticker" src="./stickers/zebrafish-happy.svg" alt="" aria-hidden="true" draggable="false" />
                   <p>身上有好似斑馬嘅<strong>黑白間條</strong>，游水好靈活！</p>
                 </div>
                 <div class="fact-card fact-highlight">
-                  <span class="fact-emoji" aria-hidden="true">🚀</span>
+                  <img class="fact-sticker" src="./stickers/zebrafish-astronaut.svg" alt="" aria-hidden="true" draggable="false" />
                   <p><strong>曾經化身太空魚，乘搭太空船上太空做科學實驗！</strong></p>
                 </div>
               </div>
@@ -414,6 +471,13 @@
           <aside class="room-info-col">
             <div class="polaroid-card tilt-right">
               <div class="polaroid-tape" aria-hidden="true"></div>
+              <img
+                class="polaroid-sticker"
+                src="./stickers/gecko-wave.svg"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
               <div class="polaroid-header">📸 校園小明星真身</div>
               <div class="polaroid-frame photo-slot" data-animal="gecko">
                 <img
@@ -439,11 +503,11 @@
 
               <div class="fact-cards">
                 <div class="fact-card">
-                  <span class="fact-emoji" aria-hidden="true">😊</span>
+                  <img class="fact-sticker" src="./stickers/gecko-smile.svg" alt="" aria-hidden="true" draggable="false" />
                   <p>嘴角彎彎好似<strong>成日笑咪咪</strong>，性格好溫馴！</p>
                 </div>
                 <div class="fact-card fact-highlight">
-                  <span class="fact-emoji" aria-hidden="true">☀️</span>
+                  <img class="fact-sticker" src="./stickers/gecko-sunny.svg" alt="" aria-hidden="true" draggable="false" />
                   <p>最鍾意<strong>暖笠笠</strong>嘅地方，係科學室可愛小夥伴！</p>
                 </div>
               </div>
@@ -621,6 +685,13 @@
           <aside class="room-info-col">
             <div class="polaroid-card tilt-left">
               <div class="polaroid-tape" aria-hidden="true"></div>
+              <img
+                class="polaroid-sticker"
+                src="./stickers/tortoise-explorer.svg"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
               <div class="polaroid-header">📸 校園小明星真身</div>
               <div class="polaroid-frame photo-slot" data-animal="tortoise">
                 <img
@@ -646,11 +717,11 @@
 
               <div class="fact-cards">
                 <div class="fact-card">
-                  <span class="fact-emoji" aria-hidden="true">🛡️</span>
+                  <img class="fact-sticker" src="./stickers/tortoise-walk.svg" alt="" aria-hidden="true" draggable="false" />
                   <p>背住<strong>堅硬大龜殼</strong>，慢慢散步好有型！</p>
                 </div>
                 <div class="fact-card">
-                  <span class="fact-emoji" aria-hidden="true">☀️</span>
+                  <img class="fact-sticker" src="./stickers/tortoise-eat.svg" alt="" aria-hidden="true" draggable="false" />
                   <p>最鍾意<strong>曬太陽</strong>同食新鮮<strong>青菜葉</strong>！</p>
                 </div>
               </div>
@@ -802,7 +873,13 @@
 
             <!-- Glowing Open Day Special Road Sign -->
             <button id="btn-road-sign" class="road-sign-card" type="button">
-              <span class="road-sign-icon" aria-hidden="true">🪧</span>
+              <img
+                class="road-sign-sticker"
+                src="./stickers/tortoise-explorer.svg"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
               <span class="road-sign-body">
                 <span class="road-sign-title">✨ 開放日特別提示路牌 ✨</span>
                 <span class="road-sign-text">想親眼見見蘇卡達象龜真身？等陣記得去【學校地下】觀看牠喔！</span>
@@ -827,6 +904,13 @@
           </div>
 
           <div class="quiz-question-card">
+            <img
+              class="quiz-cheer-sticker"
+              src="./stickers/gecko-wave.svg"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
             <h2 id="quiz-question-text" class="quiz-question-text"></h2>
             <button id="btn-quiz-replay" class="pill-btn btn-replay" type="button">
               <span aria-hidden="true">🔊</span>
@@ -846,6 +930,20 @@
           <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
           <div class="badge-card">
+            <img
+              class="badge-corner-sticker badge-sticker-left"
+              src="./stickers/zebrafish-rocket.svg"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
+            <img
+              class="badge-corner-sticker badge-sticker-right"
+              src="./stickers/tortoise-explorer.svg"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
             <div class="badge-ribbons" aria-hidden="true">🎉 🌟 🏆 🌟 🎉</div>
             <div class="badge-medal">
               <div class="medal-ring">
@@ -885,6 +983,25 @@
         </div>
       </section>
     </main>
+
+    <!-- ==================== PET STICKER ALBUM MODAL ==================== -->
+    <div id="sticker-modal" class="sticker-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sticker-modal-title">
+      <div class="sticker-modal-backdrop" data-close-stickers="true"></div>
+      <div class="sticker-modal-panel">
+        <div class="sticker-modal-header">
+          <div class="sticker-modal-heading">
+            <h2 id="sticker-modal-title">🎨 萌寵探險貼圖簿</h2>
+            <p class="sticker-modal-sub">點一點可愛貼圖，同萌寵打招呼聽聲音！</p>
+          </div>
+          <button id="btn-close-stickers" class="pill-btn btn-close-modal" type="button" aria-label="關閉貼圖簿">
+            <span aria-hidden="true">✕</span>
+            <span>關閉</span>
+          </button>
+        </div>
+
+        <div id="sticker-album-grid" class="sticker-album-grid"></div>
+      </div>
+    </div>
   </div>
 
   <script src="./app.js"></script>

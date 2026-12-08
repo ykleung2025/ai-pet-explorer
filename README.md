@@ -65,6 +65,16 @@
 
 ---
 
+## 🎨 萌寵貼圖資源（`stickers/` 資料夾）
+
+專案內置 9 款可愛繪本風刀模貼圖（純向量 `.svg`，於 iPad Retina 螢幕無限放大亦清晰銳利），可直接於網頁頂部 **「🎨 萌寵貼圖」** 互動貼圖簿中點按欣賞，亦可用於簡報或開放日宣傳：
+
+- **斑馬魚**：`stickers/zebrafish-astronaut.svg`、`stickers/zebrafish-happy.svg`、`stickers/zebrafish-rocket.svg`
+- **守宮**：`stickers/gecko-smile.svg`、`stickers/gecko-sunny.svg`、`stickers/gecko-wave.svg`
+- **蘇卡達象龜**：`stickers/tortoise-walk.svg`、`stickers/tortoise-eat.svg`、`stickers/tortoise-explorer.svg`
+
+---
+
 ## 🔊 靜音／語音注意事項
 
 - **iPad 首次點擊先有聲**：基於 iPadOS / iOS Safari 的自動播放限制，開啟網頁後可能需要**先點一下畫面或任何按鈕**（例如主頁的「聽歡迎」或動物卡片），瀏覽器才會正式解鎖廣東話語音（Web Speech API）及按鈕音效（Web Audio API）。

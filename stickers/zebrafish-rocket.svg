@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <filter id="zf3-sticker" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="dilated"/>
+      <feGaussianBlur in="dilated" stdDeviation="4.5" result="blurred"/>
+      <feComponentTransfer in="blurred" result="crisp">
+        <feFuncA type="linear" slope="16" intercept="-7.5"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="crisp" operator="in" result="border"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1e3a5f" flood-opacity="0.22" in="border" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="zf3-hull" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#eef5ff"/>
+      <stop offset="100%" stop-color="#d2e4ff"/>
+    </linearGradient>
+    <linearGradient id="zf3-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff8fa3"/>
+      <stop offset="100%" stop-color="#ff5470"/>
+    </linearGradient>
+    <linearGradient id="zf3-flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff07c"/>
+      <stop offset="50%" stop-color="#ffb703"/>
+      <stop offset="100%" stop-color="#ff6b35"/>
+    </linearGradient>
+    <radialGradient id="zf3-window" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#b8f7ff"/>
+      <stop offset="100%" stop-color="#48bfe3"/>
+    </radialGradient>
+    <clipPath id="zf3-winClip">
+      <circle cx="0" cy="-10" r="42"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#zf3-sticker)">
+    <!-- Surrounding Cute Stars -->
+    <path d="M84,96 L90,110 L105,112 L94,122 L97,136 L84,129 L71,136 L74,122 L63,112 L78,110 Z"
+          fill="#ffe066" stroke="#1c355e" stroke-width="4.2" stroke-linejoin="round"/>
+    <circle cx="282" cy="112" r="10" fill="#b8c0ff" stroke="#1c355e" stroke-width="4"/>
+    <path d="M276,246 L281,256 L292,257 L283,265 L286,276 L276,270 L266,276 L269,265 L260,257 L271,256 Z"
+          fill="#a8f0d4" stroke="#1c355e" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Tilted Cute Space Rocket -->
+    <g transform="translate(182, 184) rotate(14)">
+      <!-- Rocket Flame -->
+      <path d="M-30,78 C-34,116 -10,136 0,148 C10,136 34,116 30,78 Z"
+            fill="url(#zf3-flame)" stroke="#1c355e" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M-14,80 C-14,104 -4,118 0,124 C4,118 14,104 14,80 Z"
+            fill="#fff9b0"/>
+
+      <!-- Booster Nozzle -->
+      <path d="M-32,68 L-38,84 L38,84 L32,68 Z"
+            fill="#6c7da6" stroke="#1c355e" stroke-width="5.5" stroke-linejoin="round"/>
+
+      <!-- Left & Right Fins -->
+      <path d="M-56,16 C-88,28 -102,64 -92,88 C-76,84 -58,72 -44,68 Z"
+            fill="url(#zf3-red)" stroke="#1c355e" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M56,16 C88,28 102,64 92,88 C76,84 58,72 44,68 Z"
+            fill="url(#zf3-red)" stroke="#1c355e" stroke-width="5.5" stroke-linejoin="round"/>
+
+      <!-- Rocket Main Body -->
+      <path d="M0,-128 C52,-94 70,-22 58,70 L-58,70 C-70,-22 -52,-94 0,-128 Z"
+            fill="url(#zf3-hull)" stroke="#1c355e" stroke-width="6" stroke-linejoin="round"/>
+
+      <!-- Nose Cone -->
+      <path d="M0,-128 C25,-110 42,-86 49,-64 L-49,-64 C-42,-86 -25,-110 0,-128 Z"
+            fill="url(#zf3-red)" stroke="#1c355e" stroke-width="6" stroke-linejoin="round"/>
+      <!-- Nose highlight -->
+      <path d="M-12,-108 Q-24,-92 -28,-76" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+
+      <!-- Decorative Yellow Stripe near bottom -->
+      <path d="M-58,46 L58,46 L56,66 L-56,66 Z" fill="#ffd15c" stroke="#1c355e" stroke-width="5" stroke-linejoin="round"/>
+
+      <!-- Round Porthole Window Frame -->
+      <circle cx="0" cy="-10" r="49" fill="#56b8ff" stroke="#1c355e" stroke-width="5.5"/>
+      <circle cx="0" cy="-10" r="42" fill="url(#zf3-window)" stroke="#1c355e" stroke-width="4.5"/>
+
+      <!-- Cute Zebrafish Astronaut inside Porthole -->
+      <g clip-path="url(#zf3-winClip)">
+        <!-- Mini bubbles in window -->
+        <circle cx="-24" cy="-32" r="5" fill="#ffffff" opacity="0.65"/>
+        <circle cx="26" cy="-30" r="4" fill="#ffffff" opacity="0.65"/>
+        <!-- Mini Zebrafish -->
+        <g transform="translate(2, -4)">
+          <path d="M-24,2 L-42,-12 L-38,2 L-42,16 Z" fill="#b8f0ff" stroke="#1c355e" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M-6,-18 Q6,-32 16,-16 Z" fill="#9ae4ff" stroke="#1c355e" stroke-width="3.5"/>
+          <ellipse cx="0" cy="2" rx="28" ry="18" fill="#ffffff" stroke="#1c355e" stroke-width="4"/>
+          <!-- Stripes -->
+          <path d="M-20,-5 Q-2,-8 12,-5" fill="none" stroke="#1e3a6e" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M-23,3 Q-2,1 13,3" fill="none" stroke="#1e3a6e" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M-18,10 Q-2,12 10,10" fill="none" stroke="#1e3a6e" stroke-width="4.2" stroke-linecap="round"/>
+          <!-- Eye & Smile -->
+          <circle cx="14" cy="-2" r="5.5" fill="#182747"/>
+          <circle cx="16" cy="-4.2" r="2" fill="#ffffff"/>
+          <ellipse cx="11" cy="7" rx="4.5" ry="2.8" fill="#ff8fab" opacity="0.8"/>
+          <path d="M20,6 Q24,10 27,5" fill="none" stroke="#1c355e" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+        <!-- Glass glare -->
+        <path d="M-26,-32 A32,32 0 0,1 14,-38" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+      </g>
+
+      <!-- Rivets around window frame -->
+      <circle cx="0" cy="-56" r="3" fill="#ffffff"/>
+      <circle cx="46" cy="-10" r="3" fill="#ffffff"/>
+      <circle cx="-46" cy="-10" r="3" fill="#ffffff"/>
+      <circle cx="0" cy="36" r="3" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

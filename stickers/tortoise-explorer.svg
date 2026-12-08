@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <filter id="tt3-sticker" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="dilated"/>
+      <feGaussianBlur in="dilated" stdDeviation="4.5" result="blurred"/>
+      <feComponentTransfer in="blurred" result="crisp">
+        <feFuncA type="linear" slope="16" intercept="-7.5"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="crisp" operator="in" result="border"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5c3d1e" flood-opacity="0.22" in="border" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="tt3-shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8b878"/>
+      <stop offset="55%" stop-color="#cf924e"/>
+      <stop offset="100%" stop-color="#b07234"/>
+    </linearGradient>
+    <linearGradient id="tt3-scute" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5ce93"/>
+      <stop offset="100%" stop-color="#c98944"/>
+    </linearGradient>
+    <linearGradient id="tt3-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7dfb3"/>
+      <stop offset="100%" stop-color="#dfb87d"/>
+    </linearGradient>
+    <linearGradient id="tt3-hat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="100%" stop-color="#f2c96b"/>
+    </linearGradient>
+    <linearGradient id="tt3-band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#53d69a"/>
+      <stop offset="100%" stop-color="#2bb573"/>
+    </linearGradient>
+    <clipPath id="tt3-shellClip">
+      <path d="M58,236 C60,140 220,140 224,236 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#tt3-sticker)">
+    <!-- Adventure Stars -->
+    <path d="M88,108 L94,121 L108,123 L97,132 L100,146 L88,139 L76,146 L79,132 L68,123 L82,121 Z"
+          fill="#ffe066" stroke="#5c3a1a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M294,104 Q301,104 304,92 Q307,104 314,104 Q307,104 304,116 Q301,104 294,104 Z"
+          fill="#74c0fc" stroke="#5c3a1a" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- Tail -->
+    <path d="M62,232 L44,240 L64,246 Z" fill="url(#tt3-skin)" stroke="#5c3a1a" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Sturdy Explorer Legs -->
+    <rect x="72" y="236" width="42" height="50" rx="17" fill="url(#tt3-skin)" stroke="#5c3a1a" stroke-width="5.5"/>
+    <rect x="156" y="236" width="42" height="50" rx="17" fill="url(#tt3-skin)" stroke="#5c3a1a" stroke-width="5.5"/>
+    <circle cx="84" cy="282" r="4.8" fill="#fff3d6" stroke="#5c3a1a" stroke-width="2.8"/>
+    <circle cx="96" cy="283" r="4.8" fill="#fff3d6" stroke="#5c3a1a" stroke-width="2.8"/>
+    <circle cx="168" cy="282" r="4.8" fill="#fff3d6" stroke="#5c3a1a" stroke-width="2.8"/>
+    <circle cx="180" cy="283" r="4.8" fill="#fff3d6" stroke="#5c3a1a" stroke-width="2.8"/>
+
+    <!-- Domed Sulcata Shell -->
+    <path d="M58,236 C60,140 220,140 224,236 Z" fill="url(#tt3-shell)" stroke="#5c3a1a" stroke-width="6" stroke-linejoin="round"/>
+    <g clip-path="url(#tt3-shellClip)">
+      <polygon points="108,172 141,152 174,172 164,210 118,210"
+               fill="url(#tt3-scute)" stroke="#5c3a1a" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="122,178 141,166 160,178 154,198 128,198" fill="#fae0b4" opacity="0.55"/>
+      <polygon points="64,196 102,176 112,214 68,226"
+               fill="url(#tt3-scute)" stroke="#5c3a1a" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="218,196 180,176 170,214 214,226"
+               fill="url(#tt3-scute)" stroke="#5c3a1a" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M104,158 Q141,142 178,158" fill="none" stroke="#fff7e6" stroke-width="6.5" stroke-linecap="round" opacity="0.55"/>
+    </g>
+    <path d="M58,236 C60,140 220,140 224,236 Z" fill="none" stroke="#5c3a1a" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="52" y="224" width="178" height="22" rx="11" fill="#e6b77a" stroke="#5c3a1a" stroke-width="5.5"/>
+
+    <!-- Cute Green Explorer Scarf around Neck -->
+    <g transform="translate(214, 206)">
+      <path d="M-8,18 C14,18 28,10 34,-4" fill="none" stroke="#5c3a1a" stroke-width="36" stroke-linecap="round"/>
+      <path d="M-8,18 C14,18 28,10 34,-4" fill="none" stroke="url(#tt3-skin)" stroke-width="25" stroke-linecap="round"/>
+
+      <!-- Cute Scarf Knot -->
+      <path d="M10,8 Q26,22 36,16 L24,36 L8,26 Z" fill="#ff7a8a" stroke="#5c3a1a" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M6,2 C18,16 32,16 42,4" fill="none" stroke="#ff7a8a" stroke-width="11" stroke-linecap="round"/>
+      <path d="M6,2 C18,16 32,16 42,4" fill="none" stroke="#5c3a1a" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Head -->
+      <ellipse cx="42" cy="-16" rx="44" ry="37" fill="url(#tt3-skin)" stroke="#5c3a1a" stroke-width="6"/>
+      <!-- Big Curious Sparkling Eye -->
+      <ellipse cx="52" cy="-22" rx="13" ry="14.5" fill="#2b190c"/>
+      <path d="M44,-15 Q52,-7 60,-15 Q52,-12 44,-15 Z" fill="#b57c44"/>
+      <circle cx="56" cy="-28" r="5" fill="#ffffff"/>
+      <circle cx="48" cy="-17" r="2.3" fill="#ffffff"/>
+      <!-- Rosy Cheek -->
+      <ellipse cx="44" cy="-2" rx="10.5" ry="6.5" fill="#ff8fab" opacity="0.78"/>
+      <!-- Excited Smile -->
+      <path d="M58,-2 Q72,10 82,-4" fill="none" stroke="#5c3a1a" stroke-width="4.5" stroke-linecap="round"/>
+
+      <!-- Cute Safari / Explorer Hat perched jauntily on head! -->
+      <g transform="translate(36, -54) rotate(-8)">
+        <!-- Hat Brim -->
+        <ellipse cx="0" cy="14" rx="52" ry="13" fill="url(#tt3-hat)" stroke="#5c3a1a" stroke-width="5"/>
+        <!-- Hat Dome -->
+        <path d="M-34,12 C-34,-26 34,-26 34,12 Z" fill="url(#tt3-hat)" stroke="#5c3a1a" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Mint Explorer Ribbon Band -->
+        <path d="M-34,4 Q0,14 34,4 L34,13 Q0,22 -34,13 Z" fill="url(#tt3-band)" stroke="#5c3a1a" stroke-width="4"/>
+        <!-- Tiny Golden Star Badge on Hat -->
+        <path d="M12,-8 L15,-1 L22,0 L17,5 L18,12 L12,8 L6,12 L7,5 L2,0 L9,-1 Z"
+              fill="#ffe066" stroke="#5c3a1a" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

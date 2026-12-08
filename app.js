@@ -6,98 +6,22 @@
 (() => {
   'use strict';
 
-  /* ==================== INLINE SVG FALLBACK AVATARS ==================== */
+  /* ==================== ILLUSTRATED STICKER FALLBACK AVATARS ==================== */
   const SVG_AVATARS = {
     zebrafish: `
-      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="avFishBg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#9ce8ff"/>
-            <stop offset="100%" stop-color="#48b7f5"/>
-          </linearGradient>
-        </defs>
-        <rect width="220" height="220" fill="url(#avFishBg)"/>
-        <circle cx="48" cy="52" r="10" fill="#ffffff" opacity="0.45"/>
-        <circle cx="176" cy="44" r="7" fill="#ffffff" opacity="0.5"/>
-        <circle cx="162" cy="70" r="5" fill="#ffffff" opacity="0.4"/>
-        <path d="M0,185 Q55,168 110,185 T220,180 L220,220 L0,220 Z" fill="#ffe6a7"/>
-        <path d="M36,192 Q24,158 42,132" fill="none" stroke="#38d39f" stroke-width="10" stroke-linecap="round"/>
-        <path d="M184,192 Q196,156 178,130" fill="none" stroke="#38d39f" stroke-width="10" stroke-linecap="round"/>
-        <g transform="translate(115, 112)">
-          <path d="M-46,0 L-78,-26 Q-66,0 -78,26 Z" fill="#e6f9ff" stroke="#1e3a5f" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M-12,-28 Q8,-48 24,-25 Z" fill="#c7f0ff" stroke="#1e3a5f" stroke-width="3.5"/>
-          <path d="M-10,25 Q8,42 22,23 Z" fill="#c7f0ff" stroke="#1e3a5f" stroke-width="3.5"/>
-          <ellipse cx="0" cy="0" rx="54" ry="29" fill="#ffffff" stroke="#1e3a5f" stroke-width="4"/>
-          <path d="M-38,-11 Q0,-16 32,-9" fill="none" stroke="#1f3557" stroke-width="6" stroke-linecap="round"/>
-          <path d="M-44,0 Q0,-3 36,0" fill="none" stroke="#1f3557" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M-36,11 Q0,15 30,9" fill="none" stroke="#1f3557" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="31" cy="-7" r="7.5" fill="#1b2a4a"/>
-          <circle cx="33.5" cy="-9.5" r="2.8" fill="#ffffff"/>
-          <circle cx="27" cy="6" r="5" fill="#ff9ebb" opacity="0.78"/>
-          <path d="M39,6 Q45,11 49,4" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <text x="110" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" opacity="0.9">🚀 太空斑馬魚</text>
-      </svg>
+      <div class="sticker-portrait sticker-portrait-zebrafish">
+        <img class="sticker-portrait-img" src="./stickers/zebrafish-astronaut.svg" alt="太空小勇士斑馬魚貼圖" draggable="false" />
+      </div>
     `,
     gecko: `
-      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="avGeckoBg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fff4cc"/>
-            <stop offset="100%" stop-color="#ffd08a"/>
-          </linearGradient>
-        </defs>
-        <rect width="220" height="220" fill="url(#avGeckoBg)"/>
-        <circle cx="176" cy="46" r="22" fill="#ffe066" opacity="0.9"/>
-        <path d="M0,178 Q110,155 220,178 L220,220 L0,220 Z" fill="#f0ad62"/>
-        <g transform="translate(110, 126)">
-          <path d="M-42,16 C-76,22 -88,-6 -68,-16 C-52,-24 -42,0 -28,4" fill="#ffd166" stroke="#7f4f24" stroke-width="4"/>
-          <ellipse cx="-8" cy="22" rx="46" ry="28" fill="#ffd966" stroke="#7f4f24" stroke-width="4"/>
-          <circle cx="-26" cy="14" r="6" fill="#a45d23" opacity="0.8"/>
-          <circle cx="-6" cy="10" r="5" fill="#a45d23" opacity="0.8"/>
-          <circle cx="-18" cy="28" r="4.5" fill="#a45d23" opacity="0.75"/>
-          <ellipse cx="16" cy="-16" rx="46" ry="38" fill="#ffd966" stroke="#7f4f24" stroke-width="4"/>
-          <circle cx="0" cy="-38" r="5.5" fill="#a45d23" opacity="0.8"/>
-          <circle cx="18" cy="-42" r="4.5" fill="#a45d23" opacity="0.8"/>
-          <circle cx="-2" cy="-18" r="9.5" fill="#2b2118"/>
-          <circle cx="1" cy="-21" r="3.5" fill="#ffffff"/>
-          <circle cx="34" cy="-18" r="9.5" fill="#2b2118"/>
-          <circle cx="37" cy="-21" r="3.5" fill="#ffffff"/>
-          <ellipse cx="-12" cy="-2" rx="8" ry="5" fill="#ff9ebb" opacity="0.75"/>
-          <ellipse cx="44" cy="-2" rx="8" ry="5" fill="#ff9ebb" opacity="0.75"/>
-          <path d="M-4,2 Q16,18 38,2" fill="none" stroke="#6b3e1e" stroke-width="4" stroke-linecap="round"/>
-        </g>
-        <text x="110" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#a45d23">☀️ 微笑守宮</text>
-      </svg>
+      <div class="sticker-portrait sticker-portrait-gecko">
+        <img class="sticker-portrait-img" src="./stickers/gecko-smile.svg" alt="微笑小精靈守宮貼圖" draggable="false" />
+      </div>
     `,
     tortoise: `
-      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="avTortBg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#c2f5ff"/>
-            <stop offset="65%" stop-color="#d8fce2"/>
-            <stop offset="100%" stop-color="#7ce098"/>
-          </linearGradient>
-        </defs>
-        <rect width="220" height="220" fill="url(#avTortBg)"/>
-        <circle cx="178" cy="42" r="20" fill="#ffe066"/>
-        <path d="M0,164 Q110,146 220,164 L220,220 L0,220 Z" fill="#68d388"/>
-        <g transform="translate(96, 132)">
-          <rect x="-48" y="12" width="22" height="28" rx="9" fill="#e6be8a" stroke="#7f5539" stroke-width="3.5"/>
-          <rect x="20" y="12" width="22" height="28" rx="9" fill="#e6be8a" stroke="#7f5539" stroke-width="3.5"/>
-          <path d="M-62,14 C-60,-46 56,-46 58,14 Z" fill="#d4a373" stroke="#6f4e37" stroke-width="4"/>
-          <polygon points="-24,-20 0,-34 24,-20 18,2 -18,2" fill="#c28d59" stroke="#6f4e37" stroke-width="2.5"/>
-          <rect x="-66" y="8" width="128" height="14" rx="7" fill="#e0b07e" stroke="#6f4e37" stroke-width="3.5"/>
-          <g transform="translate(68, -4)">
-            <ellipse cx="6" cy="0" rx="26" ry="22" fill="#ecc796" stroke="#7f5539" stroke-width="3.5"/>
-            <circle cx="14" cy="-6" r="5.5" fill="#2b2118"/>
-            <circle cx="16" cy="-8" r="2" fill="#ffffff"/>
-            <ellipse cx="14" cy="5" rx="6" ry="3.8" fill="#ff9ebb" opacity="0.72"/>
-            <path d="M16,9 Q24,14 30,7" fill="none" stroke="#6f4e37" stroke-width="3" stroke-linecap="round"/>
-          </g>
-        </g>
-        <text x="110" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#2b7a4b">🥬 蘇卡達象龜</text>
-      </svg>
+      <div class="sticker-portrait sticker-portrait-tortoise">
+        <img class="sticker-portrait-img" src="./stickers/tortoise-walk.svg" alt="大力士散步王蘇卡達象龜貼圖" draggable="false" />
+      </div>
     `,
     schoolGround: `
       <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
@@ -1122,6 +1046,130 @@
         VoiceEngine.speak(VOICE_COPY[key], btn);
       }
     });
+  });
+
+  /* ==================== 5. INTERACTIVE PET STICKER ALBUM ==================== */
+  const STICKER_GALLERY = [
+    {
+      pet: 'zebrafish',
+      petLabel: '斑馬魚',
+      name: '太空小勇士',
+      src: './stickers/zebrafish-astronaut.svg',
+      voice: '哈囉！我係戴住太空頭盔嘅斑馬魚，準備好做科學實驗喇！'
+    },
+    {
+      pet: 'zebrafish',
+      petLabel: '斑馬魚',
+      name: '吐泡泡開心魚',
+      src: './stickers/zebrafish-happy.svg',
+      voice: '咕嚕咕嚕！我最鍾意喺水入面開心咁游水吐泡泡！'
+    },
+    {
+      pet: 'zebrafish',
+      petLabel: '斑馬魚',
+      name: '迷你太空船',
+      src: './stickers/zebrafish-rocket.svg',
+      voice: '三、二、一！坐住迷你小火箭飛上太空探險出發！'
+    },
+    {
+      pet: 'gecko',
+      petLabel: '守宮',
+      name: '微笑小精靈',
+      src: './stickers/gecko-smile.svg',
+      voice: '嘻嘻，我係微笑小精靈守宮，成日都笑咪咪歡迎你！'
+    },
+    {
+      pet: 'gecko',
+      petLabel: '守宮',
+      name: '曬太陽吐舌仔',
+      src: './stickers/gecko-sunny.svg',
+      voice: '曬太陽暖笠笠好舒服呀！伸條粉紅小舌仔錫錫你！'
+    },
+    {
+      pet: 'gecko',
+      petLabel: '守宮',
+      name: '揮手打招呼',
+      src: './stickers/gecko-wave.svg',
+      voice: '哈囉小朋友！高興見到你嚟到樂天小小AI科技館！'
+    },
+    {
+      pet: 'tortoise',
+      petLabel: '蘇卡達象龜',
+      name: '大力士散步王',
+      src: './stickers/tortoise-walk.svg',
+      voice: '一步一步慢慢行，我背住堅硬嘅大龜殼好有型㗎！'
+    },
+    {
+      pet: 'tortoise',
+      petLabel: '蘇卡達象龜',
+      name: '咬咬新鮮菜葉',
+      src: './stickers/tortoise-eat.svg',
+      voice: '咬咬咬！新鮮翠綠青菜葉係我最愛嘅美食呀！'
+    },
+    {
+      pet: 'tortoise',
+      petLabel: '蘇卡達象龜',
+      name: '小小探險象龜',
+      src: './stickers/tortoise-explorer.svg',
+      voice: '戴好探險帽出發！記得等陣去學校地下親眼睇我真身喔！'
+    }
+  ];
+
+  const stickerModal = document.getElementById('sticker-modal');
+  const stickerAlbumGrid = document.getElementById('sticker-album-grid');
+  const btnStickers = document.getElementById('btn-stickers');
+  const btnCloseStickers = document.getElementById('btn-close-stickers');
+
+  function renderStickerAlbum() {
+    if (!stickerAlbumGrid || stickerAlbumGrid.childElementCount > 0) return;
+    STICKER_GALLERY.forEach((item) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = `sticker-tile tile-${item.pet}`;
+      tile.innerHTML = `
+        <img class="sticker-tile-img" src="${item.src}" alt="${item.petLabel}：${item.name}" draggable="false" />
+        <div class="sticker-tile-name">${item.name}</div>
+        <span class="sticker-tile-pet">${item.petLabel}</span>
+      `;
+      tile.addEventListener('click', () => {
+        AudioEngine.boop();
+        tile.classList.remove('is-popping');
+        void tile.offsetWidth;
+        tile.classList.add('is-popping');
+        VoiceEngine.speak(item.voice);
+      });
+      stickerAlbumGrid.appendChild(tile);
+    });
+  }
+
+  function openStickerModal() {
+    if (!stickerModal) return;
+    renderStickerAlbum();
+    AudioEngine.click();
+    stickerModal.classList.remove('hidden');
+    VoiceEngine.speak('歡迎打開萌寵探險貼圖簿！點一點斑馬魚、守宮或者蘇卡達象龜貼圖，聽下佢哋同你講咩啦！');
+  }
+
+  function closeStickerModal() {
+    if (!stickerModal) return;
+    AudioEngine.click();
+    VoiceEngine.stop();
+    stickerModal.classList.add('hidden');
+  }
+
+  if (btnStickers) {
+    btnStickers.addEventListener('click', openStickerModal);
+  }
+  if (btnCloseStickers) {
+    btnCloseStickers.addEventListener('click', closeStickerModal);
+  }
+  document.querySelectorAll('[data-close-stickers="true"]').forEach((el) => {
+    el.addEventListener('click', closeStickerModal);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && stickerModal && !stickerModal.classList.contains('hidden')) {
+      closeStickerModal();
+    }
   });
 
   /* ==================== INIT ==================== */

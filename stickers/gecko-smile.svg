@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <filter id="gk1-sticker" x="-20%" y="-20%" width="140%" height="140%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="dilated"/>
+      <feGaussianBlur in="dilated" stdDeviation="4.5" result="blurred"/>
+      <feComponentTransfer in="blurred" result="crisp">
+        <feFuncA type="linear" slope="16" intercept="-7.5"/>
+      </feComponentTransfer>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="crisp" operator="in" result="border"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5c3614" flood-opacity="0.22" in="border" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="gk1-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe787"/>
+      <stop offset="55%" stop-color="#ffd15c"/>
+      <stop offset="100%" stop-color="#f7b248"/>
+    </linearGradient>
+    <linearGradient id="gk1-head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffed9e"/>
+      <stop offset="60%" stop-color="#ffd666"/>
+      <stop offset="100%" stop-color="#f5b44c"/>
+    </linearGradient>
+    <linearGradient id="gk1-belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8dc"/>
+      <stop offset="100%" stop-color="#ffeab5"/>
+    </linearGradient>
+    <linearGradient id="gk1-heart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff9ebb"/>
+      <stop offset="100%" stop-color="#ff6b93"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#gk1-sticker)">
+    <!-- Cute Floating Pink Heart -->
+    <path d="M276,94 C276,78 298,74 302,90 C306,104 282,118 276,124 C270,118 246,104 250,90 C254,74 276,78 276,94 Z"
+          fill="url(#gk1-heart)" stroke="#5c3415" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="264" cy="90" r="3.5" fill="#ffffff" opacity="0.75"/>
+
+    <!-- Tiny Sparkle left -->
+    <path d="M72,114 Q82,114 85,100 Q88,114 98,114 Q88,114 85,128 Q82,114 72,114 Z"
+          fill="#ffe066" stroke="#5c3415" stroke-width="3.5" stroke-linejoin="round"/>
+
+    <!-- Plump Curled Leopard Gecko Tail (Left Side) -->
+    <path d="M138,248 C96,258 58,234 54,198 C50,166 74,146 94,158 C110,168 102,194 94,202 C92,216 112,226 142,222 Z"
+          fill="url(#gk1-skin)" stroke="#5c3415" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Cute tail spots -->
+    <circle cx="72" cy="186" r="7.5" fill="#a85c24" opacity="0.88"/>
+    <circle cx="84" cy="212" r="6.5" fill="#a85c24" opacity="0.88"/>
+    <circle cx="106" cy="236" r="7.5" fill="#a85c24" opacity="0.88"/>
+    <circle cx="78" cy="166" r="5" fill="#a85c24" opacity="0.82"/>
+
+    <!-- Back Legs -->
+    <path d="M118,242 C100,260 102,286 120,290 C136,294 148,278 144,258 Z"
+          fill="#f7b64a" stroke="#5c3415" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M242,240 C260,258 258,284 240,288 C224,292 212,276 216,256 Z"
+          fill="#f7b64a" stroke="#5c3415" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Chubby Sitting Body -->
+    <ellipse cx="182" cy="236" rx="68" ry="56" fill="url(#gk1-skin)" stroke="#5c3415" stroke-width="6"/>
+    <!-- Soft Cream Belly -->
+    <ellipse cx="184" cy="248" rx="44" ry="38" fill="url(#gk1-belly)"/>
+    <!-- Leopard Spots on Shoulders/Sides -->
+    <circle cx="132" cy="218" r="8" fill="#a85c24" opacity="0.86"/>
+    <circle cx="126" cy="242" r="6" fill="#a85c24" opacity="0.82"/>
+    <circle cx="232" cy="216" r="8" fill="#a85c24" opacity="0.86"/>
+    <circle cx="238" cy="240" r="6" fill="#a85c24" opacity="0.82"/>
+
+    <!-- Cute Front Paws Resting Forward -->
+    <path d="M140,248 C132,274 140,298 158,296 C172,294 172,272 164,254 Z"
+          fill="url(#gk1-head)" stroke="#5c3415" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M224,248 C232,274 224,298 206,296 C192,294 192,272 200,254 Z"
+          fill="url(#gk1-head)" stroke="#5c3415" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Cute Little Toe Lines -->
+    <path d="M148,294 L150,285 M156,295 L157,286" stroke="#5c3415" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M216,294 L214,285 M208,295 L207,286" stroke="#5c3415" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Adorable Large Round Chibi Gecko Head -->
+    <path d="M110,152 C108,104 144,82 186,82 C228,82 264,104 262,152 C260,192 228,214 186,214 C144,214 112,192 110,152 Z"
+          fill="url(#gk1-head)" stroke="#5c3415" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Top head glossy highlight -->
+    <ellipse cx="186" cy="100" rx="44" ry="12" fill="#fff8d6" opacity="0.72"/>
+
+    <!-- Cute Leopard Spots on Forehead -->
+    <circle cx="152" cy="106" r="8.5" fill="#a85c24" opacity="0.84"/>
+    <circle cx="184" cy="96" r="7" fill="#a85c24" opacity="0.84"/>
+    <circle cx="218" cy="108" r="8" fill="#a85c24" opacity="0.84"/>
+    <circle cx="236" cy="126" r="5" fill="#a85c24" opacity="0.8"/>
+    <circle cx="134" cy="126" r="5" fill="#a85c24" opacity="0.8"/>
+
+    <!-- Big Sparkling Kawaii Eyes -->
+    <g>
+      <!-- Left Eye -->
+      <ellipse cx="148" cy="152" rx="18" ry="20" fill="#2b190c"/>
+      <path d="M137,161 Q148,172 159,161 Q148,165 137,161 Z" fill="#d98a36"/>
+      <circle cx="154" cy="143" r="6.8" fill="#ffffff"/>
+      <circle cx="142" cy="158" r="3.2" fill="#ffffff"/>
+
+      <!-- Right Eye -->
+      <ellipse cx="224" cy="152" rx="18" ry="20" fill="#2b190c"/>
+      <path d="M213,161 Q224,172 235,161 Q224,165 213,161 Z" fill="#d98a36"/>
+      <circle cx="230" cy="143" r="6.8" fill="#ffffff"/>
+      <circle cx="218" cy="158" r="3.2" fill="#ffffff"/>
+    </g>
+
+    <!-- Rosy Cheeks -->
+    <ellipse cx="128" cy="176" rx="13" ry="8" fill="#ff8fab" opacity="0.78"/>
+    <ellipse cx="244" cy="176" rx="13" ry="8" fill="#ff8fab" opacity="0.78"/>
+
+    <!-- Tiny Nostrils -->
+    <circle cx="177" cy="166" r="2.2" fill="#6b3e1e"/>
+    <circle cx="195" cy="166" r="2.2" fill="#6b3e1e"/>
+
+    <!-- Signature Permanent Sweet Gecko Smile -->
+    <path d="M148,178 Q186,204 224,178" fill="none" stroke="#5c3415" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M178,191 Q186,200 194,191 Z" fill="#ff8fab"/>
+  </g>
+</svg>
