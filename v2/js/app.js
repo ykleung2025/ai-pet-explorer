@@ -76,6 +76,8 @@
   // Intro
   const introProgress = document.getElementById('intro-progress');
   const introFishImg = document.getElementById('intro-fish-img');
+  const introMickeyImg = document.getElementById('intro-mickey-img');
+  const introCoryImg = document.getElementById('intro-cory-img');
   const introGeckoImg = document.getElementById('intro-gecko-img');
   const introSpeakerTag = document.getElementById('intro-speaker-tag');
   const introQuestionText = document.getElementById('intro-question-text');
@@ -252,10 +254,13 @@
     introProgress.textContent = `守則 ${state.introIndex + 1} / ${INTRO_QUESTIONS.length}`;
     introSpeakerTag.textContent = q.speaker;
     introQuestionText.textContent = q.question;
-    introFishImg.src = STICKER_PATH.fish(q.fishIdle);
-    introGeckoImg.src = STICKER_PATH.gecko(q.geckoIdle);
-    introFishImg.classList.remove('is-happy-pop', 'is-shake');
-    introGeckoImg.classList.remove('is-happy-pop', 'is-shake');
+    introFishImg.src = getStickerSrc('fish', q.fishIdle);
+    introMickeyImg.src = getStickerSrc('mickey', q.mickeyIdle || q.fishIdle);
+    introCoryImg.src = getStickerSrc('cory', q.coryIdle || q.fishIdle);
+    introGeckoImg.src = getStickerSrc('gecko', q.geckoIdle);
+    [introFishImg, introMickeyImg, introCoryImg, introGeckoImg].forEach((img) => {
+      img.classList.remove('is-happy-pop', 'is-shake');
+    });
 
     introFeedbackEl.className = 'feedback-banner hidden';
     introFeedbackEl.textContent = '';
@@ -277,15 +282,18 @@
   function handleIntroChoice(btn, opt) {
     if (introLocked) return;
 
-    introFishImg.src = STICKER_PATH.fish(opt.fishReact);
-    introGeckoImg.src = STICKER_PATH.gecko(opt.geckoReact);
+    introFishImg.src = getStickerSrc('fish', opt.fishReact);
+    introMickeyImg.src = getStickerSrc('mickey', opt.mickeyReact || opt.fishReact);
+    introCoryImg.src = getStickerSrc('cory', opt.coryReact || opt.fishReact);
+    introGeckoImg.src = getStickerSrc('gecko', opt.geckoReact);
 
     if (opt.correct) {
       introLocked = true;
       Audio.correct();
       btn.classList.add('is-correct');
-      animateHost(introFishImg, 'is-happy-pop');
-      animateHost(introGeckoImg, 'is-happy-pop');
+      [introFishImg, introMickeyImg, introCoryImg, introGeckoImg].forEach((img) => {
+        animateHost(img, 'is-happy-pop');
+      });
       introFeedbackEl.className = 'feedback-banner is-success';
       introFeedbackEl.textContent = opt.feedback;
 
@@ -307,8 +315,9 @@
       btn.classList.remove('is-wrong');
       void btn.offsetWidth;
       btn.classList.add('is-wrong');
-      animateHost(introFishImg, 'is-shake');
-      animateHost(introGeckoImg, 'is-shake');
+      [introFishImg, introMickeyImg, introCoryImg, introGeckoImg].forEach((img) => {
+        animateHost(img, 'is-shake');
+      });
       introFeedbackEl.className = 'feedback-banner is-warn';
       introFeedbackEl.textContent = opt.feedback;
     }
@@ -566,7 +575,6 @@
         <img class="observe-card-thumb" src="${getStickerSrc(stickerGroup, opt.sticker)}" alt="" draggable="false" />
         <div class="observe-card-text">
           <span class="observe-card-title">${opt.title}</span>
-          <span class="observe-card-sub">${opt.sub}</span>
         </div>
       `;
       btn.addEventListener('click', () => handleObservePick(st, opt, btn, stickerGroup, isFish ? activeObj.name : null));

@@ -81,17 +81,27 @@
           </div>
 
           <div class="intro-hosts-card">
-            <div class="hosts-duo">
+            <div class="hosts-quartet">
               <div class="host-avatar-wrap">
                 <img id="intro-fish-img" class="host-sticker" src="./assets/stickers/fish/hi.png" alt="斑馬魚" draggable="false" />
+                <span class="host-name-tag">斑馬魚</span>
+              </div>
+              <div class="host-avatar-wrap">
+                <img id="intro-mickey-img" class="host-sticker" src="./assets/stickers/mickey/hi.png" alt="米奇魚" draggable="false" />
+                <span class="host-name-tag">米奇魚</span>
+              </div>
+              <div class="host-avatar-wrap">
+                <img id="intro-cory-img" class="host-sticker" src="./assets/stickers/cory/hi.png" alt="鼠魚" draggable="false" />
+                <span class="host-name-tag">鼠魚</span>
               </div>
               <div class="host-avatar-wrap">
                 <img id="intro-gecko-img" class="host-sticker" src="./assets/stickers/gecko/wave.png" alt="豹紋守宮" draggable="false" />
+                <span class="host-name-tag">豹紋守宮</span>
               </div>
             </div>
 
             <div class="speech-bubble speech-bubble-center">
-              <div id="intro-speaker-tag" class="speaker-tag">🐠 魚魚 &amp; 🦎 守宮話你知：</div>
+              <div id="intro-speaker-tag" class="speaker-tag">🐾 四位課室小動物歡迎你：</div>
               <p id="intro-question-text" class="bubble-text"></p>
             </div>
           </div>
@@ -107,20 +117,21 @@
         <div class="pass-container">
           <div class="detective-card">
             <div class="pass-ribbon">🎉 過關解鎖 🎉</div>
-            <div class="pass-avatars">
+            <div class="pass-avatars pass-avatars-4">
               <img class="pass-sticker" src="./assets/stickers/fish/cool.png" alt="斑馬魚偵探" draggable="false" />
+              <img class="pass-sticker" src="./assets/stickers/mickey/cool.png" alt="米奇魚偵探" draggable="false" />
               <div class="pass-medal-center">🔍</div>
+              <img class="pass-sticker" src="./assets/stickers/cory/cool.png" alt="鼠魚偵探" draggable="false" />
               <img class="pass-sticker" src="./assets/stickers/gecko/cool.png" alt="守宮偵探" draggable="false" />
             </div>
             <h2 class="pass-title">小小動物偵探證</h2>
             <p class="pass-subtitle">
-              你記住晒「<strong>輕聲說話、唔拍玻璃、唔開閃光燈</strong>」啦！<br />
+              你記住晒「<strong>1. 唔拍打玻璃</strong>」同「<strong>2. 靜靜觀察</strong>」啦！<br />
               準備好啦！快啲一齊喺課室展開萌寵探險啦！
             </p>
             <div class="pass-rules-chips">
-              <span>🤫 輕聲細語</span>
-              <span>🙌 唔拍玻璃</span>
-              <span>📷 關閃光燈</span>
+              <span>🙌 1. 唔拍打玻璃</span>
+              <span>🤫 2. 靜靜觀察</span>
             </div>
             <button id="btn-enter-map" class="big-cta-btn btn-gold" type="button">
               <span aria-hidden="true">🗺️</span>
@@ -272,7 +283,7 @@
             <div id="fish-species-picker" class="fish-species-picker hidden">
               <div class="panel-prompt-bar">
                 <span aria-hidden="true">👀</span>
-                <span>望下課室真實魚缸！你最先見到邊一種魚魚呀？（揀 1 種嚟觀察就得㗎～）</span>
+                <span>你喺魚缸見到邊種魚？揀 1 種：</span>
               </div>
               <div id="species-picker-grid" class="species-picker-grid"></div>
             </div>
@@ -282,9 +293,9 @@
               <div class="panel-prompt-bar observe-prompt-row">
                 <span class="observe-prompt-main">
                   <span aria-hidden="true">👀</span>
-                  <span id="observe-guide-text">快啲抬頭睇睇課室真魚缸，點一下你見到嘅畫面！（全部答案都啱㗎～）</span>
+                  <span id="observe-guide-text">你見到點樣？（揀 1 張圖）</span>
                 </span>
-                <button id="btn-change-fish" class="btn-change-fish hidden" type="button">🔄 轉睇另一種魚</button>
+                <button id="btn-change-fish" class="btn-change-fish hidden" type="button">🔄 換另一種魚</button>
               </div>
               <div id="observe-options-grid" class="observe-options-grid"></div>
               <div id="observe-fact-box" class="fact-callout hidden" aria-live="polite">
@@ -344,11 +355,13 @@
           <div class="cert-card">
             <div class="cert-confetti-banner" aria-hidden="true">🎉 🌟 🏆 🌟 🎉</div>
 
-            <div class="cert-pets-celebrate">
-              <img class="cert-pet-sticker" src="./assets/stickers/fish/happy.png" alt="開心魚魚" draggable="false" />
+            <div class="cert-pets-celebrate cert-pets-4">
+              <img class="cert-pet-sticker" src="./assets/stickers/fish/happy.png" alt="開心斑馬魚" draggable="false" />
+              <img class="cert-pet-sticker" src="./assets/stickers/mickey/hug.png" alt="愛心米奇魚" draggable="false" />
               <div class="cert-medal-ring">
                 <span>🏅</span>
               </div>
+              <img class="cert-pet-sticker" src="./assets/stickers/cory/hug.png" alt="愛心鼠魚" draggable="false" />
               <img class="cert-pet-sticker" src="./assets/stickers/gecko/love.png" alt="愛心守宮" draggable="false" />
             </div>
 

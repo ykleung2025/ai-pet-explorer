@@ -50,57 +50,69 @@ window.PET_DATA = (() => {
   /* -------------------- 1. 課室熱身：愛護動物小守則 -------------------- */
   const INTRO_QUESTIONS = [
     {
-      id: 'rule-quiet',
-      speaker: '🐠 魚魚 & 🦎 守宮歡迎你嚟到課室：',
+      id: 'rule-glass',
+      speaker: '🐾 四位課室小動物歡迎你：',
       question:
-        '「歡迎嚟到課室！小朋友準備好觀察我哋小動物未呀？開始之前要學一啲禮儀先——近距離睇我哋嗰陣，點做先最乖呀？」',
+        '「歡迎嚟到課室！準備好觀察我哋未呀？先學守則 1 —— 睇我哋嗰陣，可唔可以拍打玻璃？」',
       fishIdle: 'curious',
+      mickeyIdle: 'curious',
+      coryIdle: 'curious',
       geckoIdle: 'curious',
       options: [
         {
-          id: 'quiet',
-          icon: '🤫',
-          label: '輕聲講嘢、用眼睇，唔拍打玻璃',
+          id: 'no-knock',
+          icon: '🙌',
+          label: '1. 唔拍打玻璃',
           correct: true,
           fishReact: 'happy',
+          mickeyReact: 'happy',
+          coryReact: 'happy',
           geckoReact: 'happy',
-          feedback: '🎉 答啱晒！你咁溫柔唔拍玻璃，我哋就唔會嚇親，仲會游過嚟同你打招呼添！'
+          feedback: '🎉 答啱晒！唔拍打玻璃，我哋就唔會嚇親啦！'
         },
         {
           id: 'knock',
           icon: '👊',
-          label: '大聲叫佢哋、大力拍打玻璃箱',
+          label: '大力拍打玻璃',
           correct: false,
           fishReact: 'shock',
+          mickeyReact: 'fire',
+          coryReact: 'angry',
           geckoReact: 'angry',
-          feedback: '😱 哎呀！拍玻璃會好大聲嚇親魚魚同守宮㗎！試下揀另一個溫柔啲嘅方法啦～'
+          feedback: '😱 拍玻璃好大聲會嚇親我哋㗎！揀另一個啦～'
         }
       ]
     },
     {
-      id: 'rule-flash',
-      speaker: '🦎 豹紋守宮眨眨眼問你：',
-      question: '「如果想同我哋影靚相留念，相機可唔可以開好光嘅『閃光燈』呀？」',
+      id: 'rule-quiet',
+      speaker: '🐾 仲有守則 2 就出發啦！',
+      question: '「觀察我哋小動物嗰陣，應該點樣做先最乖呀？」',
       fishIdle: 'hi',
+      mickeyIdle: 'hi',
+      coryIdle: 'hi',
       geckoIdle: 'peek',
       options: [
         {
-          id: 'flash-on',
-          icon: '⚡',
-          label: '開最大嘅閃光燈照住佢哋影相',
+          id: 'loud',
+          icon: '📢',
+          label: '大聲嗌周圍跑',
           correct: false,
           fishReact: 'sad',
-          geckoReact: 'fire',
-          feedback: '🙈 閃光燈太刺眼啦！會令我哋隻眼好唔舒服㗎～快啲再試下揀另一個答案！'
+          mickeyReact: 'sad',
+          coryReact: 'sad',
+          geckoReact: 'sad',
+          feedback: '🙈 太大聲我哋會驚到匿埋㗎！揀安靜啲嗰個啦～'
         },
         {
-          id: 'flash-off',
-          icon: '📷',
-          label: '熄咗閃光燈，輕輕影靚相',
+          id: 'quiet',
+          icon: '🤫',
+          label: '2. 靜靜觀察',
           correct: true,
           fishReact: 'cool',
+          mickeyReact: 'cool',
+          coryReact: 'cool',
           geckoReact: 'cool',
-          feedback: '🌟 好叻呀！熄咗閃光燈我哋隻眼最舒服，即刻擺個最型甫士畀你影相！'
+          feedback: '🌟 好叻呀！靜靜觀察，我哋即刻出嚟同你打招呼！'
         }
       ]
     }
@@ -125,8 +137,7 @@ window.PET_DATA = (() => {
       feedStampTitle: '獲得「魚魚餵食印仔」！',
       feedStampDesc: '魚魚小隊食到飽飽好開心！多謝你呢位滿分小飼養員！',
       feedStampSticker: 'happy',
-      welcomeChooseFish:
-        '哈囉小偵探！課室魚缸住咗斑馬魚、米奇魚同鼠魚！快啲望下真魚缸，你最先見到邊一種魚呀？揀一種嚟觀察就得㗎啦！',
+      welcomeChooseFish: '你喺魚缸見到邊種魚呀？揀 1 種就得！',
       welcomeFeed:
         '游水游到好肚餓呀！快啲喺下面揀啱我哋食嘅食物餵我，餵啱 2 次就送你「魚魚餵食印仔」喔！',
       welcomeChat:
@@ -139,44 +150,38 @@ window.PET_DATA = (() => {
           name: '斑馬魚',
           emoji: '🐟',
           stickerGroup: 'fish',
-          clue: '身上有一條條藍白間條，游得好快',
+          clue: '藍白間條',
           speakerName: '🐟 我係斑馬魚！',
-          observeWelcome:
-            '哈囉！你搵到我「斑馬魚」啦！快啲望下真魚缸，話我知我哋做緊咩或者身上有咩特別呀？',
-          observeGuide:
-            '你揀咗觀察【斑馬魚】！點一下你喺魚缸見到嘅畫面（揀 1 個就拎到印仔，全部都啱㗎～）',
+          observeWelcome: '我係斑馬魚！你見到我做緊咩呀？',
+          observeGuide: '你見到【斑馬魚】點樣？（揀 1 張圖）',
           observeOptions: [
             {
               id: 'zf-fast',
-              title: '游得好快、一齊追來追去！',
-              sub: '成群結隊好有活力',
+              title: '游得好快',
               sticker: 'fast',
-              bubble: '咻咻咻～係我呀！我游水真係好似小賽車咁快㗎！',
-              fact: '【斑馬魚冷知識】斑馬魚天生鍾意成群結隊快速游水，佢哋仲曾經乘搭太空船上太空站做科學實驗添！'
+              bubble: '咻咻咻～我游水好似小賽車咁快！',
+              fact: '斑馬魚鍾意成群快速游水，仲上過太空做實驗！'
             },
             {
               id: 'zf-stripe',
-              title: '身上有藍白色間條！',
-              sub: '好似小斑馬嘅花紋',
+              title: '藍白間條',
               sticker: 'front',
-              bubble: '係咪好似馬路斑馬線呢？呢啲藍白間條就係我個名嘅由來啦！',
-              fact: '【斑馬魚冷知識】斑馬魚由頭到尾都有清晰嘅深藍色同銀白色間條，遠睇好似草地上嘅小斑馬，所以叫「斑馬魚」！'
+              bubble: '身上嘅藍白間條好似小斑馬！',
+              fact: '佢哋身上有深藍同銀白間條，所以叫斑馬魚！'
             },
             {
               id: 'zf-top',
-              title: '喺水上面／中間游嚟游去！',
-              sub: '周圍巡邏搵嘢食',
+              title: '水面玩泡泡',
               sticker: 'jump',
-              bubble: '我最鍾意喺魚缸中上層游嚟游去，睇下邊個小朋友咁乖望緊我！',
-              fact: '【斑馬魚冷知識】斑馬魚好活潑好奇，平時大多數喺水中層同上層游動，一見到有魚糧飄落嚟就會第一時間衝上去食！'
+              bubble: '我最鍾意喺水上層游嚟游去！',
+              fact: '斑馬魚好活潑，平時會喺魚缸中上層搵嘢食！'
             },
             {
               id: 'zf-hide',
-              title: '匿喺水草或者城堡裝飾附近！',
-              sub: '同我哋玩緊捉迷藏',
+              title: '匿喺水草',
               sticker: 'hide',
-              bubble: '嘻嘻，估唔到咁都被你搵到！水草同城堡係我哋嘅秘密基地嚟㗎！',
-              fact: '【斑馬魚冷知識】水草唔單止可以幫魚魚遮陰同玩捉迷藏，仲可以喺有光嘅時候放出氧氣，令魚缸嘅水更清新舒服！'
+              bubble: '嘻嘻，水草係我嘅秘密基地！',
+              fact: '水草既可以遮陰玩捉迷藏，仲會放出氧氣！'
             }
           ]
         },
@@ -186,44 +191,38 @@ window.PET_DATA = (() => {
           name: '米奇魚',
           emoji: '🐠',
           stickerGroup: 'mickey',
-          clue: '橙紅色，尾巴有黑色「米奇頭」',
+          clue: '尾巴米奇頭',
           speakerName: '🐠 我係米奇魚！',
-          observeWelcome:
-            '哈囉！你搵到我「米奇魚」啦！快啲望真啲我條尾同我做緊咩，搵唔搵到我嘅秘密圖案呀？',
-          observeGuide:
-            '你揀咗觀察【米奇魚】！點一下你喺魚缸見到嘅畫面（揀 1 個就拎到印仔，全部都啱㗎～）',
+          observeWelcome: '我係米奇魚！望下我條尾同我做緊咩？',
+          observeGuide: '你見到【米奇魚】點樣？（揀 1 張圖）',
           observeOptions: [
             {
               id: 'mk-tail',
-              title: '搵到尾巴上面嘅黑色「米奇頭」！',
-              sub: '三個圓點砌成卡通米奇',
+              title: '尾有米奇頭',
               sticker: 'tail',
-              bubble: '哇～你真係好眼力！我條尾上面天生印住個可愛嘅「米奇老鼠頭」㗎！',
-              fact: '【米奇魚冷知識】米奇魚嘅尾鰭前面有三個黑色圓斑，一大兩細剛好拼成好似卡通米奇老鼠頭嘅形狀，所以大家都叫佢「米奇魚」！'
+              bubble: '你搵到我尾巴上面個米奇老鼠頭啦！',
+              fact: '尾鰭三個黑色圓點拼成米奇頭，所以叫米奇魚！'
             },
             {
               id: 'mk-color',
-              title: '橙橙紅紅好鮮豔，游得好優雅！',
-              sub: '好似小太陽咁搶眼',
+              title: '橙紅好鮮豔',
               sticker: 'cheer',
-              bubble: '多謝讚我靚呀！我著住橙紅色靚衫喺魚缸散步，係咪好易搵到我呢？',
-              fact: '【米奇魚冷知識】米奇魚性格非常溫馴友善，鮮豔嘅橙紅色身體令佢哋喺綠色水草入面特別搶眼，好適合做小朋友嘅好朋友！'
+              bubble: '我著住橙紅色靚衫好搶眼呀！',
+              fact: '米奇魚性格溫馴友善，鮮豔橙色好易認！'
             },
             {
               id: 'mk-plant',
-              title: '匿喺水草後面玩捉迷藏！',
-              sub: '喺綠葉中間穿來穿去',
+              title: '匿喺水草',
               sticker: 'plant',
-              bubble: '嘿嘿～我好鍾意喺水草中間穿來穿去，有時仲會咬下水草上面嘅小青苔！',
-              fact: '【米奇魚冷知識】米奇魚除咗食魚糧，仲會幫手啄食水草葉上面嘅微小藻類，係魚缸入面嘅溫柔小園丁！'
+              bubble: '我鍾意喺水草葉中間穿來穿去！',
+              fact: '米奇魚仲會幫手輕輕啄食水草上面嘅小青苔！'
             },
             {
               id: 'mk-glass',
-              title: '游埋玻璃旁邊望住我哋！',
-              sub: '好似好奇咁打招呼',
+              title: '靠埋玻璃睇',
               sticker: 'glass',
-              bubble: '哈囉小偵探！因為你無拍玻璃好溫柔，我特登游埋玻璃邊同你 say hi 呀！',
-              fact: '【米奇魚冷知識】米奇魚天生好奇心好強，只要現場安靜唔拍玻璃，佢哋經常會游近魚缸正面望住小朋友！'
+              bubble: '見你無拍玻璃，我游過嚟 say hi！',
+              fact: '米奇魚好奇心好強，靜靜睇佢會游埋玻璃邊！'
             }
           ]
         },
@@ -233,44 +232,38 @@ window.PET_DATA = (() => {
           name: '鼠魚',
           emoji: '🧹',
           stickerGroup: 'cory',
-          clue: '嘴邊有小鬍鬚，鍾意喺缸底游',
+          clue: '缸底小鬍鬚',
           speakerName: '🧹 我係鼠魚！',
-          observeWelcome:
-            '哈囉！你喺魚缸最下面搵到我「鼠魚」啦！快啲留意下我個嘴仔同我喺缸底做緊咩呀？',
-          observeGuide:
-            '你揀咗觀察【鼠魚】！點一下你喺魚缸底見到嘅畫面（揀 1 個就拎到印仔，全部都啱㗎～）',
+          observeWelcome: '我係鼠魚！望下魚缸底我做緊咩呀？',
+          observeGuide: '你見到【鼠魚】點樣？（揀 1 張圖）',
           observeOptions: [
             {
               id: 'cr-whiskers',
-              title: '嘴邊有可愛嘅小小「鬍鬚」！',
-              sub: '好似小貓鬚咁郁下郁下',
+              title: '可愛小鬍鬚',
               sticker: 'front',
-              bubble: '嘻嘻，呢對係我嘅「探測雷達小鬍鬚」，幫我喺沙石度搵好味嘅食物碎！',
-              fact: '【鼠魚冷知識】鼠魚嘴邊生有靈敏嘅「觸鬚」，就好似戴咗感應器一樣，就算食物跌落沙石縫入面都搵到！'
+              bubble: '我對小鬍鬚好似雷達咁搵到嘢食！',
+              fact: '鼠魚嘴邊嘅觸鬚可以感應藏喺沙石入面嘅食碎！'
             },
             {
               id: 'cr-dig',
-              title: '貼住魚缸底喺沙石度執食碎！',
-              sub: '最勤力嘅魚缸小吸塵機',
+              title: '缸底執食碎',
               sticker: 'dig',
-              bubble: '沙沙沙～我每日都會喺缸底勤力幫大家執返沉落嚟嘅食物，令魚缸乾乾淨淨！',
-              fact: '【鼠魚冷知識】鼠魚長期喺魚缸最底層活動，專門清理其他魚魚食剩沉落底嘅糧食碎，係魚缸最勤力嘅「小小吸塵機」喔！'
+              bubble: '沙沙沙～我係魚缸小小吸塵機！',
+              fact: '鼠魚專門喺魚缸最底層清理沉落底嘅糧食碎！'
             },
             {
               id: 'cr-cave',
-              title: '匿喺山洞／石頭下面唞涼！',
-              sub: '靜靜地休息發下呆',
+              title: '匿喺山洞',
               sticker: 'cave',
-              bubble: '呼～做完清潔小幫手，喺石頭山洞下面休息一陣最舒服呀！',
-              fact: '【鼠魚冷知識】鼠魚鍾意三五成群排埋一齊喺遮陰嘅石頭或裝飾旁邊休息，見到佢哋齊齊企喺度好似開緊秘密會議咁可愛！'
+              bubble: '喺石頭山洞下面唞涼最舒服！',
+              fact: '鼠魚鍾意喺暗暗哋嘅石頭同裝飾下面休息！'
             },
             {
               id: 'cr-dash',
-              title: '突然衝上水面再游返落底！',
-              sub: '咻一聲上去抖啖氣',
+              title: '衝上去抖氣',
               sticker: 'jump',
-              bubble: '咻！被你見到我嘅「秘密絕招」添！我有時會衝上去吸一啖新鮮空氣再潛返落底！',
-              fact: '【鼠魚冷知識】鼠魚除咗用魚鰓呼吸，間中仲會好似小火箭咁衝上水面吸一啖空氣，呢個係鼠魚家族獨有嘅特別本領！'
+              bubble: '咻！我衝上水面吸一啖空氣再潛落底！',
+              fact: '鼠魚間中會衝上水面吸啖新鮮空氣，係獨門絕技！'
             }
           ]
         }
@@ -396,46 +389,41 @@ window.PET_DATA = (() => {
       feedStampTitle: '獲得「守宮餵食印仔」！',
       feedStampDesc: '咬咬咬～我食到肥嘟嘟好滿足呀！你係最棒嘅小飼養員！',
       feedStampSticker: 'happy',
-      welcomeObserve:
-        '哈囉小偵探！我係成日笑咪咪嘅豹紋守宮！快啲輕輕望下課室個生態箱，你搵唔搵到我喺邊度、條尾係點樣㗎？',
+      welcomeObserve: '我係豹紋守宮！望下生態箱，我做緊咩呀？',
       welcomeFeed:
         '我個肚仔咕咕叫喇！快啲喺下面揀啱我食嘅健康大餐，餵啱 2 次就蓋「守宮餵食印仔」畀你喔！',
       welcomeChat:
         '小朋友對我有無好奇嘅問題呀？點一下下面嘅大按鈕，等我親口話你知我嘅秘密！',
-      observeGuide: '快啲輕輕望下課室真實守宮箱，點一下你觀察到嘅畫面！（全部答案都會獲讚賞㗎～）',
+      observeGuide: '你見到守宮點樣？（揀 1 張圖）',
 
       observeOptions: [
         {
           id: 'gecko-cave',
-          title: '匿喺山洞／屋仔入面！',
-          sub: '靜靜地喺裡面唞緊涼',
+          title: '匿喺山洞',
           sticker: 'cave',
-          bubble: '嘿嘿，畀你喺山洞口發現咗我！裡面暗暗哋好有安全感呀～',
-          fact: '【守宮冷知識】豹紋守宮係黃昏同夜晚先最精神嘅小精靈，日頭好鍾意躲喺山洞屋仔入面休息，保護自己唔會曬親！'
+          bubble: '畀你喺山洞口發現咗我啦！',
+          fact: '豹紋守宮日頭鍾意匿喺山洞休息，夜晚最精神！'
         },
         {
           id: 'gecko-tail',
-          title: '見到肥嘟嘟嘅波點尾巴！',
-          sub: '一條脹卜卜、有花紋嘅大尾',
+          title: '肥嘟嘟尾巴',
           sticker: 'tail',
-          bubble: '你留意到我條靚靚大尾巴呀？呢條係我最自豪嘅「秘密法寶」嚟㗎！',
-          fact: '【守宮冷知識】豹紋守宮條肥嘟嘟嘅尾巴裝滿咗營養同脂肪，好似隨身背囊「小飯盒」，代表佢食得好健康好飽足喔！'
+          bubble: '我條肥尾巴裝滿晒營養㗎！',
+          fact: '肥嘟嘟嘅尾巴就好似小飯盒，代表佢食得好健康！'
         },
         {
           id: 'gecko-sleep',
-          title: '合埋眼暖笠笠瞓緊覺！',
-          sub: '趴喺度好舒服咁休息',
+          title: '合埋眼瞓覺',
           sticker: 'sleep',
-          bubble: '呼～暖笠笠好舒服呀！唔好意思呀，我啱啱喺度瞓緊美容覺～',
-          fact: '【守宮冷知識】大多數壁虎都無眼皮，但豹紋守宮好特別——佢哋有真正嘅眼皮，可以好似小朋友咁合埋眼瞓覺同眨眼睛㗎！'
+          bubble: '呼～暖笠笠瞓晏覺好舒服呀！',
+          fact: '豹紋守宮有真眼皮，可以好似小朋友咁合埋眼瞓！'
         },
         {
           id: 'gecko-walk',
-          title: '行出嚟爬石頭／望住我哋！',
-          sub: '笑咪咪周圍散步探險',
+          title: '爬出嚟散步',
           sticker: 'climb',
-          bubble: '哈囉！我聽到你遵守守則輕聲講嘢，所以特登行出嚟同你 say hi 呀！',
-          fact: '【守宮冷知識】豹紋守宮嘅嘴角天生微微向上彎，所以無論幾時望住佢，都好似成日對住你笑咪咪咁，性格非常溫馴！'
+          bubble: '見你靜靜觀察，我出嚟笑住 say hi！',
+          fact: '豹紋守宮嘴角天生向上彎，成日好似笑咪咪咁！'
         }
       ],
 
@@ -598,7 +586,7 @@ window.PET_DATA = (() => {
       return { sticker: 'sleep', text: '我有真眼皮㗎，日頭鍾意匿喺山洞合埋眼瞓晏覺，到咗黃昏同夜晚就最精神！' };
     }
     if (/咬|痛|惡|溫馴|摸/.test(q)) {
-      return { sticker: 'love', text: '我性格好溫馴，成日笑咪咪㗎！只要唔拍玻璃、唔開閃光燈，靜靜地睇我我就好開心！' };
+      return { sticker: 'love', text: '我性格好溫馴，成日笑咪咪㗎！只要唔拍打玻璃、靜靜觀察我，我就好開心啦！' };
     }
     if (/暖|凍|燈|熱/.test(q)) {
       return { sticker: 'warm', text: '我最鍾意暖笠笠嘅環境，趴喺暖墊上面好似曬緊日光浴咁舒服呀！' };
