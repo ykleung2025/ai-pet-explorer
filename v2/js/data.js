@@ -1,6 +1,6 @@
 /* =========================================================
    AI 萌寵探險站 v2 —— 廣東話第一身互動內容與題庫
-   實物動物：1. 魚魚（孔雀魚、斑馬魚、鼠魚）  2. 豹紋守宮
+   實物動物：1. 魚魚（斑馬魚、米奇魚、鼠魚）  2. 豹紋守宮
    ========================================================= */
 
 window.PET_DATA = (() => {
@@ -8,15 +8,52 @@ window.PET_DATA = (() => {
 
   const STICKER_PATH = {
     fish: (name) => `./assets/stickers/fish/${name}.png`,
+    zebrafish: (name) => `./assets/stickers/fish/${name}.png`,
+    mickey: (name) => `./assets/stickers/mickey/${name}.png`,
+    cory: (name) => `./assets/stickers/cory/${name}.png`,
     gecko: (name) => `./assets/stickers/gecko/${name}.png`
   };
 
-  /* -------------------- 1. 入場熱身：愛護動物小守則 -------------------- */
+  const FISH_EXPR_MAP = {
+    shock: 'fire',
+    hide: 'cave',
+    sing: 'happy',
+    castle: 'cave'
+  };
+
+  const ZEBRA_EXPR_MAP = {
+    cave: 'hide',
+    fire: 'angry',
+    warm: 'happy',
+    hug: 'love',
+    glass: 'front',
+    tail: 'fast',
+    dig: 'sleep',
+    cheer: 'happy',
+    sparkle: 'happy'
+  };
+
+  function getStickerSrc(group, expr) {
+    const g = group || 'fish';
+    const e = expr || 'hi';
+    if (g === 'mickey' || g === 'cory') {
+      const mapped = FISH_EXPR_MAP[e] || e;
+      return STICKER_PATH[g](mapped);
+    }
+    if (g === 'fish' || g === 'zebrafish') {
+      const mapped = ZEBRA_EXPR_MAP[e] || e;
+      return STICKER_PATH.fish(mapped);
+    }
+    return STICKER_PATH.gecko(e);
+  }
+
+  /* -------------------- 1. 課室熱身：愛護動物小守則 -------------------- */
   const INTRO_QUESTIONS = [
     {
       id: 'rule-quiet',
-      speaker: '🐠 魚魚 & 🦎 守宮問你呀：',
-      question: '「一陣行去課室睇我哋嘅時候，小朋友應該點做先最乖呀？」',
+      speaker: '🐠 魚魚 & 🦎 守宮歡迎你嚟到課室：',
+      question:
+        '「歡迎嚟到課室！小朋友準備好觀察我哋小動物未呀？開始之前要學一啲禮儀先——近距離睇我哋嗰陣，點做先最乖呀？」',
       fishIdle: 'curious',
       geckoIdle: 'curious',
       options: [
@@ -74,10 +111,11 @@ window.PET_DATA = (() => {
     fish: {
       id: 'fish',
       name: '魚魚探索站',
-      speciesLine: '孔雀魚・斑馬魚・鼠魚',
-      speakerName: '🐠 我係魚魚小隊（斑馬魚代表）！',
+      speciesLine: '斑馬魚・米奇魚・鼠魚',
+      speakerName: '🐠 課室魚魚小隊！',
       realPhoto: './assets/fish.jpg',
-      realPhotoCaption: '課室魚缸入面住咗活潑嘅斑馬魚、靚靚尾巴嘅孔雀魚，同埋喺缸底執食碎嘅鼠魚！',
+      realPhotoCaption:
+        '課室魚缸入面住咗活潑嘅斑馬魚、尾巴有黑色米奇圖案嘅米奇魚，同埋喺缸底執食碎嘅鼠魚！',
       defaultSticker: 'hi',
       observeStampId: 'fish-observe',
       feedStampId: 'fish-feed',
@@ -87,48 +125,156 @@ window.PET_DATA = (() => {
       feedStampTitle: '獲得「魚魚餵食印仔」！',
       feedStampDesc: '魚魚小隊食到飽飽好開心！多謝你呢位滿分小飼養員！',
       feedStampSticker: 'happy',
-      welcomeObserve:
-        '哈囉小偵探！我係斑馬魚，我同孔雀魚、鼠魚一齊住喺課室魚缸度！快啲抬起頭望下真魚缸，話我知你見到我哋做緊咩呀？',
+      welcomeChooseFish:
+        '哈囉小偵探！課室魚缸住咗斑馬魚、米奇魚同鼠魚！快啲望下真魚缸，你最先見到邊一種魚呀？揀一種嚟觀察就得㗎啦！',
       welcomeFeed:
         '游水游到好肚餓呀！快啲喺下面揀啱我哋食嘅食物餵我，餵啱 2 次就送你「魚魚餵食印仔」喔！',
       welcomeChat:
-        '你想知多啲我哋斑馬魚、孔雀魚同鼠魚嘅小秘密嗎？點下面嘅問題掣，我就即刻答你！',
-      observeGuide: '快啲抬頭睇睇課室真魚缸，點一下你見到嘅畫面！（每一個發現都好棒，無答錯㗎～）',
+        '你想知多啲我哋斑馬魚、米奇魚同鼠魚嘅小秘密嗎？點下面嘅問題掣，我就即刻答你！',
 
-      observeOptions: [
-        {
-          id: 'fish-fast',
-          title: '游得好快、追來追去！',
-          sub: '特別係有間條嘅斑馬魚',
-          sticker: 'fast',
-          bubble: '咻咻咻～係我呀！我游水真係好似小賽車咁快㗎！',
-          fact: '【魚魚冷知識】斑馬魚身上有好似斑馬嘅藍白間條，天生鍾意成群結隊快速游水，佢哋仲曾經乘搭太空船上太空做科學實驗添！'
+      speciesOrder: ['zebrafish', 'mickey', 'cory'],
+      species: {
+        zebrafish: {
+          id: 'zebrafish',
+          name: '斑馬魚',
+          emoji: '🐟',
+          stickerGroup: 'fish',
+          clue: '身上有一條條藍白間條，游得好快',
+          speakerName: '🐟 我係斑馬魚！',
+          observeWelcome:
+            '哈囉！你搵到我「斑馬魚」啦！快啲望下真魚缸，話我知我哋做緊咩或者身上有咩特別呀？',
+          observeGuide:
+            '你揀咗觀察【斑馬魚】！點一下你喺魚缸見到嘅畫面（揀 1 個就拎到印仔，全部都啱㗎～）',
+          observeOptions: [
+            {
+              id: 'zf-fast',
+              title: '游得好快、一齊追來追去！',
+              sub: '成群結隊好有活力',
+              sticker: 'fast',
+              bubble: '咻咻咻～係我呀！我游水真係好似小賽車咁快㗎！',
+              fact: '【斑馬魚冷知識】斑馬魚天生鍾意成群結隊快速游水，佢哋仲曾經乘搭太空船上太空站做科學實驗添！'
+            },
+            {
+              id: 'zf-stripe',
+              title: '身上有藍白色間條！',
+              sub: '好似小斑馬嘅花紋',
+              sticker: 'front',
+              bubble: '係咪好似馬路斑馬線呢？呢啲藍白間條就係我個名嘅由來啦！',
+              fact: '【斑馬魚冷知識】斑馬魚由頭到尾都有清晰嘅深藍色同銀白色間條，遠睇好似草地上嘅小斑馬，所以叫「斑馬魚」！'
+            },
+            {
+              id: 'zf-top',
+              title: '喺水上面／中間游嚟游去！',
+              sub: '周圍巡邏搵嘢食',
+              sticker: 'jump',
+              bubble: '我最鍾意喺魚缸中上層游嚟游去，睇下邊個小朋友咁乖望緊我！',
+              fact: '【斑馬魚冷知識】斑馬魚好活潑好奇，平時大多數喺水中層同上層游動，一見到有魚糧飄落嚟就會第一時間衝上去食！'
+            },
+            {
+              id: 'zf-hide',
+              title: '匿喺水草或者城堡裝飾附近！',
+              sub: '同我哋玩緊捉迷藏',
+              sticker: 'hide',
+              bubble: '嘻嘻，估唔到咁都被你搵到！水草同城堡係我哋嘅秘密基地嚟㗎！',
+              fact: '【斑馬魚冷知識】水草唔單止可以幫魚魚遮陰同玩捉迷藏，仲可以喺有光嘅時候放出氧氣，令魚缸嘅水更清新舒服！'
+            }
+          ]
         },
-        {
-          id: 'fish-guppy',
-          title: '見到孔雀魚靚靚大尾巴！',
-          sub: '好似彩色小裙仔飄下飄下',
-          sticker: 'sing',
-          bubble: '嘩～你見到我啲孔雀魚好朋友啦！佢哋條尾巴係咪好似彩虹咁靚呢？',
-          fact: '【魚魚冷知識】孔雀魚嘅尾巴色彩繽紛，好似孔雀開屏咁靚，佢哋游水嘅時候尾巴會輕輕搖擺，係魚缸入面嘅小小舞蹈家！'
+
+        mickey: {
+          id: 'mickey',
+          name: '米奇魚',
+          emoji: '🐠',
+          stickerGroup: 'mickey',
+          clue: '橙紅色，尾巴有黑色「米奇頭」',
+          speakerName: '🐠 我係米奇魚！',
+          observeWelcome:
+            '哈囉！你搵到我「米奇魚」啦！快啲望真啲我條尾同我做緊咩，搵唔搵到我嘅秘密圖案呀？',
+          observeGuide:
+            '你揀咗觀察【米奇魚】！點一下你喺魚缸見到嘅畫面（揀 1 個就拎到印仔，全部都啱㗎～）',
+          observeOptions: [
+            {
+              id: 'mk-tail',
+              title: '搵到尾巴上面嘅黑色「米奇頭」！',
+              sub: '三個圓點砌成卡通米奇',
+              sticker: 'tail',
+              bubble: '哇～你真係好眼力！我條尾上面天生印住個可愛嘅「米奇老鼠頭」㗎！',
+              fact: '【米奇魚冷知識】米奇魚嘅尾鰭前面有三個黑色圓斑，一大兩細剛好拼成好似卡通米奇老鼠頭嘅形狀，所以大家都叫佢「米奇魚」！'
+            },
+            {
+              id: 'mk-color',
+              title: '橙橙紅紅好鮮豔，游得好優雅！',
+              sub: '好似小太陽咁搶眼',
+              sticker: 'cheer',
+              bubble: '多謝讚我靚呀！我著住橙紅色靚衫喺魚缸散步，係咪好易搵到我呢？',
+              fact: '【米奇魚冷知識】米奇魚性格非常溫馴友善，鮮豔嘅橙紅色身體令佢哋喺綠色水草入面特別搶眼，好適合做小朋友嘅好朋友！'
+            },
+            {
+              id: 'mk-plant',
+              title: '匿喺水草後面玩捉迷藏！',
+              sub: '喺綠葉中間穿來穿去',
+              sticker: 'plant',
+              bubble: '嘿嘿～我好鍾意喺水草中間穿來穿去，有時仲會咬下水草上面嘅小青苔！',
+              fact: '【米奇魚冷知識】米奇魚除咗食魚糧，仲會幫手啄食水草葉上面嘅微小藻類，係魚缸入面嘅溫柔小園丁！'
+            },
+            {
+              id: 'mk-glass',
+              title: '游埋玻璃旁邊望住我哋！',
+              sub: '好似好奇咁打招呼',
+              sticker: 'glass',
+              bubble: '哈囉小偵探！因為你無拍玻璃好溫柔，我特登游埋玻璃邊同你 say hi 呀！',
+              fact: '【米奇魚冷知識】米奇魚天生好奇心好強，只要現場安靜唔拍玻璃，佢哋經常會游近魚缸正面望住小朋友！'
+            }
+          ]
         },
-        {
-          id: 'fish-cory',
-          title: '鼠魚喺魚缸底度搵食！',
-          sub: '貼住水底沙石慢慢郁',
-          sticker: 'sleep',
-          bubble: '你觀察得好仔細呀！嗰隻喺缸底勤力搵食嘅，就係我哋嘅鼠魚好朋友！',
-          fact: '【魚魚冷知識】鼠魚嘴邊有小小嘅「觸鬚」，鍾意留喺魚缸最底層幫忙搵沉落去嘅食物碎，係魚缸入面最勤力嘅「小小吸塵機」喔！'
-        },
-        {
-          id: 'fish-hide',
-          title: '匿喺水草或者裝飾後面！',
-          sub: '同我哋玩緊捉迷藏',
-          sticker: 'hide',
-          bubble: '嘻嘻，估唔到咁都被你搵到！水草同城堡係我哋嘅秘密基地嚟㗎！',
-          fact: '【魚魚冷知識】水草唔單止可以幫魚魚遮陰同玩捉迷藏，仲可以喺有光嘅時候放出氧氣，令魚缸嘅水更清新舒服！'
+
+        cory: {
+          id: 'cory',
+          name: '鼠魚',
+          emoji: '🧹',
+          stickerGroup: 'cory',
+          clue: '嘴邊有小鬍鬚，鍾意喺缸底游',
+          speakerName: '🧹 我係鼠魚！',
+          observeWelcome:
+            '哈囉！你喺魚缸最下面搵到我「鼠魚」啦！快啲留意下我個嘴仔同我喺缸底做緊咩呀？',
+          observeGuide:
+            '你揀咗觀察【鼠魚】！點一下你喺魚缸底見到嘅畫面（揀 1 個就拎到印仔，全部都啱㗎～）',
+          observeOptions: [
+            {
+              id: 'cr-whiskers',
+              title: '嘴邊有可愛嘅小小「鬍鬚」！',
+              sub: '好似小貓鬚咁郁下郁下',
+              sticker: 'front',
+              bubble: '嘻嘻，呢對係我嘅「探測雷達小鬍鬚」，幫我喺沙石度搵好味嘅食物碎！',
+              fact: '【鼠魚冷知識】鼠魚嘴邊生有靈敏嘅「觸鬚」，就好似戴咗感應器一樣，就算食物跌落沙石縫入面都搵到！'
+            },
+            {
+              id: 'cr-dig',
+              title: '貼住魚缸底喺沙石度執食碎！',
+              sub: '最勤力嘅魚缸小吸塵機',
+              sticker: 'dig',
+              bubble: '沙沙沙～我每日都會喺缸底勤力幫大家執返沉落嚟嘅食物，令魚缸乾乾淨淨！',
+              fact: '【鼠魚冷知識】鼠魚長期喺魚缸最底層活動，專門清理其他魚魚食剩沉落底嘅糧食碎，係魚缸最勤力嘅「小小吸塵機」喔！'
+            },
+            {
+              id: 'cr-cave',
+              title: '匿喺山洞／石頭下面唞涼！',
+              sub: '靜靜地休息發下呆',
+              sticker: 'cave',
+              bubble: '呼～做完清潔小幫手，喺石頭山洞下面休息一陣最舒服呀！',
+              fact: '【鼠魚冷知識】鼠魚鍾意三五成群排埋一齊喺遮陰嘅石頭或裝飾旁邊休息，見到佢哋齊齊企喺度好似開緊秘密會議咁可愛！'
+            },
+            {
+              id: 'cr-dash',
+              title: '突然衝上水面再游返落底！',
+              sub: '咻一聲上去抖啖氣',
+              sticker: 'jump',
+              bubble: '咻！被你見到我嘅「秘密絕招」添！我有時會衝上去吸一啖新鮮空氣再潛返落底！',
+              fact: '【鼠魚冷知識】鼠魚除咗用魚鰓呼吸，間中仲會好似小火箭咁衝上水面吸一啖空氣，呢個係鼠魚家族獨有嘅特別本領！'
+            }
+          ]
         }
-      ],
+      },
 
       foods: [
         {
@@ -138,7 +284,7 @@ window.PET_DATA = (() => {
           correct: true,
           sticker: 'eat',
           happySticker: 'happy',
-          reply: '嘩～香噴噴嘅魚糧薄片呀！我同孔雀魚即刻游上水面食飯，好好味呀，多謝你！'
+          reply: '嘩～香噴噴嘅魚糧薄片呀！我同斑馬魚、米奇魚即刻游上水面食飯，好好味呀，多謝你！'
         },
         {
           id: 'shrimp',
@@ -188,37 +334,48 @@ window.PET_DATA = (() => {
         {
           id: 'diff',
           icon: '🌈',
-          question: '斑馬魚、孔雀魚同鼠魚點分呀？',
+          question: '斑馬魚、米奇魚同鼠魚點分呀？',
           sticker: 'front',
-          answer: '好易分㗎！我「斑馬魚」身上有一條條藍白間條；「孔雀魚」條尾巴七彩飄逸好似花裙；「鼠魚」最鍾意貼住魚缸底游，好似小小吸塵機！'
+          answer:
+            '好易分㗎！「斑馬魚」身上有一條條藍白間條游得超快；「米奇魚」橙橙紅紅，條尾有個黑色米奇頭；「鼠魚」有小鬍鬚，鍾意留喺魚缸底做吸塵機！'
+        },
+        {
+          id: 'mickey-name',
+          icon: '🎀',
+          question: '點解米奇魚叫「米奇魚」呀？',
+          stickerGroup: 'mickey',
+          sticker: 'tail',
+          speakerName: '🐠 我係米奇魚！',
+          answer:
+            '你睇清楚我條尾巴吖！我尾鰭前面有三個黑色圓點，一大兩細刚好拼成好似卡通「米奇老鼠頭」咁嘅圖案，係咪好得意呢？'
         },
         {
           id: 'space',
           icon: '🚀',
           question: '聽講斑馬魚真係上過太空？',
+          stickerGroup: 'fish',
           sticker: 'cool',
-          answer: '係真㗎！型唔型先？因為我哋細細條又好健康，科學家叔叔阿姨曾經帶我哋坐太空船上太空站做科學實驗，我係太空小勇士嚟㗎！'
+          speakerName: '🐟 我係斑馬魚！',
+          answer:
+            '係真㗎！型唔型先？因為我哋細細條又好健康，科學家叔叔阿姨曾經帶我哋坐太空船上太空站做科學實驗，我係太空小勇士嚟㗎！'
+        },
+        {
+          id: 'cory',
+          icon: '🧹',
+          question: '點解鼠魚成日留喺缸底仲有鬍鬚？',
+          stickerGroup: 'cory',
+          sticker: 'dig',
+          speakerName: '🧹 我係鼠魚！',
+          answer:
+            '因為我係魚缸嘅清潔小幫手！我嘴邊嘅小鬍鬚就好似探測器，專門喺沙石度搵返沉落底嘅魚糧，唔會浪費食物！'
         },
         {
           id: 'sleep',
           icon: '😴',
           question: '魚魚夜晚點樣瞓覺㗎？',
           sticker: 'sleep',
-          answer: '我哋魚魚係無眼皮㗎，所以瞓覺嗰陣隻眼仲係擘大㗎！不過我哋會停喺水草附近唔點郁，靜靜地發甜夢～'
-        },
-        {
-          id: 'cory',
-          icon: '🧹',
-          question: '點解鼠魚成日留喺缸底？',
-          sticker: 'castle',
-          answer: '因為鼠魚係魚缸嘅清潔小幫手！佢嘴仔向下，仲有小觸鬚，專門喺沙石度搵返沉落底嘅魚糧，唔會浪費食物！'
-        },
-        {
-          id: 'breathe',
-          icon: '🫧',
-          question: '你哋喺水入面點樣抖氣？',
-          sticker: 'jump',
-          answer: '我哋面珠旁邊有「魚鰓」㗎！當我哋飲一啖水再由魚鰓流返出嚟，就可以吸到水入面嘅氧氣，仲會吐出可愛小泡泡添！'
+          answer:
+            '我哋魚魚係無眼皮㗎，所以瞓覺嗰陣隻眼仲係擘大㗎！不過我哋會停喺水草或者石頭附近唔點郁，靜靜地發甜夢～'
         }
       ]
     },
@@ -379,26 +536,50 @@ window.PET_DATA = (() => {
   /* -------------------- 3. 離線自訂發問智能廣東話回應 -------------------- */
   function getOfflineSmartReply(petId, rawQuestion) {
     const q = (rawQuestion || '').trim();
-    const st = STATIONS[petId];
     if (!q) {
       return { sticker: 'curious', text: '你想問我咩呀？可以再講多次畀我聽喔！' };
     }
 
     if (petId === 'fish') {
+      if (/米奇|尾|橙|圖案/.test(q)) {
+        return {
+          stickerGroup: 'mickey',
+          sticker: 'tail',
+          text: '我係米奇魚！我條橙色尾巴上面有三個黑色圓點，拼埋一齊就好似可愛嘅米奇老鼠頭圖案咁㗎！'
+        };
+      }
+      if (/鼠魚|鬚|底|吸塵/.test(q)) {
+        return {
+          stickerGroup: 'cory',
+          sticker: 'dig',
+          text: '我係鼠魚！嘴邊嘅小鬍鬚可以幫我感應沙石入面嘅食物碎，係魚缸底最勤力嘅小小吸塵機！'
+        };
+      }
       if (/食|肚餓|糧|蟲/.test(q)) {
-        return { sticker: 'eat', text: '我最鍾意食魚糧薄片同豐年蝦，鼠魚就鍾意食沉底飼料！記住唔好餵朱古力或薯片呀～' };
+        return {
+          sticker: 'eat',
+          text: '我最鍾意食魚糧薄片同豐年蝦，鼠魚就鍾意食沉底飼料！記住唔好餵朱古力或薯片呀～'
+        };
       }
       if (/瞓|覺|夜|眼/.test(q)) {
-        return { sticker: 'sleep', text: '我哋魚魚無眼皮，瞓覺嗰陣隻眼係擘大㗎，會靜靜地浮喺水草附近休息！' };
+        return {
+          sticker: 'sleep',
+          text: '我哋魚魚無眼皮，瞓覺嗰陣隻眼係擘大㗎，會靜靜地浮喺水草附近休息！'
+        };
       }
-      if (/名|歲|大|長|幾/.test(q)) {
-        return { sticker: 'hi', text: '我哋魚缸住咗斑馬魚、孔雀魚同鼠魚三個好朋友家族，大家都係細細條好精靈嘅科學室小明星！' };
+      if (/名|歲|大|長|幾|斑馬/.test(q)) {
+        return {
+          stickerGroup: 'fish',
+          sticker: 'hi',
+          text: '我哋魚缸住咗斑馬魚、米奇魚同鼠魚三個好朋友家族，大家都係細細條好精靈嘅科學室小明星！'
+        };
       }
       if (/太空|火箭|實驗/.test(q)) {
-        return { sticker: 'cool', text: '講起我就威啦！我哋斑馬魚曾經乘搭太空船去過太空站做科學實驗，係真正嘅太空小勇士！' };
-      }
-      if (/孔雀|鼠魚|斑馬/.test(q)) {
-        return { sticker: 'front', text: '斑馬魚有藍白間條游得超快、孔雀魚條尾七彩好似舞裙、鼠魚喺缸底幫手做清潔小吸塵機！' };
+        return {
+          stickerGroup: 'fish',
+          sticker: 'cool',
+          text: '講起我就威啦！我哋斑馬魚曾經乘搭太空船去過太空站做科學實驗，係真正嘅太空小勇士！'
+        };
       }
       return {
         sticker: 'happy',
@@ -430,6 +611,7 @@ window.PET_DATA = (() => {
 
   return {
     STICKER_PATH,
+    getStickerSrc,
     INTRO_QUESTIONS,
     STATIONS,
     getOfflineSmartReply

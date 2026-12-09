@@ -6,7 +6,7 @@
 (() => {
   'use strict';
 
-  const { STICKER_PATH, INTRO_QUESTIONS, STATIONS, getOfflineSmartReply } = window.PET_DATA;
+  const { STICKER_PATH, getStickerSrc, INTRO_QUESTIONS, STATIONS, getOfflineSmartReply } = window.PET_DATA;
   const Audio = window.PetAudio;
 
   const STORAGE_KEY = 'ai_pet_explorer_v2_state';
@@ -20,6 +20,7 @@
       passUnlocked: false,
       activePet: 'fish',
       activeMode: 'observe', // observe | feed | chat
+      selectedFish: null, // null | 'zebrafish' | 'mickey' | 'cory'
       stamps: {
         'fish-observe': false,
         'fish-feed': false,
@@ -104,6 +105,11 @@
   const stationBubbleText = document.getElementById('station-bubble-text');
   const tabBadgeObserve = document.getElementById('tab-badge-observe');
   const tabBadgeFeed = document.getElementById('tab-badge-feed');
+  const fishSwitcherBar = document.getElementById('fish-switcher-bar');
+  const fishSpeciesPicker = document.getElementById('fish-species-picker');
+  const speciesPickerGrid = document.getElementById('species-picker-grid');
+  const observeStep2Wrap = document.getElementById('observe-step2-wrap');
+  const btnChangeFish = document.getElementById('btn-change-fish');
   const observeGuideText = document.getElementById('observe-guide-text');
   const observeOptionsGrid = document.getElementById('observe-options-grid');
   const observeFactBox = document.getElementById('observe-fact-box');
@@ -173,12 +179,31 @@
     document.querySelectorAll('.photo-slot').forEach(hydratePhotoSlot);
   }
 
+  function getActiveFishObj() {
+    const key = state.selectedFish || 'zebrafish';
+    return STATIONS.fish.species[key] || STATIONS.fish.species.zebrafish;
+  }
+
+  function getActiveStickerGroup() {
+    return state.activePet === 'gecko' ? 'gecko' : getActiveFishObj().stickerGroup;
+  }
+
   /* ==================== TOP BAR & STAMP UI SYNC ==================== */
   function syncTopBarAndStamps() {
     const showBack = state.screen === 'station' || state.screen === 'certificate';
     btnBackMap.classList.toggle('hidden', !showBack);
     brandBadge.classList.toggle('hidden', showBack);
     stampBar.classList.toggle('hidden', !state.passUnlocked);
+
+    const fishGroup = getActiveFishObj().stickerGroup;
+    const fishObsSlotImg = document.querySelector('[data-stamp-slot="fish-observe"] .stamp-earned-img');
+    if (fishObsSlotImg) {
+      fishObsSlotImg.src = getStickerSrc(fishGroup, 'cool');
+    }
+    const certFishObsImg = document.querySelector('.cert-stamps-showcase .cert-stamp-chip:first-child img');
+    if (certFishObsImg) {
+      certFishObsImg.src = getStickerSrc(fishGroup, 'cool');
+    }
 
     document.querySelectorAll('[data-stamp-slot]').forEach((slotEl) => {
       const id = slotEl.dataset.stampSlot;
@@ -370,9 +395,9 @@
   });
 
   /* ==================== 3. ANIMAL STATION ==================== */
-  function setStationPetExpression(stickerName, anim = null) {
-    const pet = state.activePet;
-    stationPetSticker.src = STICKER_PATH[pet](stickerName);
+  function setStationPetExpression(stickerName, anim = null, overrideGroup = null) {
+    const group = overrideGroup || getActiveStickerGroup();
+    stationPetSticker.src = getStickerSrc(group, stickerName);
     stationPetSticker.classList.remove('is-happy-pop', 'is-shake');
     if (anim) {
       void stationPetSticker.offsetWidth;
@@ -393,12 +418,42 @@
     });
   }
 
+  function renderFishSwitcherBar() {
+    const showSwitcher =
+      state.activePet === 'fish' && (state.selectedFish !== null || state.activeMode !== 'observe');
+    fishSwitcherBar.classList.toggle('hidden', !showSwitcher);
+    if (!showSwitcher) return;
+
+    const currentFishId = state.selectedFish || 'zebrafish';
+    fishSwitcherBar.innerHTML = '';
+    STATIONS.fish.speciesOrder.forEach((id) => {
+      const sp = STATIONS.fish.species[id];
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = `fish-switch-chip${id === currentFishId ? ' is-active' : ''}`;
+      chip.dataset.fishId = id;
+      chip.innerHTML = `
+        <img src="${getStickerSrc(sp.stickerGroup, 'hi')}" alt="" draggable="false" />
+        <span>${sp.name}</span>
+      `;
+      chip.addEventListener('click', () => {
+        Audio.click();
+        state.selectedFish = id;
+        saveState();
+        renderStation();
+      });
+      fishSwitcherBar.appendChild(chip);
+    });
+  }
+
   function renderStation() {
     const st = STATIONS[state.activePet];
-    screenStation.classList.toggle('theme-fish', state.activePet === 'fish');
-    screenStation.classList.toggle('theme-gecko', state.activePet === 'gecko');
+    const isFish = state.activePet === 'fish';
+    const fishObj = isFish ? getActiveFishObj() : null;
 
-    stationSpeakerName.textContent = st.speakerName;
+    screenStation.classList.toggle('theme-fish', isFish);
+    screenStation.classList.toggle('theme-gecko', !isFish);
+
     tabBadgeObserve.classList.toggle('hidden', !state.stamps[st.observeStampId]);
     tabBadgeFeed.classList.toggle('hidden', !state.stamps[st.feedStampId]);
 
@@ -410,18 +465,33 @@
       panel.classList.toggle('active', panel.id === `panel-${state.activeMode}`);
     });
 
+    renderFishSwitcherBar();
+
     if (state.activeMode === 'observe') {
       stationModeHint.textContent = '🔍 關卡 A｜小小紀錄員';
-      setStationPetExpression(st.defaultSticker);
-      stationBubbleText.textContent = st.welcomeObserve;
+      if (isFish && !state.selectedFish) {
+        stationSpeakerName.textContent = '🐠 課室魚魚小隊問你呀：';
+        setStationPetExpression('curious', null, 'fish');
+        stationBubbleText.textContent = st.welcomeChooseFish;
+      } else if (isFish) {
+        stationSpeakerName.textContent = fishObj.speakerName;
+        setStationPetExpression('hi', null, fishObj.stickerGroup);
+        stationBubbleText.textContent = fishObj.observeWelcome;
+      } else {
+        stationSpeakerName.textContent = st.speakerName;
+        setStationPetExpression(st.defaultSticker);
+        stationBubbleText.textContent = st.welcomeObserve;
+      }
       renderObservePanel(st);
     } else if (state.activeMode === 'feed') {
       stationModeHint.textContent = '🍽️ 關卡 B｜小飼養員';
+      stationSpeakerName.textContent = isFish ? fishObj.speakerName : st.speakerName;
       setStationPetExpression(st.defaultSticker);
       stationBubbleText.textContent = st.welcomeFeed;
       renderFeedPanel(st);
     } else {
       stationModeHint.textContent = '💬 同寵物傾計';
+      stationSpeakerName.textContent = isFish ? fishObj.speakerName : st.speakerName;
       setStationPetExpression('curious');
       stationBubbleText.textContent = st.welcomeChat;
       renderChatPanel(st);
@@ -438,34 +508,75 @@
   });
 
   /* ---------- MODE A: REAL-WORLD OBSERVATION TREASURE HUNT ---------- */
+  function renderFishSpeciesPicker(st) {
+    speciesPickerGrid.innerHTML = '';
+    st.speciesOrder.forEach((id) => {
+      const sp = st.species[id];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'species-pick-btn';
+      btn.dataset.species = id;
+      btn.innerHTML = `
+        <img class="species-pick-img" src="${getStickerSrc(sp.stickerGroup, 'hi')}" alt="${sp.name}" draggable="false" />
+        <div class="species-pick-meta">
+          <div class="species-pick-name">${sp.emoji} ${sp.name}</div>
+          <div class="species-pick-clue">${sp.clue}</div>
+        </div>
+      `;
+      btn.addEventListener('click', () => {
+        Audio.pop();
+        state.selectedFish = id;
+        saveState();
+        renderStation();
+      });
+      speciesPickerGrid.appendChild(btn);
+    });
+  }
+
   function renderObservePanel(st) {
-    observeGuideText.textContent = st.observeGuide;
+    const isFish = st.id === 'fish';
+    if (isFish && !state.selectedFish) {
+      fishSpeciesPicker.classList.remove('hidden');
+      observeStep2Wrap.classList.add('hidden');
+      renderFishSpeciesPicker(st);
+      return;
+    }
+
+    fishSpeciesPicker.classList.add('hidden');
+    observeStep2Wrap.classList.remove('hidden');
+    btnChangeFish.classList.toggle('hidden', !isFish);
+
+    const activeObj = isFish ? getActiveFishObj() : st;
+    const stickerGroup = isFish ? activeObj.stickerGroup : 'gecko';
+    const options = activeObj.observeOptions;
+
+    observeGuideText.textContent = isFish ? activeObj.observeGuide : st.observeGuide;
     observeFactBox.classList.add('hidden');
     observeOptionsGrid.innerHTML = '';
 
     const recorded = state.recordedObservations[st.id] || [];
 
-    st.observeOptions.forEach((opt) => {
+    options.forEach((opt) => {
       const isDone = recorded.includes(opt.id);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `observe-card-btn${isDone ? ' is-recorded' : ''}`;
       btn.innerHTML = `
         ${isDone ? '<span class="observe-recorded-tag">⭐ 已紀錄</span>' : ''}
-        <img class="observe-card-thumb" src="${STICKER_PATH[st.id](opt.sticker)}" alt="" draggable="false" />
+        <img class="observe-card-thumb" src="${getStickerSrc(stickerGroup, opt.sticker)}" alt="" draggable="false" />
         <div class="observe-card-text">
           <span class="observe-card-title">${opt.title}</span>
           <span class="observe-card-sub">${opt.sub}</span>
         </div>
       `;
-      btn.addEventListener('click', () => handleObservePick(st, opt, btn));
+      btn.addEventListener('click', () => handleObservePick(st, opt, btn, stickerGroup, isFish ? activeObj.name : null));
       observeOptionsGrid.appendChild(btn);
     });
   }
 
-  function handleObservePick(st, opt, btn) {
+  function handleObservePick(st, opt, btn, stickerGroup, chosenFishName) {
     Audio.correct();
-    setStationPetExpression(opt.sticker, 'is-happy-pop');
+    setStationPetExpression(opt.sticker, 'is-happy-pop', stickerGroup);
     spawnPetFx(['⭐', '✨', '💡']);
 
     stationBubbleText.textContent = opt.bubble;
@@ -483,17 +594,29 @@
       btn.prepend(tag);
     }
 
-    // Award Observe Stamp on first observation in this station!
+    // Award Observe Stamp on observing 1 species in this station!
     if (!state.stamps[st.observeStampId]) {
+      const desc = chosenFishName
+        ? `你咁細心觀察【${chosenFishName}】！已經係專業嘅魚魚小小紀錄員喇！`
+        : st.observeStampDesc;
       awardStamp(
         st.observeStampId,
-        STICKER_PATH[st.id](st.observeStampSticker),
+        getStickerSrc(stickerGroup, st.observeStampSticker),
         st.observeStampTitle,
-        st.observeStampDesc
+        desc
       );
     } else {
       saveState();
     }
+  }
+
+  if (btnChangeFish) {
+    btnChangeFish.addEventListener('click', () => {
+      Audio.click();
+      state.selectedFish = null;
+      saveState();
+      renderStation();
+    });
   }
 
   /* ---------- MODE B: FEEDING CHALLENGE (2 CORRECT TO PASS) ---------- */
@@ -610,7 +733,7 @@
           if (fedList.length >= 2 && !state.stamps[st.feedStampId]) {
             awardStamp(
               st.feedStampId,
-              STICKER_PATH[st.id](st.feedStampSticker),
+              getStickerSrc(getActiveStickerGroup(), st.feedStampSticker),
               st.feedStampTitle,
               st.feedStampDesc
             );
@@ -646,7 +769,13 @@
         Audio.pop();
         chatQuestionsGrid.querySelectorAll('.chat-q-btn').forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
-        setStationPetExpression(item.sticker, 'is-happy-pop');
+        if (item.speakerName) {
+          stationSpeakerName.textContent = item.speakerName;
+        } else {
+          stationSpeakerName.textContent =
+            state.activePet === 'fish' ? getActiveFishObj().speakerName : st.speakerName;
+        }
+        setStationPetExpression(item.sticker, 'is-happy-pop', item.stickerGroup || null);
         spawnPetFx(['💬', '✨']);
         stationBubbleText.textContent = item.answer;
       });
@@ -711,7 +840,7 @@
     setTimeout(() => {
       const offline = getOfflineSmartReply(state.activePet, question);
       Audio.correct();
-      setStationPetExpression(offline.sticker, 'is-happy-pop');
+      setStationPetExpression(offline.sticker, 'is-happy-pop', offline.stickerGroup || null);
       spawnPetFx(['✨', '💛']);
       stationBubbleText.textContent = offline.text;
     }, 320);
@@ -779,7 +908,7 @@
     photoModalSlot.dataset.pet = st.id;
     photoModalSlot.querySelector('.photo-fallback').className = `photo-fallback fallback-${st.id}`;
     photoModalImg.src = st.realPhoto;
-    photoModalFallback.src = STICKER_PATH[st.id](st.defaultSticker);
+    photoModalFallback.src = getStickerSrc(getActiveStickerGroup(), st.defaultSticker);
     photoModalCaption.textContent = st.realPhotoCaption;
     hydratePhotoSlot(photoModalSlot);
     photoModal.classList.remove('hidden');

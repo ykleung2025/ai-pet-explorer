@@ -75,7 +75,7 @@
       <section id="screen-intro" class="screen active" aria-label="入場熱身：愛護動物小守則">
         <div class="intro-container">
           <div class="intro-header">
-            <div class="stage-pill">✨ 開放日入場熱身 ✨</div>
+            <div class="stage-pill">✨ 歡迎嚟到課室！ ✨</div>
             <h1 class="main-title">愛護動物小守則</h1>
             <div id="intro-progress" class="intro-progress">第 1 / 2 題</div>
           </div>
@@ -115,7 +115,7 @@
             <h2 class="pass-title">小小動物偵探證</h2>
             <p class="pass-subtitle">
               你記住晒「<strong>輕聲說話、唔拍玻璃、唔開閃光燈</strong>」啦！<br />
-              我哋好放心邀請你入嚟探險呀！
+              準備好啦！快啲一齊喺課室展開萌寵探險啦！
             </p>
             <div class="pass-rules-chips">
               <span>🤫 輕聲細語</span>
@@ -155,15 +155,19 @@
               </div>
 
               <div class="station-photo-frame photo-slot" data-pet="fish">
-                <img class="real-photo" src="./assets/fish.jpg" alt="課室實物魚缸：孔雀魚、斑馬魚、鼠魚" draggable="false" />
+                <img class="real-photo" src="./assets/fish.jpg" alt="課室實物魚缸：斑馬魚、米奇魚、鼠魚" draggable="false" />
                 <div class="photo-fallback fallback-fish">
-                  <img class="fallback-sticker" src="./assets/stickers/fish/hi.png" alt="魚魚好朋友" draggable="false" />
+                  <div class="fallback-trio">
+                    <img class="trio-sticker" src="./assets/stickers/fish/hi.png" alt="斑馬魚" draggable="false" />
+                    <img class="trio-sticker trio-center" src="./assets/stickers/mickey/hi.png" alt="米奇魚" draggable="false" />
+                    <img class="trio-sticker" src="./assets/stickers/cory/hi.png" alt="鼠魚" draggable="false" />
+                  </div>
                 </div>
               </div>
 
               <div class="station-info">
                 <h2 class="station-name">🐠 魚魚探索站</h2>
-                <p class="station-species">孔雀魚・斑馬魚・鼠魚</p>
+                <p class="station-species">斑馬魚・米奇魚・鼠魚</p>
               </div>
 
               <div class="station-mini-stamps">
@@ -259,16 +263,34 @@
             </div>
           </div>
 
+          <!-- Quick Fish Species Switcher (visible inside Fish Station after picking / in feed & chat) -->
+          <div id="fish-switcher-bar" class="fish-switcher-bar hidden" role="group" aria-label="切換課室魚魚種類"></div>
+
           <!-- MODE A: REAL-WORLD OBSERVATION TREASURE HUNT -->
           <div id="panel-observe" class="mode-panel active">
-            <div class="panel-prompt-bar">
-              <span aria-hidden="true">👀</span>
-              <span id="observe-guide-text">快啲抬頭睇睇課室真魚缸，點一下你見到嘅畫面！（全部答案都啱㗎～）</span>
+            <!-- Step A1 (Fish only): Pick which fish you spotted first -->
+            <div id="fish-species-picker" class="fish-species-picker hidden">
+              <div class="panel-prompt-bar">
+                <span aria-hidden="true">👀</span>
+                <span>望下課室真實魚缸！你最先見到邊一種魚魚呀？（揀 1 種嚟觀察就得㗎～）</span>
+              </div>
+              <div id="species-picker-grid" class="species-picker-grid"></div>
             </div>
-            <div id="observe-options-grid" class="observe-options-grid"></div>
-            <div id="observe-fact-box" class="fact-callout hidden" aria-live="polite">
-              <span class="fact-icon" aria-hidden="true">💡</span>
-              <div id="observe-fact-text" class="fact-body"></div>
+
+            <!-- Step A2: Tailored observation cards & fun fact -->
+            <div id="observe-step2-wrap" class="observe-step2-wrap">
+              <div class="panel-prompt-bar observe-prompt-row">
+                <span class="observe-prompt-main">
+                  <span aria-hidden="true">👀</span>
+                  <span id="observe-guide-text">快啲抬頭睇睇課室真魚缸，點一下你見到嘅畫面！（全部答案都啱㗎～）</span>
+                </span>
+                <button id="btn-change-fish" class="btn-change-fish hidden" type="button">🔄 轉睇另一種魚</button>
+              </div>
+              <div id="observe-options-grid" class="observe-options-grid"></div>
+              <div id="observe-fact-box" class="fact-callout hidden" aria-live="polite">
+                <span class="fact-icon" aria-hidden="true">💡</span>
+                <div id="observe-fact-text" class="fact-body"></div>
+              </div>
             </div>
           </div>
 
