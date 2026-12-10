@@ -525,11 +525,14 @@
       btn.type = 'button';
       btn.className = 'species-pick-btn';
       btn.dataset.species = id;
+      const dotsHtml = sp.showColorDots
+        ? `<span class="fish-color-dots" aria-hidden="true"><i class="dot-blue"></i><i class="dot-green"></i><i class="dot-yellow"></i><i class="dot-red"></i></span>`
+        : '';
       btn.innerHTML = `
         <img class="species-pick-img" src="${getStickerSrc(sp.stickerGroup, 'hi')}" alt="${sp.name}" draggable="false" />
         <div class="species-pick-meta">
           <div class="species-pick-name">${sp.emoji} ${sp.name}</div>
-          <div class="species-pick-clue">${sp.clue}</div>
+          <div class="species-pick-clue">${dotsHtml}<span>${sp.clue}</span></div>
         </div>
       `;
       btn.addEventListener('click', () => {
@@ -848,6 +851,12 @@
     setTimeout(() => {
       const offline = getOfflineSmartReply(state.activePet, question);
       Audio.correct();
+      if (offline.speakerName) {
+        stationSpeakerName.textContent = offline.speakerName;
+      } else {
+        stationSpeakerName.textContent =
+          state.activePet === 'fish' ? getActiveFishObj().speakerName : st.speakerName;
+      }
       setStationPetExpression(offline.sticker, 'is-happy-pop', offline.stickerGroup || null);
       spawnPetFx(['✨', '💛']);
       stationBubbleText.textContent = offline.text;

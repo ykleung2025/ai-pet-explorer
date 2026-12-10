@@ -1326,16 +1326,39 @@ input:focus-visible {
 }
 
 .species-pick-clue {
-  display: inline-block;
-  padding: 3px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   border: 1.5px solid #e2e8f0;
   font-size: 14px;
   line-height: 1.35;
   font-weight: 800;
   color: var(--ink-soft);
 }
+
+.fish-color-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.fish-color-dots i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.fish-color-dots .dot-blue { background: #2563eb; }
+.fish-color-dots .dot-green { background: #22c55e; }
+.fish-color-dots .dot-yellow { background: #facc15; }
+.fish-color-dots .dot-red { background: #f43f5e; }
 
 .observe-step2-wrap {
   display: flex;

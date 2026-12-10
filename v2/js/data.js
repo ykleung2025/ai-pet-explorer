@@ -127,7 +127,7 @@ window.PET_DATA = (() => {
       speakerName: '🐠 課室魚魚小隊！',
       realPhoto: './assets/fish.jpg',
       realPhotoCaption:
-        '課室魚缸入面住咗活潑嘅斑馬魚、尾巴有黑色米奇圖案嘅米奇魚，同埋喺缸底執食碎嘅鼠魚！',
+        '課室魚缸入面住咗藍間條同螢光色（綠、黃、紅）斑馬魚、尾巴有黑色米奇圖案嘅米奇魚，同埋喺缸底執食碎嘅鼠魚！',
       defaultSticker: 'hi',
       observeStampId: 'fish-observe',
       feedStampId: 'fish-feed',
@@ -150,31 +150,32 @@ window.PET_DATA = (() => {
           name: '斑馬魚',
           emoji: '🐟',
           stickerGroup: 'fish',
-          clue: '藍白間條',
+          clue: '藍間條・螢光綠黃紅',
+          showColorDots: true,
           speakerName: '🐟 我係斑馬魚！',
-          observeWelcome: '我係斑馬魚！你見到我做緊咩呀？',
+          observeWelcome: '我係斑馬魚！除咗藍間條，仲有螢光綠、黃、紅色㗎！你見到我點樣呀？',
           observeGuide: '你見到【斑馬魚】點樣？（揀 1 張圖）',
           observeOptions: [
+            {
+              id: 'zf-stripe',
+              title: '藍白間條',
+              sticker: 'front',
+              bubble: '身上嘅藍白間條好似小斑馬！',
+              fact: '經典斑馬魚身上有深藍同銀白間條，好似小斑馬咁！'
+            },
+            {
+              id: 'zf-glow',
+              title: '螢光綠黃紅',
+              sticker: 'glow-trio',
+              bubble: '嘩！你見到我哋螢光綠、黃、紅色好朋友啦！',
+              fact: '螢光斑馬魚帶住來自水母或珊瑚嘅螢光基因，閃亮又安全無害！'
+            },
             {
               id: 'zf-fast',
               title: '游得好快',
               sticker: 'fast',
               bubble: '咻咻咻～我游水好似小賽車咁快！',
               fact: '斑馬魚鍾意成群快速游水，仲上過太空做實驗！'
-            },
-            {
-              id: 'zf-stripe',
-              title: '藍白間條',
-              sticker: 'front',
-              bubble: '身上嘅藍白間條好似小斑馬！',
-              fact: '佢哋身上有深藍同銀白間條，所以叫斑馬魚！'
-            },
-            {
-              id: 'zf-top',
-              title: '水面玩泡泡',
-              sticker: 'jump',
-              bubble: '我最鍾意喺水上層游嚟游去！',
-              fact: '斑馬魚好活潑，平時會喺魚缸中上層搵嘢食！'
             },
             {
               id: 'zf-hide',
@@ -330,7 +331,17 @@ window.PET_DATA = (() => {
           question: '斑馬魚、米奇魚同鼠魚點分呀？',
           sticker: 'front',
           answer:
-            '好易分㗎！「斑馬魚」身上有一條條藍白間條游得超快；「米奇魚」橙橙紅紅，條尾有個黑色米奇頭；「鼠魚」有小鬍鬚，鍾意留喺魚缸底做吸塵機！'
+            '好易分㗎！「斑馬魚」有藍白間條，仲有好搶眼嘅螢光綠、黃、紅色，游得超快；「米奇魚」橙橙紅紅，條尾有個黑色米奇頭；「鼠魚」有小鬍鬚，鍾意留喺魚缸底做吸塵機！'
+        },
+        {
+          id: 'glow-color',
+          icon: '✨',
+          question: '點解斑馬魚有螢光綠、黃、紅色？',
+          stickerGroup: 'fish',
+          sticker: 'glow-trio',
+          speakerName: '✨ 我係螢光斑馬魚！',
+          answer:
+            '好神奇㗎！科學家喺水母同珊瑚度搵到天然發光基因用嚟做研究，所以我哋家族除咗藍白間條，仲有螢光綠、黃、紅色，對我哋完全安全無害！'
         },
         {
           id: 'mickey-name',
@@ -529,6 +540,14 @@ window.PET_DATA = (() => {
     }
 
     if (petId === 'fish') {
+      if (/螢光|發光|綠|黃|紅|色/.test(q)) {
+        return {
+          stickerGroup: 'fish',
+          sticker: 'glow-trio',
+          speakerName: '✨ 我係螢光斑馬魚！',
+          text: '我哋斑馬魚家族好繽紛㗎！除咗經典藍白間條，仲有螢光綠、黃、紅色，係來自水母或珊瑚嘅安全天然螢光基因！'
+        };
+      }
       if (/米奇|尾|橙|圖案/.test(q)) {
         return {
           stickerGroup: 'mickey',
